@@ -1,0 +1,22 @@
+{
+  "name": "deskbot-life-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/build.mjs --validate",
+    "test": "node --test tests/scene-clock.test.mjs tools/content.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0",
+    "zod": "4.6.5"
+  }
+}

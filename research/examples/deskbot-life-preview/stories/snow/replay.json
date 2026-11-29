@@ -1,0 +1,34 @@
+{
+  "schema": "deskbot.life-preview.replay.v1", "storyId": "a-lantern-past-the-snowline", "storyVersion": 1, "today": "ice-keeps-light",
+  "frames": [
+    {
+      "id": "last-town-stop", "dayOffset": -1, "time": "18:10", "weather": "mist", "place": "tidal-old-road",
+      "kind": "observation", "actor": "pathfinder-001",
+      "cast": { "pathfinder-001": { "anchor": "junction", "pose": "observe" }, "shaping-001": { "anchor": "snow-road", "pose": "idle" } }
+    },
+    {
+      "id": "over-the-snow-road", "dayOffset": -1, "time": "18:31", "weather": "snow", "place": "tidal-old-road",
+      "kind": "happening", "actor": "shaping-001", "previous": "last-town-stop",
+      "ride": { "route": "old-road-to-snowline", "progress": 0.66, "passengers": ["pathfinder-001", "shaping-001"] },
+      "cast": { "pathfinder-001": { "anchor": "snow-road", "pose": "travel" }, "shaping-001": { "anchor": "snow-road", "pose": "travel" } }
+    },
+    {
+      "id": "snow-to-the-side", "dayOffset": -1, "time": "18:47", "weather": "snow", "place": "snowline-stop",
+      "kind": "observation", "actor": "pathfinder-001", "previous": "over-the-snow-road", "via": "old-road-to-snowline",
+      "practice": "brush-step",
+      "cast": { "pathfinder-001": { "anchor": "bench", "pose": "care" }, "shaping-001": { "anchor": "exit", "pose": "observe" } }
+    },
+    {
+      "id": "post-the-lamp", "dayOffset": -1, "time": "19:18", "weather": "snow", "place": "starlamp-post",
+      "kind": "completed", "actor": "shaping-001", "previous": "snow-to-the-side", "via": "snowline-post-road",
+      "practice": "post-lantern", "sampleResult": "a-lantern-posted",
+      "cast": { "shaping-001": { "anchor": "slot", "pose": "craft" }, "pathfinder-001": { "anchor": "steps", "pose": "idle" } }
+    },
+    {
+      "id": "ice-keeps-light", "dayOffset": 0, "time": "06:32", "weather": "clear", "place": "ice-story-house",
+      "kind": "observation", "actor": "shaping-001", "previous": "post-the-lamp", "via": "post-to-ice-house",
+      "practice": "trace-ice-light",
+      "cast": { "shaping-001": { "anchor": "lake", "pose": "observe" }, "pathfinder-001": { "anchor": "bench", "pose": "rest" } }
+    }
+  ]
+}

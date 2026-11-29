@@ -1,0 +1,90 @@
+{
+  "schema": "deskbot.life-preview.region.v1",
+  "id": "windleaf-outer-grove",
+  "version": 2,
+  "name": "风语林",
+  "layout": "woodland",
+  "origin": [-20, -35],
+  "about": "从林缘下到留风树，再往北是迎风的棚子。归枝台连回镇上的潮痕旧路。",
+  "places": [
+    {
+      "id": "windleaf-edge",
+      "name": "风语林缘",
+      "emblem": "woodland",
+      "center": [-3.5, 0, 8.0],
+      "entrance": "trail",
+      "about": "从镇上过木板路，先到这儿歇脚。沿着浅色石头往下，就能看见低地的留风树。",
+      "wonder": "这儿的树叶翻过身，背面会亮一下。",
+      "landmark": { "kind": "waypost", "anchor": "post" },
+      "anchors": {
+        "trail": [-2.25, 0.10, 8.2, 0.42],
+        "post": [-4.2, 0.1, 7.65, 0.62]
+      }
+    },
+    {
+      "id": "windleaf-lowland",
+      "name": "林间低地",
+      "emblem": "woodland",
+      "center": [4.1, 0, -0.6],
+      "entrance": "trail",
+      "about": "留风树背着风长。苔团经过测记石，总习惯停下来翻一翻同一根枝子。",
+      "wonder": "光叶的折痕会留住一点亮，雨干了才看得清。",
+      "landmark": { "kind": "leaf-stone", "anchor": "stone" },
+      "anchors": {
+        "trail": [4.0, 0.08, 2.15, 0.38],
+        "stone": [4.7, 0.09, 1.25, -0.45],
+        "tree": [1.95, 0.08, 0.85, 0.58],
+        "north-track": [5.85, 0.1, -1.95, 0.45]
+      },
+      "practices": [
+        { "id": "read-lightleaf", "label": "光叶测记", "anchor": "stone", "pose": "observe", "methodId": "leaf-observe-lowland" }
+      ]
+    },
+    {
+      "id": "windleaf-shelter",
+      "name": "风口棚",
+      "emblem": "woodland",
+      "center": [10.0, 0, -7.0],
+      "viewWidth": 18,
+      "entrance": "path",
+      "about": "布片得留一点余地，拉太紧反而禁不住风。棚里的架子各有一块主人自己画的木牌。",
+      "wonder": "风一转，第一片布会把第二片悄悄叫醒。",
+      "landmark": { "kind": "wind-shelter", "anchor": "rack" },
+      "anchors": { "rack": [10.2, 0.07, -8.0, 0.16], "path": [10.0, 0.07, -4.7, -0.4], "shutter": [10.9, 0.07, -6.7, 0.25] },
+      "practices": [{ "id": "mend-cloth", "label": "补好遮风布", "anchor": "shutter", "pose": "craft", "methodId": "leaf-repair" }]
+    },
+    {
+      "id": "windleaf-return-platform",
+      "name": "归枝台",
+      "emblem": "woodland",
+      "center": [13.0, 0, 4.4],
+      "entrance": "walk",
+      "about": "大家把共用的布和扣件放在台上。空筐也有用，能顺路把邻居的东西带回镇里。",
+      "wonder": "归枝台的木板能闻出雨后的叶香。",
+      "landmark": { "kind": "return-deck", "anchor": "deck" },
+      "anchors": { "deck": [13.6, 0.07, 4.0, 0.14], "walk": [12.5, 0.08, 5.65, 0.5], "table": [13.2, 0.16, 5.07, -0.35], "bridge": [14.8, 0.12, 6.6, 0.6] },
+      "practices": [{ "id": "sort-shared-cloth", "label": "把共用的布叠好", "anchor": "table", "pose": "care" }]
+    }
+  ],
+  "routes": [
+    {
+      "id": "path-backlit-grove-windleaf-edge",
+      "from": "backlit-grove",
+      "fromAnchor": "crossing",
+      "to": "windleaf-edge",
+      "surface": "boardwalk",
+      "waypoints": [[1.65, 20.6], [-0.2, 15.6], [-2.3, 11.2]]
+    },
+    {
+      "id": "path-windleaf-edge-windleaf-lowland",
+      "from": "windleaf-edge",
+      "to": "windleaf-lowland",
+      "surface": "trail",
+      "waypoints": [[-2.0, 6.05], [0.15, 4.9], [2.24, 3.25]]
+    },
+    { "id": "path-tidal-old-road-windleaf-return-platform", "from": "tidal-old-road", "fromAnchor": "return-road", "to": "windleaf-return-platform", "toAnchor": "bridge", "surface": "boardwalk", "waypoints": [[26, 18.2], [21.5, 14.2], [17.7, 10.3]] },
+    { "id": "path-windleaf-lowland-windleaf-shelter", "from": "windleaf-lowland", "fromAnchor": "north-track", "to": "windleaf-shelter", "surface": "trail", "waypoints": [[7.7, -2.75]] },
+    { "id": "path-windleaf-shelter-windleaf-return-platform", "from": "windleaf-shelter", "to": "windleaf-return-platform", "surface": "trail", "waypoints": [[11.75, -2.0], [12.55, 1.45]] },
+    { "id": "path-windleaf-return-platform-windleaf-edge", "from": "windleaf-return-platform", "to": "windleaf-edge", "surface": "trail", "waypoints": [[10.1, 7.35], [5.45, 9.05], [0.9, 9.3]] }
+  ]
+}

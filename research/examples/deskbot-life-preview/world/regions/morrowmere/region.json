@@ -1,0 +1,216 @@
+{
+  "schema": "deskbot.life-preview.region.v1",
+  "id": "morrowmere",
+  "version": 3,
+  "name": "雾灯镇",
+  "layout": "town",
+  "origin": [0, 0],
+  "about": "灯街的住户常绕过广场去买菜。往西是水岸和苔芽圃，东边的旧路通向零件屋。",
+  "places": [
+    {
+      "id": "echo-waterside",
+      "name": "回声水岸",
+      "emblem": "wetland",
+      "center": [-9, 0, 1],
+      "entrance": "grove-path",
+      "about": "水面涨一寸，浮圃就抬一寸。苔团常把松紧写在绑绳的木柱上。",
+      "wonder": "雨歇以后，倒雨棚的叶尖会往上送走最后几滴水。",
+      "anchors": {
+        "hut": [-11.7, 0, 3.9, 0.3],
+        "shore": [-6.7, 0, 4.1, -0.45],
+        "bridge": [-2, 0.16, 1.2, 1.2],
+        "bed": [-8, 0, -1.8, 0.8],
+        "grove-path": [-12.9, 0.04, -3.6, 1.4],
+        "grove-wait": [-12, 0.04, -3.4, -0.25],
+        "market-path": [-4.4, 0.05, 4.1, 0.4],
+        "garden-path": [-13.5, 0.05, 4.5, -0.4]
+      }
+    },
+    {
+      "id": "warm-pot-courtyard",
+      "name": "暖锅小院",
+      "emblem": "kitchen",
+      "center": [9, 0, 0.5],
+      "entrance": "gate",
+      "about": "锅粒通常把最后一碗留给回得最晚的人。小院的灯一亮，长桌就有了主人。",
+      "wonder": "锅盖轻响三下，锅粒就知道可以撒苔芽了。",
+      "anchors": {
+        "stove": [7.7, 0.2, 2.2, 0.65],
+        "table": [12.7, 0.07, 1.9, -0.6],
+        "gate": [4.5, 0, 3.5, 0.3],
+        "bench": [10.8, 0.07, 5.25, 0.35],
+        "lane": [13.8, 0.06, 4.35, 0.6]
+      }
+    },
+    {
+      "id": "backlit-grove",
+      "name": "逆光林地",
+      "emblem": "woodland",
+      "center": [-16.7, 0, -8.1],
+      "entrance": "trail",
+      "about": "过了逆光林地，木板路就会把人送到风语林缘。",
+      "wonder": "太阳斜得刚好时，树影里会漏出一格一格的光。",
+      "landmark": { "kind": "light-rack", "anchor": "rack" },
+      "anchors": {
+        "trail": [-13.3, 0.06, -5.2, 0.4],
+        "post": [-12.2, 0.06, -5.35, 0.5],
+        "rack": [-17.65, 0.06, -8.7, 0.2],
+        "fork": [-15.65, 0.06, -9.85, 0.65],
+        "crossing": [-18, 0.15, -11.8, -0.2],
+        "garden-turn": [-18.8, 0.06, -6.1, -0.6]
+      }
+    },
+    {
+      "id": "fog-lamp-square",
+      "name": "雾灯广场",
+      "emblem": "town",
+      "center": [0.5, 0, -5.9],
+      "viewWidth": 21,
+      "entrance": "steps",
+      "about": "邮车从广场背面进镇。灯果会等到最后一个晚归的人走过，才收回台阶上的小灯。",
+      "wonder": "掌声停下来以后，灯火还会轻轻跳三下。",
+      "landmark": { "kind": "square", "anchor": "lamp" },
+      "anchors": {
+        "lamp": [0.2, 0.05, -6.5, 0],
+        "steps": [1.8, 0.06, -2.7, 0.4],
+        "cart": [2.8, 0.06, -8.15, 1.4],
+        "market-exit": [1.7, 0.06, -2.25, 0.1]
+      },
+      "practices": [{ "id": "check-lantern", "label": "试亮路灯", "anchor": "steps", "pose": "observe" }]
+    },
+    {
+      "id": "whisper-market",
+      "name": "低语集市",
+      "emblem": "town",
+      "center": [-1.2, 0, 9.7],
+      "viewWidth": 19,
+      "entrance": "lane",
+      "about": "这里的摊子午后才摆开。栗子会把没人选的纽扣留到最后，等一个真的缺它的邻居。",
+      "wonder": "临收摊时，只剩一件的物品会自己往柜台边挪半寸。",
+      "landmark": { "kind": "market", "anchor": "stalls" },
+      "anchors": {
+        "stalls": [-0.95, 0.06, 9.6, 0.05],
+        "lane": [-0.8, 0.06, 6.85, 0.5],
+        "counter": [-2.4, 0.06, 9.3, -0.85],
+        "tarp": [0.7, 0.06, 9.7, 0.25]
+      },
+      "practices": [{ "id": "sort-buttons", "label": "挑一颗能用的扣子", "anchor": "counter", "pose": "observe" }]
+    },
+    {
+      "id": "lamp-street-homes",
+      "name": "灯街住区",
+      "emblem": "town",
+      "center": [16.0, 0, 9.15],
+      "viewWidth": 19,
+      "entrance": "street",
+      "about": "信箱排在晾衣绳下面，绒线在第二家。有人晚回，她就把门口的黄灯再留一会儿。",
+      "wonder": "巷尾的灯能照见薄雾里的门牌。",
+      "landmark": { "kind": "homes", "anchor": "porches" },
+      "anchors": {
+        "porches": [16.65, 0.05, 9.4, 0.18],
+        "street": [15.35, 0.06, 7.1, 0.4],
+        "mail": [17.65, 0.06, 7.65, -0.4],
+        "walk": [19.2, 0.06, 8.1, 1]
+      }
+    },
+    {
+      "id": "shaping-field-desk",
+      "name": "聚形域桌面",
+      "emblem": "town",
+      "center": [24.7, 0, 5.5],
+      "entrance": "porch",
+      "about": "喵呜把喜欢的小东西放进窗边三格抽屉。窗台那格最浅，刚够放一颗路上捡的光粒。",
+      "wonder": "桌外响起敲击声时，门廊的小方糖会亮一角。",
+      "landmark": { "kind": "desk-home", "anchor": "house" },
+      "anchors": {
+        "house": [24.2, 0.05, 4.55, 0.15],
+        "porch": [24.9, 0.06, 6.75, 0.7],
+        "window": [23.2, 0.06, 6.25, -0.4],
+        "harbor-path": [28.6, 0.09, 7.0, 1.4]
+      },
+      "practices": [{ "id": "pin-note", "label": "把便签别到窗边", "anchor": "window", "pose": "craft" }]
+    },
+    {
+      "id": "moss-sprout-garden",
+      "name": "苔芽圃",
+      "emblem": "wetland",
+      "center": [-22.5, 0, 4.7],
+      "viewWidth": 18,
+      "entrance": "path",
+      "about": "苔团把耐水的苗移去低处，怕湿的朝太阳摆。圃边总留着一只轻一点的水罐。",
+      "wonder": "苗床干到发白时，叶尖会自己朝着水罐转。",
+      "landmark": { "kind": "garden", "anchor": "beds" },
+      "anchors": {
+        "beds": [-22.8, 0.05, 4.35, -0.2],
+        "path": [-19.7, 0.06, 4.8, 0.45],
+        "watercan": [-21.75, 0.08, 6.0, 1.1],
+        "shed": [-24.6, 0.07, 3.2, -0.4]
+      },
+      "practices": [{ "id": "water-sprouts", "label": "给苗床浇水", "anchor": "watercan", "pose": "care", "methodId": "water-bed" }]
+    },
+    {
+      "id": "tidal-old-road",
+      "name": "潮痕旧路",
+      "emblem": "town",
+      "center": [12.9, 0, -11.25],
+      "viewWidth": 19,
+      "entrance": "junction",
+      "about": "潮一退，阿尺就去看哪个路标转了头。镇上的邮车和去雪线的车都从这里过。",
+      "wonder": "雨后的水洼偶尔会把一条路照反。",
+      "landmark": { "kind": "road-stop", "anchor": "shelter" },
+      "anchors": {
+        "shelter": [12.0, 0.05, -12.0, 0],
+        "junction": [13.3, 0.06, -10.8, 0.3],
+        "parcel-shelf": [11.36, 0.595, -11.87, -0.12],
+        "under-eaves": [11.22, 0.06, -10.35, 2.6],
+        "return-road": [13.6, 0.15, -15.2, 0.5],
+        "snow-road": [16.6, 0.15, -13, 0.5]
+      },
+      "practices": [
+        { "id": "read-road-mark", "label": "比对旧路标", "anchor": "junction", "pose": "observe" },
+        { "id": "hang-shelter-lamp", "label": "把灯挂到檐下", "anchor": "under-eaves", "pose": "care" }
+      ]
+    },
+    {
+      "id": "spare-parts-house",
+      "name": "零件屋",
+      "emblem": "town",
+      "center": [21.65, 0, -3.05],
+      "viewWidth": 18,
+      "entrance": "road",
+      "about": "扣扣在旧抽屉上贴着小画，坏掉的轮和新做的楔子各有一格。铺门外那盏绿灯亮了，就能进来借工具。",
+      "wonder": "抽屉记得零件原来的形状，少放一颗时会轻轻晃一下。",
+      "landmark": { "kind": "workshop", "anchor": "room" },
+      "anchors": {
+        "room": [21.65, 0.05, -3.75, -0.12],
+        "road": [20.2, 0.06, -1.05, -0.6],
+        "bench": [21.8, 0.06, -0.95, 0.9],
+        "tools": [23.65, 0.06, -1.86, -0.5]
+      },
+      "practices": [{ "id": "cut-tray", "label": "做一只育苗托盘", "anchor": "bench", "pose": "craft", "methodId": "craft-tray" }]
+    }
+  ],
+  "routes": [
+    {
+      "id": "backlit-grove--echo-waterside",
+      "from": "echo-waterside",
+      "to": "backlit-grove",
+      "surface": "trail",
+      "waypoints": [[-13.15, -4.35]]
+    },
+    { "id": "backlit-grove--moss-sprout-garden", "from": "backlit-grove", "fromAnchor": "garden-turn", "to": "moss-sprout-garden", "surface": "trail", "waypoints": [[-21.1, -3.6], [-21.05, 1.6]] },
+    { "id": "echo-waterside--moss-sprout-garden", "from": "echo-waterside", "fromAnchor": "garden-path", "to": "moss-sprout-garden", "surface": "trail", "waypoints": [[-16.4, 4.75]] },
+    { "id": "echo-waterside--whisper-market", "from": "echo-waterside", "fromAnchor": "market-path", "to": "whisper-market", "surface": "trail", "waypoints": [[-3.5, 4.65], [-2.65, 6.0]] },
+    { "id": "warm-pot-courtyard--whisper-market", "from": "warm-pot-courtyard", "to": "whisper-market", "surface": "trail", "waypoints": [[3.9, 5.3], [1.15, 6.5]] },
+    { "id": "lamp-street-homes--warm-pot-courtyard", "from": "warm-pot-courtyard", "fromAnchor": "lane", "to": "lamp-street-homes", "surface": "trail", "waypoints": [[14.85, 5.8]] },
+    { "id": "lamp-street-homes--shaping-field-desk", "from": "lamp-street-homes", "fromAnchor": "walk", "to": "shaping-field-desk", "surface": "cobble", "waypoints": [[21.35, 7.4]] },
+    { "id": "fog-lamp-square--whisper-market", "from": "whisper-market", "to": "fog-lamp-square", "toAnchor": "market-exit", "surface": "cobble", "waypoints": [[0.0, 4.1], [1.1, 1.1]] },
+    { "id": "fog-lamp-square--lamp-street-homes", "from": "fog-lamp-square", "to": "lamp-street-homes", "surface": "trail", "waypoints": [[2.65, -1.5], [5, 5.7], [10, 6.5]] },
+    { "id": "fog-lamp-square--tidal-old-road", "from": "fog-lamp-square", "fromAnchor": "cart", "to": "tidal-old-road", "surface": "cobble", "vehicle": "post-cart", "waypoints": [[5.4, -8.1], [8.9, -9.45], [10.6, -10.8]] },
+    { "id": "fog-lamp-square--spare-parts-house", "from": "fog-lamp-square", "fromAnchor": "cart", "to": "spare-parts-house", "surface": "cobble", "waypoints": [[6.3, -7.7], [14.35, -6.2], [19.4, -4.9]] },
+    { "id": "spare-parts-house--tidal-old-road", "from": "spare-parts-house", "to": "tidal-old-road", "surface": "cobble", "waypoints": [[20.65, -4.35], [17.35, -7.65]] },
+    { "id": "tidal-old-road--whisper-market", "from": "tidal-old-road", "to": "whisper-market", "surface": "trail", "waypoints": [[9.75, -8.3], [5.65, -4.3], [3.35, 1.55], [3.05, 4.75]] },
+    { "id": "backlit-grove--tidal-old-road", "from": "backlit-grove", "fromAnchor": "fork", "to": "tidal-old-road", "surface": "trail", "waypoints": [[-10.2, -11.9], [-3.2, -13.1], [3.95, -13.5], [8.9, -12.8]] },
+    { "id": "shaping-field-desk--tidal-old-road", "from": "tidal-old-road", "to": "shaping-field-desk", "surface": "cobble", "waypoints": [[17.5, -9.15], [25.9, -5.3], [27.6, 1.75]] }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "deskbot.life-preview.replay.v1",
+  "storyId": "light-on-the-leaf",
+  "storyVersion": 1,
+  "today": "dry-reading",
+  "frames": [
+    {
+      "id": "waterside-departure", "dayOffset": -1, "time": "15:42", "weather": "rain", "place": "echo-waterside",
+      "kind": "observation", "actor": "shaping-001",
+      "scene": { "water": 0.60 },
+      "cast": {
+        "shaping-001": { "anchor": "grove-path", "pose": "travel" },
+        "wetland-grower-001": { "anchor": "grove-wait", "pose": "idle" }
+      }
+    },
+    {
+      "id": "backlit-path", "dayOffset": -1, "time": "15:58", "weather": "rain", "place": "backlit-grove",
+      "kind": "observation", "actor": "wetland-grower-001", "previous": "waterside-departure", "via": "backlit-grove--echo-waterside",
+      "cast": {
+        "shaping-001": { "anchor": "post", "pose": "idle" },
+        "wetland-grower-001": { "anchor": "trail", "pose": "observe" }
+      }
+    },
+    {
+      "id": "windleaf-crossing", "dayOffset": -1, "time": "16:14", "weather": "rain", "place": "windleaf-edge",
+      "kind": "observation", "actor": "shaping-001", "previous": "backlit-path", "via": "path-backlit-grove-windleaf-edge",
+      "cast": {
+        "shaping-001": { "anchor": "trail", "pose": "travel" },
+        "wetland-grower-001": { "anchor": "post", "pose": "observe" }
+      }
+    },
+    {
+      "id": "lowland-arrival", "dayOffset": -1, "time": "16:24", "weather": "rain", "place": "windleaf-lowland",
+      "kind": "observation", "actor": "wetland-grower-001", "previous": "windleaf-crossing", "via": "path-windleaf-edge-windleaf-lowland",
+      "cast": {
+        "shaping-001": { "anchor": "trail", "pose": "observe" },
+        "wetland-grower-001": { "anchor": "stone", "pose": "observe" }
+      }
+    },
+    {
+      "id": "wet-reading", "dayOffset": -1, "time": "16:27", "weather": "rain", "place": "windleaf-lowland",
+      "kind": "completed", "actor": "wetland-grower-001", "previous": "lowland-arrival", "practice": "read-lightleaf", "sampleResult": "wet-leaf-folds",
+      "cast": {
+        "shaping-001": { "anchor": "tree", "pose": "observe" },
+        "wetland-grower-001": { "anchor": "stone", "pose": "observe" }
+      }
+    },
+    {
+      "id": "dry-reading", "dayOffset": 0, "time": "10:27", "weather": "after-rain", "place": "windleaf-lowland",
+      "kind": "completed", "actor": "shaping-001", "previous": "wet-reading", "practice": "read-lightleaf", "sampleResult": "dry-leaf-folds",
+      "cast": {
+        "shaping-001": { "anchor": "stone", "pose": "observe" },
+        "wetland-grower-001": { "anchor": "tree", "pose": "observe" },
+        "pot-cook-001": { "place": "warm-pot-courtyard", "anchor": "stove", "pose": "rest" }
+      }
+    }
+  ]
+}

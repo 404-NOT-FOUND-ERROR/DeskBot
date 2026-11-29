@@ -1,0 +1,68 @@
+{
+  "schema": "deskbot.life-preview.replay.v1",
+  "storyId": "bowl-for-later",
+  "storyVersion": 1,
+  "today": "bowls-ready",
+  "frames": [
+    {
+      "id": "mint", "dayOffset": -1, "time": "11:32", "weather": "after-rain", "place": "echo-waterside",
+      "kind": "observation", "actor": "pot-cook-001",
+      "scene": { "water": 0.44, "bed": "settled", "soup": "off" },
+      "cast": {
+        "shaping-001": { "anchor": "shore", "pose": "observe" },
+        "wetland-grower-001": { "anchor": "bed", "pose": "care" },
+        "pot-cook-001": { "anchor": "bridge", "pose": "social" }
+      }
+    },
+    {
+      "id": "simmer", "dayOffset": -1, "time": "16:26", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "failed", "actor": "shaping-001", "previous": "mint", "sampleResult": "first-soup-too-bitter",
+      "scene": { "water": 0.35, "bed": "settled", "soup": "off" },
+      "cast": {
+        "shaping-001": { "anchor": "bench", "pose": "rest" },
+        "wetland-grower-001": { "place": "echo-waterside", "anchor": "hut", "pose": "idle" },
+        "pot-cook-001": { "anchor": "stove", "pose": "care" }
+      }
+    },
+    {
+      "id": "save-a-bowl", "dayOffset": -1, "time": "19:08", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "completed", "actor": "shaping-001", "previous": "simmer", "sampleResult": "second-soup-served",
+      "scene": { "water": 0.33, "bed": "settled", "soup": "served" },
+      "cast": {
+        "shaping-001": { "anchor": "table", "pose": "care" },
+        "wetland-grower-001": { "place": "echo-waterside", "anchor": "bridge", "pose": "travel" },
+        "pot-cook-001": { "anchor": "stove", "pose": "cook" }
+      }
+    },
+    {
+      "id": "bowls-ready", "dayOffset": 0, "time": "17:42", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "happening", "actor": "shaping-001", "previous": "save-a-bowl",
+      "scene": { "water": 0.3, "bed": "settled", "soup": "boiling" },
+      "cast": {
+        "shaping-001": { "anchor": "table", "pose": "care" },
+        "wetland-grower-001": { "place": "echo-waterside", "anchor": "shore", "pose": "observe" },
+        "pot-cook-001": { "anchor": "stove", "pose": "cook" }
+      }
+    },
+    {
+      "id": "slow-pot", "dayOffset": 0, "time": "18:10", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "waiting", "actor": "shaping-001", "previous": "bowls-ready",
+      "scene": { "water": 0.26, "bed": "settled", "soup": "boiling" },
+      "cast": {
+        "shaping-001": { "anchor": "bench", "pose": "rest" },
+        "wetland-grower-001": { "place": "echo-waterside", "anchor": "hut", "pose": "rest" },
+        "pot-cook-001": { "anchor": "stove", "pose": "cook" }
+      }
+    },
+    {
+      "id": "quiet-kitchen", "dayOffset": 3, "time": "17:38", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "observation", "actor": "shaping-001", "previous": "bowls-ready",
+      "scene": { "water": 0.37, "bed": "settled", "soup": "boiling" },
+      "cast": {
+        "shaping-001": { "anchor": "stove", "pose": "cook" },
+        "wetland-grower-001": { "anchor": "bench", "pose": "idle" },
+        "pot-cook-001": { "anchor": "table", "pose": "rest" }
+      }
+    }
+  ]
+}

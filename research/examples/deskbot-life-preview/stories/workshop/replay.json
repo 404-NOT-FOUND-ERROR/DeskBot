@@ -1,0 +1,44 @@
+{
+  "schema": "deskbot.life-preview.replay.v1", "storyId": "a-tray-for-the-road", "storyVersion": 1, "today": "tray-by-the-window",
+  "frames": [
+    {
+      "id": "loose-button", "dayOffset": -1, "time": "14:15", "weather": "clear", "place": "whisper-market",
+      "kind": "observation", "actor": "market-trader-001", "practice": "sort-buttons",
+      "cast": {
+        "market-trader-001": { "anchor": "counter", "pose": "observe" },
+        "shaping-001": { "anchor": "tarp", "pose": "observe" },
+        "lamp-keeper-001": { "anchor": "lane", "pose": "idle" }
+      }
+    },
+    {
+      "id": "a-bumpy-test", "dayOffset": -1, "time": "14:30", "weather": "clear", "place": "fog-lamp-square",
+      "kind": "observation", "actor": "lamp-keeper-001", "previous": "loose-button", "via": "fog-lamp-square--whisper-market",
+      "cast": {
+        "lamp-keeper-001": { "anchor": "steps", "pose": "observe" },
+        "shaping-001": { "anchor": "market-exit", "pose": "observe" },
+        "spare-mender-001": { "anchor": "cart", "pose": "observe" }
+      }
+    },
+    {
+      "id": "tray-cut", "dayOffset": -1, "time": "15:00", "weather": "clear", "place": "spare-parts-house",
+      "kind": "completed", "actor": "spare-mender-001", "previous": "a-bumpy-test", "via": "fog-lamp-square--spare-parts-house",
+      "practice": "cut-tray", "sampleResult": "tray-ready-for-trial",
+      "cast": { "spare-mender-001": { "anchor": "bench", "pose": "craft" }, "shaping-001": { "anchor": "tools", "pose": "craft" } }
+    },
+    {
+      "id": "garden-test", "dayOffset": -1, "time": "16:10", "weather": "after-rain", "place": "moss-sprout-garden",
+      "kind": "observation", "actor": "wetland-grower-001", "previous": "tray-cut", "practice": "water-sprouts",
+      "cast": { "wetland-grower-001": { "anchor": "watercan", "pose": "care" }, "shaping-001": { "anchor": "path", "pose": "craft" } }
+    },
+    {
+      "id": "tray-by-the-window", "dayOffset": 0, "time": "08:20", "weather": "mist", "place": "shaping-field-desk",
+      "kind": "observation", "actor": "shaping-001", "previous": "garden-test", "practice": "pin-note",
+      "cast": { "shaping-001": { "anchor": "window", "pose": "craft" }, "thread-tailor-001": { "place": "lamp-street-homes", "anchor": "mail", "pose": "social" } }
+    },
+    {
+      "id": "try-a-work-apron", "dayOffset": 4, "time": "16:05", "weather": "clear", "place": "spare-parts-house",
+      "kind": "observation", "actor": "shaping-001", "previous": "tray-by-the-window",
+      "cast": { "shaping-001": { "anchor": "tools", "pose": "social" }, "spare-mender-001": { "anchor": "bench", "pose": "craft" } }
+    }
+  ]
+}

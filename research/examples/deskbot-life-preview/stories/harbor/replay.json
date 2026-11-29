@@ -1,0 +1,33 @@
+{
+  "schema": "deskbot.life-preview.replay.v1", "storyId": "button-in-the-tide", "storyVersion": 1, "today": "an-empty-corner",
+  "frames": [
+    {
+      "id": "letter-for-the-wharf", "dayOffset": -1, "time": "16:55", "weather": "after-rain", "place": "shaping-field-desk",
+      "kind": "observation", "actor": "shaping-001", "practice": "pin-note",
+      "cast": { "shaping-001": { "anchor": "window", "pose": "craft" }, "echo-postcarrier-001": { "anchor": "porch", "pose": "social" } }
+    },
+    {
+      "id": "shell-stop", "dayOffset": -1, "time": "17:18", "weather": "mist", "place": "shell-wharf",
+      "kind": "observation", "actor": "echo-postcarrier-001", "previous": "letter-for-the-wharf",
+      "via": "desk-to-shell-wharf", "practice": "coil-rope",
+      "cast": { "echo-postcarrier-001": { "anchor": "bench", "pose": "care" }, "shaping-001": { "anchor": "dock", "pose": "idle" } }
+    },
+    {
+      "id": "under-the-bubbles", "dayOffset": -1, "time": "17:38", "weather": "clear", "place": "shell-wharf",
+      "kind": "happening", "actor": "echo-postcarrier-001", "previous": "shell-stop",
+      "ride": { "route": "shell-skiff-crossing", "progress": 0.47, "passengers": ["echo-postcarrier-001", "shaping-001"] },
+      "cast": { "echo-postcarrier-001": { "anchor": "moor", "pose": "travel" }, "shaping-001": { "anchor": "moor", "pose": "travel" } }
+    },
+    {
+      "id": "sound-on-the-bank", "dayOffset": -1, "time": "17:51", "weather": "clear", "place": "bubble-lake",
+      "kind": "completed", "actor": "shaping-001", "previous": "under-the-bubbles", "via": "shell-skiff-crossing",
+      "practice": "listen-to-bubble", "sampleResult": "button-sound-noted",
+      "cast": { "shaping-001": { "anchor": "whisper", "pose": "observe" }, "drifting-visitor-001": { "anchor": "shore", "pose": "observe" } }
+    },
+    {
+      "id": "an-empty-corner", "dayOffset": 0, "time": "10:24", "weather": "clear", "place": "tide-found-shop",
+      "kind": "observation", "actor": "shaping-001", "previous": "sound-on-the-bank",
+      "cast": { "shaping-001": { "anchor": "basket", "pose": "craft" }, "drifting-visitor-001": { "anchor": "counter", "pose": "observe" } }
+    }
+  ]
+}

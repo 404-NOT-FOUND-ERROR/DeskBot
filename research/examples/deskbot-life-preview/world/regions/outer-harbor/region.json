@@ -1,0 +1,43 @@
+{
+  "schema": "deskbot.life-preview.region.v1",
+  "id": "bubble-harbor",
+  "version": 1,
+  "name": "泡泡海港",
+  "layout": "harbor",
+  "origin": [49, 9],
+  "about": "潮水把漂来的小东西裹在泡泡里。浮舟从贝壳码头出发，绕过失物小铺，再到泡泡湖边。",
+  "places": [
+    {
+      "id": "shell-wharf", "name": "贝壳码头", "emblem": "harbor",
+      "center": [-9.2, 0, 2], "viewWidth": 20, "entrance": "bridge",
+      "about": "从镇上来的木板路到码头就走完了。波果把怕湿的东西先收进皮包，再招呼大家上船。",
+      "wonder": "船离岸时，系绳上那枚贝壳会自己合一下。",
+      "landmark": { "kind": "ferry-dock", "anchor": "dock" },
+      "anchors": { "dock": [-8.4, 0.07, 3.5, 0.15], "bridge": [-12.15, 0.16, 1.65, 0.4], "bench": [-9.85, 0.12, 2.2, 0.5], "moor": [-7.85, 0.02, 7.95, 0.5], "promenade": [-7.75, 0.06,-1.45, -0.25] },
+      "practices": [{ "id": "coil-rope", "label": "盘好系船绳", "anchor": "bench", "pose": "care" }]
+    },
+    {
+      "id": "tide-found-shop", "name": "潮汐失物小铺", "emblem": "harbor",
+      "center": [-2.95, 0, -4.6], "entrance": "path",
+      "about": "泊泊按捡到东西的地方分抽屉。找东西的人常说不出名字，却记得它掉下去时的声音。",
+      "wonder": "和失物一起漂来的泡泡，偶尔会把那天的声音再放一遍。",
+      "landmark": { "kind": "tide-shop", "anchor": "booth" },
+      "anchors": { "booth": [-2.85, 0.06,-5.15, 0.15], "path": [-3.75, 0.06,-2.45, 0.5], "counter": [-1.75, 0.07, -3.6, -0.3], "basket": [-4.35, 0.07, -3.0, 0.42] },
+      "practices": [{ "id": "match-lost-button", "label": "给失物核对记号", "anchor": "counter", "pose": "observe" }]
+    },
+    {
+      "id": "bubble-lake", "name": "泡泡湖", "emblem": "harbor",
+      "center": [10.45, 0, -0.1], "viewWidth": 21, "entrance": "shore",
+      "about": "湖边那块白石只在天快暗的时候响。泊泊顺着响声，把泡泡轻轻引回水里。",
+      "wonder": "两个泡泡碰到时，声音会先换一下，才各自飘走。",
+      "landmark": { "kind": "bubble-garden", "anchor": "stone" },
+      "anchors": { "stone": [10.4, 0.06,-1.4, -0.24], "shore": [8.85, 0.07, 1.0, -0.4], "whisper": [10.4, 0.07, 0.55, 0.28], "moor": [7.45, 0.03, 6.85, 1.3] },
+      "practices": [{ "id": "listen-to-bubble", "label": "听泡泡里的响声", "anchor": "whisper", "pose": "observe" }]
+    }
+  ],
+  "routes": [
+    { "id": "desk-to-shell-wharf", "from": "shaping-field-desk", "fromAnchor": "harbor-path", "to": "shell-wharf", "surface": "boardwalk", "waypoints": [[-17.9,-1.65],[-15.9,-0.45]] },
+    { "id": "wharf-to-lost-shop", "from": "shell-wharf", "fromAnchor": "promenade", "to": "tide-found-shop", "surface": "trail", "waypoints": [[-6.1,-1.7]] },
+    { "id": "shell-skiff-crossing", "from": "shell-wharf", "fromAnchor": "moor", "to": "bubble-lake", "toAnchor": "moor", "surface": "water", "vehicle": "shell-skiff", "waypoints": [[-4.2,8.05],[0.5,7.8],[4.4,7.05]] }
+  ]
+}

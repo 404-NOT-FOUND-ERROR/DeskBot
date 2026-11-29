@@ -1,0 +1,46 @@
+{
+  "schema": "deskbot.life-preview.region.v1",
+  "id": "aurora-snow",
+  "version": 2,
+  "name": "极光雪境",
+  "layout": "snowfield",
+  "origin": [44, -39],
+  "about": "雪线的车到站后，剩下的路要顺着暖灯走。再远一点，冰湖会把星灯的样子留下来。",
+  "places": [
+    {
+      "id": "snowline-stop", "name": "雪线中转站", "emblem": "snowfield",
+      "center": [-11.65, 0, 4.85], "viewWidth": 21, "entrance": "rail",
+      "about": "轮子沾雪时，阿尺会先扫干净踏板。运来的灯和包裹在檐下分开，等人接着往上走。",
+      "wonder": "风大的时候，灯罩上的雪一圈圈转，却吹不进灯里。",
+      "landmark": { "kind": "snow-stop", "anchor": "shelter" },
+      "anchors": { "shelter": [-11.2, 0.07, 3.85, 0.12], "rail": [-12.5, 0.16, 7.1, 0.25], "bench": [-10.0, 0.07, 5.85, -0.4], "exit": [-8.8, 0.07, 4.4, 0.3], "parcel-platform": [-10.6, 0.07, 5.18, -0.12] },
+      "practices": [{ "id": "brush-step", "label": "把站台的雪扫开", "anchor": "bench", "pose": "care" }]
+    },
+    {
+      "id": "starlamp-post", "name": "星灯邮局", "emblem": "snowfield",
+      "center": [0.6, 0, -3.95], "viewWidth": 21, "entrance": "steps",
+      "about": "有些来信只写着想留给谁一盏灯。邮局有一排小窗，每扇窗只替一封信亮着。",
+      "wonder": "寄出的灯火在天上走得慢，天气好能追上一小段。",
+      "landmark": { "kind": "star-post", "anchor": "tower" },
+      "anchors": { "tower": [0.15, 0.08, -5.05, 0.14], "steps": [-1.0, 0.07, -1.7, 0.55], "slot": [1.5, 0.07, -2.65, -0.25], "window": [-2.4, 0.07, -3.1, 0.65], "parcel-drop": [-0.08, 0.31, -3.41, 0.14] },
+      "practices": [
+        { "id": "post-lantern", "label": "给星灯封上信签", "anchor": "slot", "pose": "craft" },
+        { "id": "deliver-post-parcel", "label": "把包裹交给邮局", "anchor": "steps", "pose": "social" }
+      ]
+    },
+    {
+      "id": "ice-story-house", "name": "冰湖故事屋", "emblem": "snowfield",
+      "center": [10.45, 0, 3.95], "viewWidth": 21, "entrance": "stairs",
+      "about": "故事屋的门朝着冰湖。有人坐下时，昨天照过湖面的那盏灯会从冰里亮起来。",
+      "wonder": "冰里留的是光的形状，暖手还得靠屋里的毯子。",
+      "landmark": { "kind": "ice-house", "anchor": "cabin" },
+      "anchors": { "cabin": [11.15, 0.07, 3.85, -0.28], "stairs": [8.45, 0.08, 3.0, 0.45], "bench": [10.7, 0.08, 5.75, -0.65], "lake": [11.5, 0.07, 0.5, -0.4] },
+      "practices": [{ "id": "trace-ice-light", "label": "辨认冰里留下的光", "anchor": "lake", "pose": "observe" }]
+    }
+  ],
+  "routes": [
+    { "id": "old-road-to-snowline", "from": "tidal-old-road", "fromAnchor": "snow-road", "to": "snowline-stop", "surface": "boardwalk", "vehicle": "post-cart", "waypoints": [[-24.0,24.85],[-19.5,20.8],[-15.2,13.5]] },
+    { "id": "snowline-post-road", "from": "snowline-stop", "fromAnchor": "exit", "to": "starlamp-post", "surface": "cobble", "waypoints": [[-7.05,2.7],[-4.05,0.25],[-2.5,-1.2]] },
+    { "id": "post-to-ice-house", "from": "starlamp-post", "to": "ice-story-house", "surface": "trail", "waypoints": [[1.95,0.65],[5.4,2.4]] }
+  ]
+}

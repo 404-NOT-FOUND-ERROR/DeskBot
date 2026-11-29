@@ -1,0 +1,107 @@
+{
+  "schema": "deskbot.life-preview.replay.v2",
+  "storyId": "snowline-late-run",
+  "storyVersion": 1,
+  "today": "receipt-at-the-post",
+  "frames": [
+    {
+      "id": "stay-for-supper",
+      "dayOffset": -2, "time": "17:54", "weather": "clear", "place": "warm-pot-courtyard",
+      "kind": "observation", "actor": "shaping-001", "scene": { "soup": "boiling" },
+      "cast": {
+        "shaping-001": { "anchor": "table", "pose": "idle" },
+        "pot-cook-001": { "anchor": "stove", "pose": "cook" }
+      }
+    },
+    {
+      "id": "ordinary-crossing",
+      "dayOffset": -2, "time": "18:21", "weather": "mist", "place": "tidal-old-road",
+      "kind": "happening", "actor": "pathfinder-001", "previous": "stay-for-supper",
+      "trip": { "id": "ordinary-evening-trip", "route": "old-road-to-snowline", "status": "in_transit" },
+      "ride": { "route": "old-road-to-snowline", "progress": 0.43, "passengers": ["pathfinder-001"] },
+      "cast": {
+        "pathfinder-001": { "anchor": "snow-road", "pose": "travel" },
+        "shaping-001": { "place": "warm-pot-courtyard", "anchor": "table", "pose": "eat" }
+      }
+    },
+    {
+      "id": "ordinary-arrival",
+      "dayOffset": -2, "time": "18:40", "weather": "mist", "place": "snowline-stop",
+      "kind": "completed", "actor": "pathfinder-001", "previous": "ordinary-crossing", "via": "old-road-to-snowline",
+      "practice": "brush-step", "sampleResult": "ordinary-trip-arrived",
+      "trip": { "id": "ordinary-evening-trip", "route": "old-road-to-snowline", "status": "arrived" },
+      "cast": { "pathfinder-001": { "anchor": "bench", "pose": "care" } }
+    },
+    {
+      "id": "snow-holds-the-cart",
+      "dayOffset": -1, "time": "18:10", "weather": "heavy-snow", "place": "tidal-old-road",
+      "kind": "waiting", "actor": "pathfinder-001", "previous": "ordinary-arrival",
+      "trip": {
+        "id": "snowed-in-evening-trip", "route": "old-road-to-snowline", "status": "postponed",
+        "recheck": { "dayOffset": 0, "time": "17:00" }
+      },
+      "parcel": { "id": "green-tied-leaf-notes", "state": "waiting", "anchor": "parcel-shelf" },
+      "cast": {
+        "pathfinder-001": { "anchor": "junction", "pose": "observe" },
+        "shaping-001": { "anchor": "under-eaves", "pose": "idle" }
+      }
+    },
+    {
+      "id": "lamp-under-the-eaves",
+      "dayOffset": -1, "time": "18:37", "weather": "heavy-snow", "place": "tidal-old-road",
+      "kind": "completed", "actor": "shaping-001", "previous": "snow-holds-the-cart",
+      "trip": {
+        "id": "snowed-in-evening-trip", "route": "old-road-to-snowline", "status": "postponed",
+        "recheck": { "dayOffset": 0, "time": "17:00" }
+      },
+      "parcel": { "id": "green-tied-leaf-notes", "state": "waiting", "anchor": "parcel-shelf" },
+      "practice": "hang-shelter-lamp", "sampleResult": "lamp-hung-under-eaves",
+      "scene": { "shelterLamp": "tidal-old-road" },
+      "cast": {
+        "shaping-001": { "anchor": "under-eaves", "pose": "care" },
+        "pathfinder-001": { "anchor": "junction", "pose": "idle" }
+      }
+    },
+    {
+      "id": "carry-it-today",
+      "dayOffset": 0, "time": "18:23", "weather": "snow", "place": "tidal-old-road",
+      "kind": "happening", "actor": "pathfinder-001", "previous": "lamp-under-the-eaves",
+      "trip": {
+        "id": "rescheduled-evening-trip", "route": "old-road-to-snowline", "status": "in_transit",
+        "previousTrip": "snowed-in-evening-trip"
+      },
+      "ride": { "route": "old-road-to-snowline", "progress": 0.36, "passengers": ["pathfinder-001", "shaping-001"] },
+      "parcel": { "id": "green-tied-leaf-notes", "state": "aboard" },
+      "scene": { "shelterLamp": "tidal-old-road" },
+      "cast": {
+        "pathfinder-001": { "anchor": "snow-road", "pose": "travel" },
+        "shaping-001": { "anchor": "snow-road", "pose": "travel" }
+      }
+    },
+    {
+      "id": "unload-at-snowline",
+      "dayOffset": 0, "time": "18:42", "weather": "snow", "place": "snowline-stop",
+      "kind": "completed", "actor": "shaping-001", "previous": "carry-it-today", "via": "old-road-to-snowline",
+      "trip": { "id": "rescheduled-evening-trip", "route": "old-road-to-snowline", "status": "arrived" },
+      "parcel": { "id": "green-tied-leaf-notes", "state": "unloaded", "anchor": "parcel-platform" },
+      "sampleResult": "rescheduled-trip-arrived",
+      "scene": { "shelterLamp": "tidal-old-road" },
+      "cast": {
+        "shaping-001": { "anchor": "bench", "pose": "care" },
+        "pathfinder-001": { "anchor": "rail", "pose": "idle" }
+      }
+    },
+    {
+      "id": "receipt-at-the-post",
+      "dayOffset": 0, "time": "19:06", "weather": "snow", "place": "starlamp-post",
+      "kind": "completed", "actor": "shaping-001", "previous": "unload-at-snowline", "via": "snowline-post-road",
+      "practice": "deliver-post-parcel", "sampleResult": "green-tied-parcel-received",
+      "parcel": { "id": "green-tied-leaf-notes", "state": "received", "anchor": "parcel-drop" },
+      "scene": { "shelterLamp": "tidal-old-road" },
+      "cast": {
+        "shaping-001": { "anchor": "steps", "pose": "social" },
+        "pathfinder-001": { "anchor": "slot", "pose": "idle" }
+      }
+    }
+  ]
+}

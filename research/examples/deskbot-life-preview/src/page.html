@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <title>雾灯镇 · 聚形域</title>
+  <!-- preview-styles -->
+</head>
+<body>
+  <div class="site">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong>雾灯镇</strong><span>聚形域</span></div>
+      </div>
+      <nav class="region-nav" id="regions" aria-label="地区导航">
+        <button id="open-overview" type="button" aria-pressed="false">全域地图</button>
+      </nav>
+      <label class="story-select" for="story-choice">
+        <span>生活手记</span>
+        <select id="story-choice" aria-label="生活手记"></select>
+      </label>
+    </header>
+    <main class="workspace">
+      <div class="layout">
+        <div class="field-rail">
+          <section class="intro">
+            <h1 id="story-title"></h1>
+            <p id="story-summary"></p>
+            <div class="town-clock" aria-label="故事时间">
+              <span id="weather-symbol" class="weather-symbol" aria-hidden="true"></span>
+              <div><span id="scene-date"></span><strong id="scene-time"></strong></div>
+              <span id="scene-weather"></span>
+            </div>
+            <details class="atmosphere">
+              <summary>看天色</summary>
+              <div class="atmosphere-settings">
+                <label>时间 <select id="preview-time">
+                  <option value="">随手记</option><option value="06:15">清晨</option><option value="12:00">白昼</option>
+                  <option value="18:10">黄昏</option><option value="20:10">夜晚</option>
+                </select></label>
+                <label>天气 <select id="preview-weather"><option value="">随手记</option></select></label>
+              </div>
+            </details>
+          </section>
+
+          <aside class="notebook" aria-label="喵呜的生活手记">
+            <nav class="tabs" role="tablist" aria-label="生活手记页面">
+              <button id="tab-now" type="button" role="tab" aria-selected="true" aria-controls="life-page" data-tab="now">此刻</button>
+              <button id="tab-journal" type="button" role="tab" aria-selected="false" aria-controls="life-page" data-tab="journal" tabindex="-1">昨日手记</button>
+              <button id="tab-wish" type="button" role="tab" aria-selected="false" aria-controls="life-page" data-tab="wish" tabindex="-1">新的念头</button>
+            </nav>
+            <section class="notebook-content" id="life-page" role="tabpanel" aria-labelledby="tab-now" tabindex="0"></section>
+          </aside>
+
+          <details class="places">
+            <summary>地点索引</summary>
+            <div id="place-cards"></div>
+          </details>
+        </div>
+
+        <section class="map-panel" aria-label="聚形域地图">
+          <div class="map-header">
+            <div class="place-caption" id="place-caption">
+              <span class="place-emblem" id="place-emblem" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div><h2 id="place-name"></h2><p id="place-about"></p></div>
+            </div>
+            <div class="map-tools" id="map-tools" role="group" aria-label="地图视角">
+              <button id="map-play" class="map-play" type="button" aria-label="场景动效" aria-pressed="false"><i aria-hidden="true"></i></button>
+              <button id="map-pan" class="map-pan" type="button" aria-label="拖动旋转" aria-pressed="false">转动</button>
+              <span class="tool-rule" aria-hidden="true"></span>
+              <button id="zoom-out" class="tool-symbol" type="button" aria-label="缩小地图" title="缩小地图">−</button>
+              <span id="map-zoom" class="map-zoom" aria-label="地图缩放">100%</span>
+              <button id="zoom-in" class="tool-symbol" type="button" aria-label="放大地图" title="放大地图">+</button>
+              <span class="tool-rule" aria-hidden="true"></span>
+              <button id="rotate-left" class="tool-symbol" type="button" aria-label="向左转动地图" title="向左转动地图">↶</button>
+              <button id="rotate-right" class="tool-symbol" type="button" aria-label="向右转动地图" title="向右转动地图">↷</button>
+              <button id="reset-view" class="tool-symbol" type="button" aria-label="还原视角" title="还原视角">⟲</button>
+            </div>
+          </div>
+          <div class="world" id="world">
+            <canvas id="map-canvas" role="img" tabindex="0" aria-label="雾灯镇立体场景" aria-describedby="map-help map-keys"></canvas>
+            <p id="map-keys" class="sr-only">方向键平移，加减号缩放，Home 还原视角，空格播放或暂停场景动效。</p>
+            <p id="map-fallback" class="map-fallback" hidden>这台设备暂时画不出立体地图，地点和手记还可以照常查看。</p>
+            <div class="map-flags">
+              <span id="map-period" class="map-period" hidden></span>
+              <span id="map-free" class="map-period" hidden>自由视角</span>
+            </div>
+            <div id="map-compass" class="map-compass" aria-hidden="true"><span>北</span><i></i></div>
+            <div id="actor-labels" class="actor-labels" aria-hidden="true"></div>
+            <div id="region-markers" class="region-markers" aria-label="地图上的地区" hidden></div>
+          </div>
+          <div class="map-dock">
+            <p id="map-help" class="map-help">拖动平移 · Shift 拖动旋转 · 滚轮缩放</p>
+            <div class="map-ride" id="map-ride" hidden>
+              <label for="ride-progress">看沿途</label>
+              <input id="ride-progress" type="range" min="0" max="100">
+            </div>
+            <div class="map-actions">
+              <div class="view-options" id="view-options" role="group" aria-label="镜头取景">
+                <button data-view="scene" type="button" aria-pressed="true">斜览</button>
+                <button data-view="bird" type="button" aria-pressed="false">俯瞰</button>
+                <button data-view="orbit" type="button" aria-pressed="false">环看</button>
+              </div>
+              <select id="place-choice" aria-label="选择地点" hidden><option value="">地区一览</option></select>
+              <button id="return-to-story" class="secondary" type="button" hidden>回到手记地点</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+    </main>
+    <footer class="folio"><span id="world-count"></span><span>离线回放</span></footer>
+  </div>
+  <!-- preview-script -->
+</body>
+</html>
