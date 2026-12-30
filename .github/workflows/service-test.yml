@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check Ulemii focus sharing in an isolated town
+        run: node --test apps/huishui/test/companion.test.mjs
       - name: Install timezone data for the cognition runtime
         run: python -m pip install -r services/deskbot-cognition/requirements-test.txt
       - name: Select the CI Python explicitly
