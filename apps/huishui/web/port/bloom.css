@@ -1,0 +1,50 @@
+/* Dated flower pages use the same paper, ink and button sizes as the street journal. */
+.budIntro{margin-bottom:14px}
+.budIntro>div:first-child{max-width:530px}
+.budIntro h3,.plantShow h3,.budCard h3,.plantLibrary h3,.plantClips h3{font-size:19px;color:#214f49;margin:5px 0;line-height:1.45}
+.budIntro p,.plantShow p,.budCard p,.plantLibrary p{font-size:14px;line-height:1.7;margin:5px 0 10px;color:#536d62}
+.budIntro .kinJump{justify-content:flex-end}
+.plantShow,.plantLibrary,.plantClips{margin-top:18px}
+.plantShow>article,.budCard{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:16px;align-items:start}
+.plantShow>article{background:linear-gradient(130deg,#fffff1,#e9f2dd);padding:12px;border:1px solid #dcdfc7;border-radius:21px;margin-bottom:10px;align-items:center}
+.plantShow>article:not(:first-child){grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);background:#fcf9ed}
+.plantShow>article section{min-width:0}
+.plantShow small,.plantLibrary small,.plantClips small{font-size:12px;line-height:1.5;font-weight:500;color:#677965}
+.plantPhoto{border-radius:15px;position:relative;overflow:hidden;background:#d3ecdf;isolation:isolate}
+.plantPhoto img,.plantTiles img{display:block;aspect-ratio:1.63;width:100%;object-fit:cover}
+.plantPhoto small{position:absolute;left:9px;bottom:9px;padding:6px 11px;background:#143634dd;color:#fff6d7;border-radius:20px;line-height:1.35;font-size:12px;font-weight:600}
+.plantSign{align-items:center;display:flex;gap:10px;margin:8px 0;color:#346058;font-size:14px}
+.budCard aside .plantSign{margin-top:17px;font-size:17px}
+.waitingBud{font-size:13px;line-height:1.8;padding:13px 17px;color:#966035;margin:6px 0;background:#f7ead2;border-radius:14px}
+.plantTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 10px}
+.plantTiles button{background:#fffcf2;border:1px solid #e6dfcd;overflow:hidden;border-radius:16px;text-align:left;padding:0 0 9px;display:grid;align-content:start}
+.plantTiles b{margin:9px 10px 4px;color:#345448;font-size:15px}
+.plantTiles small{margin-inline:10px}
+.plantClips button,.foldTrail button{display:grid;align-items:center;width:100%;gap:10px;grid-template-columns:1fr 1.75fr 1.5fr auto;font-size:14px;padding:12px 6px;border-bottom:1px dashed #cccbbd;text-align:left;line-height:1.55}
+.plantClips button span,.foldTrail b{color:#395d50;font-weight:500}
+.foldTrail button{grid-template-columns:auto 1fr auto;gap:11px;position:relative}
+.foldTrail button span{padding:4px 10px;background:#d9efe0;color:#1c645b;border-radius:13px;font-weight:600;font-size:13px}
+.foldTrail button:nth-child(n+4) span{background:#f5e8c7;color:#94602b}
+.foldTrail button:last-child span{color:#fffdf3;background:#317964}
+.plantTiles button:hover,.plantClips button:hover,.foldTrail button:hover{color:#1d6256;background:#eaf3d9;border-color:#b3cab7}
+@media(max-width:730px){
+ .plantTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .budIntro .kinJump{justify-content:flex-start}
+ .plantShow>article,.plantShow>article:not(:first-child),.budCard{grid-template-columns:1fr;gap:10px}
+ .budCard{gap:20px}.plantPhoto img{max-height:240px}
+}
+@media(max-width:510px){
+ .plantTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .plantTiles b{margin:8px 8px 3px;font-size:14px}
+ .plantTiles small{margin-inline:8px;font-size:11px}
+ .plantShow>article{padding:10px}
+ .foldTrail button,.plantClips button{font-size:13px;gap:6px;padding:11px 0}
+ .foldTrail button span{font-size:12px;padding:4px 9px}
+ .plantClips button{grid-template-columns:1fr 1fr auto}
+ .plantClips button span{grid-column:2}
+ .plantClips button svg{grid-column:3;grid-row:1/3}
+}
+
+
+.budQuestions{margin-top:14px;border-top:1px dashed #cbc9b5;padding-top:11px;font-size:13px;line-height:1.6}
+.budQuestions span{font-size:12px;color:#64776b}

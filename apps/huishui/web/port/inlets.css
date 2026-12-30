@@ -1,0 +1,73 @@
+#dialog.inletPage{width:min(876px,96vw);--sea-ink:#184b52;--mint:#e5f0e3;--mild:#f8f3e9}
+.inletPage .dlgBody{display:flex;flex-direction:column;gap:15px}
+.inletPage .dlgBody>*{flex-shrink:0}
+.inletPage p,.inletPage small{line-height:1.68;margin:0}
+.inletPage small,.inletHint,.currentTag,.receiveRules p{color:#627571;font-size:12px}
+.inletPage h3{font-size:19px;line-height:1.42;letter-spacing:.015em;margin:0;font-weight:800;color:var(--sea-ink)}
+.inletNav{display:flex;gap:6px;padding:4px;border-radius:16px;background:#eaeedc}
+.inletNav button{padding:10px 5px;color:var(--sea-ink);font-size:14px;font-weight:750;border-radius:12px;flex:1;white-space:nowrap}
+.inletNav button[aria-pressed=true]{background:#1b555e;color:#fffcec}
+.inletBanner{display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden;border:1px solid #a4c8bd;background:var(--mint);border-radius:21px}
+.inletBanner>div{display:flex;flex-direction:column;justify-content:center;align-items:start;padding:22px 24px;gap:9px}
+.inletBanner small{font-weight:700;color:#377569;letter-spacing:.02em}
+.inletBanner p,.inletFold p,.currentWhy,.inletHeader{font-size:14px;color:#455e58}
+.inletBanner img{object-fit:cover;min-width:0;width:100%;height:100%;min-height:173px}
+.inletBanner h3{font-size:22px}
+.inletBtns,.inletHeader,.inletBudget,.inletLine{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inletHeader,.inletBudget{justify-content:space-between}
+.inletBudget{background:var(--mild);border-radius:15px;min-height:55px;padding:12px 16px;color:var(--sea-ink)}
+.inletBudget span{color:#5b706b;font-size:13px;margin-left:6px}
+.inletBudget .measure{display:flex;flex:0 0 46%;gap:5px}
+.inletBudget i{height:11px;border-radius:4px;flex:1;background:#d9dfcf}
+.inletBudget i.full{background:#349688}
+.inletBudget i.no{background:transparent;border:1px dashed #ccbda0}
+.inletGrid,#receiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.inletTile{display:flex;align-items:center;gap:12px;border-radius:15px;padding:9px 11px;color:var(--sea-ink);border:1px solid #e3decd;text-align:left;background:#fffdfa}
+.inletTile img{width:74px;height:76px;border-radius:10px;object-fit:cover}
+.inletTile span{display:grid;flex:1;gap:3px}
+.inletTile b{line-height:1.45;font-size:14px}
+.inletTile:hover{background:#eff9f1;border-color:#70b6aa}
+.currentWhy,.inletFold,.receiveRules{background:var(--mild);border:1px solid #e6dfcf;border-radius:18px;padding:14px 18px}
+.currentWhy summary{cursor:pointer;font-weight:700}
+.currentWhy p{margin-top:8px}
+.parcelSteps{padding:0;list-style:none;counter-reset:parcelno;margin:0}
+.parcelSteps li{display:grid;align-items:center;column-gap:12px;position:relative;grid-template-columns:36px auto max-content;padding:10px 0;counter-increment:parcelno}
+.parcelSteps li:before{content:counter(parcelno);border-radius:50%;display:grid;place-items:center;color:#fff7c8;font-weight:800;background:#216565;width:33px;height:33px;grid-row:span 2}
+.parcelSteps strong{grid-column:2;font-size:15px;color:var(--sea-ink)}
+.parcelSteps li div{grid-column:3;grid-row:1/3;display:flex;gap:12px}
+.parcelSteps li:not(:last-child):after{content:'';position:absolute;background:#92baaa;left:16px;width:2px;bottom:-15px;height:29px}
+.foldSet{display:flex;flex-wrap:wrap;gap:7px}
+.foldSet button{padding:8px 13px;border-radius:11px;color:var(--sea-ink);background:white;border:1px solid #dfd5be;font-size:13px}
+.foldSet button[aria-pressed=true],.foldSet button:hover{background:#2b6258;color:white}
+.inletLine input{min-width:90px;flex:1;font-size:15px}
+.inletFold,.receiveRules{display:grid;gap:13px}
+.inletFold label,.receiveRules label{display:flex;gap:9px;align-items:center;font-size:14px;cursor:pointer}
+.inletFold select,.receiveRules select{width:auto;padding:7px 13px}
+.receiveRules .inletBtns{justify-content:flex-end}
+.receiveRules input[type=checkbox]{width:17px;height:17px;accent-color:#1b6662;flex:none}
+#receiveList label,.cityIn{padding:11px;border-radius:13px;background:white;border:1px solid #e8e0cf;font-weight:650}
+#receiveList label:has(:checked),.cityIn:has(:checked){background:#e2f3e6;border-color:#89c3a9}
+#receiveList small{display:block;font-weight:500}
+.inletPage a{font-weight:700;color:#216565;text-decoration:underline}
+.receiveRules .link{font-size:13px}
+@media(max-width:1350px){.portRight .exteriorNav{display:none}}
+@media(max-width:670px){
+ .inletPage .dlgBody{gap:12px}
+ .inletNav{gap:0;padding:3px}
+ .inletNav button{font-size:12px;padding:10px 3px}
+ .inletBanner{grid-template-columns:1fr}
+ .inletBanner img{height:18vh;min-height:110px;grid-row:1}
+ .inletBanner>div{padding:13px 15px;gap:5px}
+ .inletBanner h3{font-size:18px}
+ .inletGrid{grid-template-columns:1fr}
+ .inletBudget .measure{flex-basis:100%}
+ .parcelSteps li{grid-template-columns:34px 1fr;column-gap:7px}
+ .parcelSteps li div{grid-column:2;grid-row:3;gap:8px;flex-wrap:wrap}
+ .parcelSteps li:not(:last-child):after{height:43px;bottom:-6px}
+ .receiveRules,.inletFold{padding:13px}
+ .receiveRules label,#receiveList label{font-size:13px}
+ #receiveList label{padding:8px 6px;gap:5px}
+ #receiveList{gap:7px}
+ .inletLine .btn{font-size:13px;padding:9px}
+ .inletPage .inletBtns{justify-content:start}
+}

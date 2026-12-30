@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8ed">
+  <meta name="color-scheme" content="light">
+  <title>小满的九十天 · 洄水镇</title>
+  <link rel="icon" href="/town/moon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/port/paths.css">
+  <script defer src="/vendor/three.min.js"></script>
+  <script type="module" src="/port/lifebook.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/town#port"><img src="/town/moon.svg" alt="" width="30" height="30">洄水镇 <small>DeskBot</small></a>
+  <nav><button id="method">这次演练怎么做的</button><a href="/town#port" id="home">回到小镇 <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="content" aria-busy="true">
+  <div class="heading">
+    <div class="caption"><h1>小满的九十天</h1><p>同一天搬来。假如那封信一直没寄出去呢？</p></div>
+    <label>世界种子<select id="seed" aria-label="选择世界种子"><option>正在翻开手记</option></select></label>
+  </div>
+  <nav id="arms" aria-label="在同一个起点改变输入"></nav>
+  <section class="spread" id="spread">
+    <div class="visual">
+      <div id="stamp" aria-hidden="true"></div>
+      <canvas id="doll" tabindex="0" aria-label="角色与两件作品，可以左右拖动"></canvas>
+      <div class="scenery" hidden><img alt="来自洄水镇的手绘合照" src="/art/neighbors.png"></div>
+      <div class="playtools"><button id="guest" hidden>和朋友合影</button><button id="pose" title="暂停动作" aria-label="暂停动作"></button></div>
+      <div id="goods"></div>
+    </div>
+    <article class="story" aria-live="polite">
+      <header><div id="chapter"></div><button id="later">后来呢 <span aria-hidden="true">→</span></button></header>
+      <h2 id="title">正在翻开手记…</h2>
+      <blockquote id="words"></blockquote>
+      <div id="slice"></div>
+      <div class="foot"><button id="open">翻开完整经过</button><span id="step"></span></div>
+    </article>
+  </section>
+  <section class="strip">
+    <div class="stripTop"><h3>这一路，它想当过…</h3><button id="compare">对照四条生活</button></div>
+    <div id="chapters" aria-label="翻到某次愿望"></div>
+  </section>
+  <div class="colophon"><span id="credit">同一个人，四种生活。</span><button id="branchInfo">查看这组输入</button></div>
+</main>
+<dialog id="reader" aria-labelledby="head"><header><h2 id="head"></h2><button id="close" aria-label="合上手记">×</button></header><div id="paper"></div></dialog>
+<noscript>请开启 JavaScript，在本机翻阅平行手记。</noscript>
+</body>
+</html>

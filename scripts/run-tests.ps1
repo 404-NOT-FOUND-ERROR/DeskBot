@@ -55,4 +55,12 @@ try {
   Pop-Location
 }
 
-Write-Output 'DeskBot architecture, cognition, service, voice and frontend checks passed. Real-model and natural-life acceptance are separate.'
+Push-Location (Join-Path $repoRoot 'apps\huishui')
+try {
+  & node --test --test-concurrency=1
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} finally {
+  Pop-Location
+}
+
+Write-Output 'DeskBot architecture, cognition, service, voice, frontend and Huishui town checks passed. Real-model and natural-life acceptance are separate.'

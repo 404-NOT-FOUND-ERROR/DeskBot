@@ -1,0 +1,4795 @@
+{
+  "common": [
+    {
+      "id": "front",
+      "type": "inner",
+      "parent": "head",
+      "color": "#DED8CE",
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "packet": "b559fa2dbe24804c3e0d"
+    },
+    {
+      "id": "glass",
+      "type": "inner",
+      "parent": "head",
+      "color": "#12182B",
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "packet": "b4da70868db18c933109"
+    },
+    {
+      "id": "rear",
+      "type": "inner",
+      "parent": "head",
+      "color": "#C0C0C7",
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "packet": "b92882d2791c9856f342"
+    },
+    {
+      "id": "base",
+      "type": "inner",
+      "parent": "body",
+      "color": "#BFBFBF",
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "packet": "29e70c40af4d1c0c7e08"
+    },
+    {
+      "id": "lid",
+      "type": "inner",
+      "parent": "body",
+      "color": "#ACAEB3",
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "packet": "5a3d29b9a464dcbf3919"
+    }
+  ],
+  "frame": {
+    "origin": [
+      0.23799000000000003,
+      -0.24334769515630966,
+      67.95826460596614
+    ],
+    "axes": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -0.3420201433256687,
+        0.9396926207859084
+      ],
+      [
+        0,
+        0.9396926207859084,
+        0.3420201433256687
+      ]
+    ],
+    "mic": [
+      {
+        "origin": [
+          -24.630836938939794,
+          6.8411567026022775,
+          86.89287159964994
+        ],
+        "direction": [
+          -0.5481614004622369,
+          0.6027018379659468,
+          0.5798875525097504
+        ],
+        "diameter_mm": 1.5
+      },
+      {
+        "origin": [
+          25.106816938939794,
+          6.8411567026022775,
+          86.89287159964994
+        ],
+        "direction": [
+          0.5481614004622369,
+          0.6027018379659468,
+          0.5798875525097504
+        ],
+        "diameter_mm": 1.5
+      }
+    ],
+    "glass_local_bounds": [
+      [
+        -27.575760462036133,
+        -27.576842653349697,
+        11.352214444478303
+      ],
+      [
+        27.575759313354492,
+        27.576902209613415,
+        14.04620046849314
+      ]
+    ]
+  },
+  "models": [
+    {
+      "id": "beacon-cloud",
+      "title": "潮汐灯塔 · 枕云",
+      "head": "beacon",
+      "body": "cloud",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        94.078,
+        91.846,
+        145.902
+      ],
+      "holes": [
+        [
+          -15.64,
+          14.67
+        ],
+        [
+          13.83,
+          18.74
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 112.13,
+      "seconds": 16036,
+      "package_sha256": "e066413eee19415897ba272b7552a957af9900c77da72da4dc576e02fee9c9a9",
+      "max_plate_error_mm": 0.0000010439719613438534,
+      "sampled_wall_min_mm": 1.47847,
+      "shell_gap_mm": 1.642,
+      "head_added_g": 60.278,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "53d6e312e0a4ba147055"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "7b75c2f708623ebfb07d"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "2d74f87e073217f80b50"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "f9db4fad59ab8a2ef3f2"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ca5cb01594cca27dcc17"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "af533d7a61a4824d07d4"
+        }
+      ]
+    },
+    {
+      "id": "beacon-stand",
+      "title": "潮汐灯塔 · 并足",
+      "head": "beacon",
+      "body": "stand",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        94.078,
+        86.473,
+        145.899
+      ],
+      "holes": [
+        [
+          -9.61,
+          13.36
+        ],
+        [
+          -14.16,
+          28.65
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 104.03,
+      "seconds": 15158,
+      "package_sha256": "3e21f0aa7b747cb008150d7ed7a4d6695799a1ef1cfc16d674ec8b009b68456c",
+      "max_plate_error_mm": 0.0000010374526018588636,
+      "sampled_wall_min_mm": 1.47847,
+      "shell_gap_mm": 1.6469,
+      "head_added_g": 60.278,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "53d6e312e0a4ba147055"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "7b75c2f708623ebfb07d"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "0b469aae504c7165d93d"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "887346dbc1a426c0944f"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "25356a92a3c7b8c1e08b"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "e89b6f101c678e49d283"
+        }
+      ]
+    },
+    {
+      "id": "beacon-tide",
+      "title": "潮汐灯塔 · 星潮斗篷",
+      "head": "beacon",
+      "body": "tide",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        94.078,
+        86.979,
+        145.9
+      ],
+      "holes": [
+        [
+          -6.9,
+          8.3
+        ],
+        [
+          -10.03,
+          18.22
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 105.75,
+      "seconds": 15238,
+      "package_sha256": "0dff9eccd99714838bafa58b868a12c1b66ae15935b65933d0441833bc893f5a",
+      "max_plate_error_mm": 0.0000010374526018588636,
+      "sampled_wall_min_mm": 1.47847,
+      "shell_gap_mm": 1.6464,
+      "head_added_g": 60.278,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "53d6e312e0a4ba147055"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "7b75c2f708623ebfb07d"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "bc486cea7e598605c524"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "fac65495960d96841f86"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "7c0a9f2fc405ca1a466d"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "638fce763a19ae072ea9"
+        }
+      ]
+    },
+    {
+      "id": "whale-cloud",
+      "title": "驮雨鲸 · 枕云",
+      "head": "whale",
+      "body": "cloud",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        125.527,
+        99.077,
+        144.692
+      ],
+      "holes": [
+        [
+          1.72,
+          8.04
+        ],
+        [
+          14.52,
+          12.59
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 116.94,
+      "seconds": 17184,
+      "package_sha256": "90b30d2334d51213fa1a606f6979604ffc8141ddb81d2d05252a3255d264cf92",
+      "max_plate_error_mm": 0.0000010529432859598475,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6424,
+      "head_added_g": 61.214,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "6bf5872e84b3843325b6"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "0efffa65f00e36b712a1"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "109735797ac2b3167eeb"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "8824898e77268bc63d40"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "b3577cba6ebc26823db4"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "431bfccc6abea937ad8e"
+        }
+      ]
+    },
+    {
+      "id": "whale-stand",
+      "title": "驮雨鲸 · 并足",
+      "head": "whale",
+      "body": "stand",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        125.527,
+        93.704,
+        144.688
+      ],
+      "holes": [
+        [
+          10.5,
+          22.8
+        ],
+        [
+          -6.85,
+          8.25
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 108.72,
+      "seconds": 16312,
+      "package_sha256": "668087b3200a021058718e7f9f71446590310364be54184625a5781e50a03276",
+      "max_plate_error_mm": 0.0000010529432859598475,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6473,
+      "head_added_g": 61.214,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "6bf5872e84b3843325b6"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "0efffa65f00e36b712a1"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "88b310cf3e9b9c6665b9"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "8654e048399cb6d54c46"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "06260739dd4e4b0e60e9"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "251745e35bf88dd327cb"
+        }
+      ]
+    },
+    {
+      "id": "whale-tide",
+      "title": "驮雨鲸 · 星潮斗篷",
+      "head": "whale",
+      "body": "tide",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        125.527,
+        94.21,
+        144.689
+      ],
+      "holes": [
+        [
+          -12.48,
+          26.35
+        ],
+        [
+          15.54,
+          7.31
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 110.77,
+      "seconds": 16455,
+      "package_sha256": "1b310445f36647fc503c3d10ee62d50e908b84e2631c7010aad8143ac771a89e",
+      "max_plate_error_mm": 0.0000010529432859598475,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6468,
+      "head_added_g": 61.214,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "6bf5872e84b3843325b6"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "0efffa65f00e36b712a1"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "f04d21d87103cbcc5178"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "385c00b653f0bd4765fa"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "fb41bf61d0104dddd0c1"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "7d429f0988e28d33a507"
+        }
+      ]
+    },
+    {
+      "id": "orbit-cloud",
+      "title": "初行星 · 枕云",
+      "head": "orbit",
+      "body": "cloud",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        119.581,
+        97.648,
+        134.884
+      ],
+      "holes": [
+        [
+          -8.25,
+          26.22
+        ],
+        [
+          14.34,
+          25.37
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 115.9,
+      "seconds": 16934,
+      "package_sha256": "2b9a6ac9fe080c0746bbc81b019b50ab4008249769c79c57933f19d9a993e67a",
+      "max_plate_error_mm": 0.0000010439719613438534,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6424,
+      "head_added_g": 63.59,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "0ad27f36ba92aad56f47"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "00c676e87a0eae8914ad"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1f9cbc52cbe7e6111e8f"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "8727c03ef0f74973c933"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "4f9a5bd7ba3a0fefa06c"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "719379270786ee34ea89"
+        }
+      ]
+    },
+    {
+      "id": "orbit-stand",
+      "title": "初行星 · 并足",
+      "head": "orbit",
+      "body": "stand",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        119.581,
+        92.275,
+        134.881
+      ],
+      "holes": [
+        [
+          -9.21,
+          10.14
+        ],
+        [
+          8.7,
+          8.29
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 107.25,
+      "seconds": 15946,
+      "package_sha256": "3328d15ef82ca3627fedc75a8c75b87706c88d7a339a5a1b976631e62d74b70f",
+      "max_plate_error_mm": 0.0000010229461885165044,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6473,
+      "head_added_g": 63.59,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "0ad27f36ba92aad56f47"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "00c676e87a0eae8914ad"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "f4b13596ac237ae55586"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "8654e048399cb6d54c46"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "242dd812e6b75fc1c258"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "be25bb591bc6881cfd7d"
+        }
+      ]
+    },
+    {
+      "id": "orbit-tide",
+      "title": "初行星 · 星潮斗篷",
+      "head": "orbit",
+      "body": "tide",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        119.581,
+        92.781,
+        134.881
+      ],
+      "holes": [
+        [
+          13.17,
+          26.88
+        ],
+        [
+          12.23,
+          14.06
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 109.41,
+      "seconds": 16123,
+      "package_sha256": "e984e08f0cf0a68ed91419dce2bece5d80f766b8e11c5630f9c912ec8fc5bf23",
+      "max_plate_error_mm": 0.0000010221500231328207,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6468,
+      "head_added_g": 63.59,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "0ad27f36ba92aad56f47"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "00c676e87a0eae8914ad"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "87d7cf623f9b07493141"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "da61e31291b670603a6e"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "49081107bf1136a5c05b"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "f2d103548c1b437bc711"
+        }
+      ]
+    },
+    {
+      "id": "peach-cloud",
+      "title": "桃露花灵 · 枕云",
+      "head": "peach",
+      "body": "cloud",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        104.687,
+        94.923,
+        143.774
+      ],
+      "holes": [
+        [
+          9.77,
+          16.65
+        ],
+        [
+          14.24,
+          7
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 124.47,
+      "seconds": 18056,
+      "package_sha256": "a809efbf2aaf4ed8f68190d829b314824138a69f74d7c2c4d2fb050ee8370a7b",
+      "max_plate_error_mm": 0.0000010439719613438534,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6421,
+      "head_added_g": 72.047,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "91e70b66c0d2e1ef0754"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "cdc7336c19cfae29096b"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "e34a19d1e913b06d929e"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "8824898e77268bc63d40"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "cb5a56b3f42b2f2d4b84"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "aa564e528f605eb3b1e1"
+        }
+      ]
+    },
+    {
+      "id": "peach-stand",
+      "title": "桃露花灵 · 并足",
+      "head": "peach",
+      "body": "stand",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        104.687,
+        89.55,
+        143.771
+      ],
+      "holes": [
+        [
+          4.42,
+          6.96
+        ],
+        [
+          9.96,
+          29.54
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 116.29,
+      "seconds": 17186,
+      "package_sha256": "a9fbac047e423a63985a5722088fea95a66e51290dbac87a8c6e872354b451d1",
+      "max_plate_error_mm": 0.0000010229461885165044,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.647,
+      "head_added_g": 72.047,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "91e70b66c0d2e1ef0754"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "cdc7336c19cfae29096b"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "5739cd02e1e6fa5bd458"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "68a7382338ef8aefbb50"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "e66f83e8ba3a624511bb"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "6c883ef9eddf1dba4233"
+        }
+      ]
+    },
+    {
+      "id": "peach-tide",
+      "title": "桃露花灵 · 星潮斗篷",
+      "head": "peach",
+      "body": "tide",
+      "core": "545f09fe77a3ca80e8949204de749a42b903e28f7f20e6abfd47ad49fd1def66",
+      "mm": [
+        104.687,
+        90.056,
+        143.771
+      ],
+      "holes": [
+        [
+          -10.42,
+          22.27
+        ],
+        [
+          4.77,
+          10.14
+        ]
+      ],
+      "mount": "沿 +Y 从衣身内侧压入盲孔并固持，外观面连续",
+      "validated": false,
+      "machine": "Bambu Lab A1 mini 0.4 nozzle",
+      "filament": "Generic PLA @BBL A1M",
+      "grams": 118.17,
+      "seconds": 17324,
+      "package_sha256": "a14a9b1cb014248cfdb824eabcb4510828cac94f1f39465b16a31947c544fefd",
+      "max_plate_error_mm": 0.0000010139215346938768,
+      "sampled_wall_min_mm": 1.4785,
+      "shell_gap_mm": 1.6465,
+      "head_added_g": 72.047,
+      "plate_count": 3,
+      "fit_mm": 0.37992,
+      "pieces": [
+        {
+          "id": "head_front",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "91e70b66c0d2e1ef0754"
+        },
+        {
+          "id": "head_back",
+          "type": "head",
+          "parent": "head",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "cdc7336c19cfae29096b"
+        },
+        {
+          "id": "body_front",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "2c165b75ff38586ae791"
+        },
+        {
+          "id": "body_back",
+          "type": "body",
+          "parent": "body",
+          "color": "#E0D8CB",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "fac65495960d96841f86"
+        },
+        {
+          "id": "head_key0",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e42224f2163d77b14c47"
+        },
+        {
+          "id": "head_key1",
+          "type": "pin",
+          "parent": "head",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "e95df112dbcc5e3591f3"
+        },
+        {
+          "id": "head_mag_front0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "f89715735fff1feecac6"
+        },
+        {
+          "id": "head_mag_back0",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "59c606822aaba60d68f1"
+        },
+        {
+          "id": "head_mag_front1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "45cefd5e888a2528affe"
+        },
+        {
+          "id": "head_mag_back1",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "4e85da42c0af506be632"
+        },
+        {
+          "id": "head_mag_front2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "fa5165a0f679e3977a2a"
+        },
+        {
+          "id": "head_mag_back2",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "c4132709b5f8512a78e0"
+        },
+        {
+          "id": "head_mag_front3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            59,
+            0
+          ],
+          "packet": "4524e8483a24740709bb"
+        },
+        {
+          "id": "head_mag_back3",
+          "type": "mag",
+          "parent": "head",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -59,
+            0
+          ],
+          "packet": "fa389d669e606b2dbc45"
+        },
+        {
+          "id": "body_key0",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "3be8e6f6cca146373190"
+        },
+        {
+          "id": "body_key1",
+          "type": "pin",
+          "parent": "body",
+          "color": "#e5d1a1",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "17409ae9886f72188b7a"
+        },
+        {
+          "id": "body_mag_front0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "44766ef9c609657c06db"
+        },
+        {
+          "id": "body_mag_back0",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "92f7b8cb6b15cd79fb4c"
+        },
+        {
+          "id": "body_mag_front1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "1ec327ebb54ccbe1c415"
+        },
+        {
+          "id": "body_mag_back1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "6be35522f728d3b2f1d0"
+        },
+        {
+          "id": "body_mag_front2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "93edfd3401209a262f58"
+        },
+        {
+          "id": "body_mag_back2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "e3528bca294c33a0e5c2"
+        },
+        {
+          "id": "body_mag_front3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "ccb2258217ef32127426"
+        },
+        {
+          "id": "body_mag_back3",
+          "type": "mag",
+          "parent": "body",
+          "color": "#99a8b2",
+          "delta": [
+            0,
+            -54,
+            0
+          ],
+          "packet": "289c2da0835d32653c7b"
+        },
+        {
+          "id": "body_id_1",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "7785777557cdfa90b112"
+        },
+        {
+          "id": "body_id_2",
+          "type": "mag",
+          "parent": "body",
+          "color": "#ef8156",
+          "delta": [
+            0,
+            54,
+            0
+          ],
+          "packet": "6ba8f5e4c379b05be140"
+        }
+      ]
+    }
+  ],
+  "packets": {
+    "b559fa2dbe24804c3e0d": {
+      "n": 97998,
+      "f": 184122,
+      "rgb": false,
+      "sha": "49475f01c50db699670a8c482301dc6dd42491476e8e022124e414eef341fbfe"
+    },
+    "b4da70868db18c933109": {
+      "n": 1756,
+      "f": 2102,
+      "rgb": false,
+      "sha": "30f7ff644342f32f054adec034a96218afc7d3a9d3f02aa87c0b43d88dc79e76"
+    },
+    "b92882d2791c9856f342": {
+      "n": 58106,
+      "f": 82296,
+      "rgb": false,
+      "sha": "3fdaf25680bc7c13123754d7e56588734e254fa60ef97e4f3cdb0cf6a348d89d"
+    },
+    "29e70c40af4d1c0c7e08": {
+      "n": 198697,
+      "f": 383436,
+      "rgb": false,
+      "sha": "42b5e630412a86fc1da0e437ca7d5cbd06ba175a86d1166446c2319c25a5e3bd"
+    },
+    "5a3d29b9a464dcbf3919": {
+      "n": 19492,
+      "f": 26382,
+      "rgb": false,
+      "sha": "723d0f669a2e11c703049305677d20fca232878992eabd9d38dcd7501f914529"
+    },
+    "53d6e312e0a4ba147055": {
+      "n": 84772,
+      "f": 160712,
+      "rgb": true,
+      "sha": "cff9e6fdc894f5af9da518f7d7c491a634902fa940e537b9c9a4817b56b3b85a"
+    },
+    "7b75c2f708623ebfb07d": {
+      "n": 54005,
+      "f": 98488,
+      "rgb": true,
+      "sha": "76b93cbbea6e548f649b44a183cc44b65d74ce3df08b21d8a37713af4f927534"
+    },
+    "2d74f87e073217f80b50": {
+      "n": 52348,
+      "f": 96396,
+      "rgb": true,
+      "sha": "a6b8967ae6ec539f449446816d3d2000c39c35ef3b563af14c273f36dc086757"
+    },
+    "f9db4fad59ab8a2ef3f2": {
+      "n": 37517,
+      "f": 67142,
+      "rgb": true,
+      "sha": "d4a921e5908bca6bc78435f063fe816465b68e8cbf82433f8f774047940fa57e"
+    },
+    "e42224f2163d77b14c47": {
+      "n": 864,
+      "f": 860,
+      "rgb": false,
+      "sha": "81b88773b096286be6919b557ede1b6a6d9c8611dbc2ceee0a6f4c76a5a1cd4e"
+    },
+    "e95df112dbcc5e3591f3": {
+      "n": 864,
+      "f": 860,
+      "rgb": false,
+      "sha": "03599dfe1a2ca07d43f2110f662a813a56d704a5781f9da2dbb20714d66944ed"
+    },
+    "f89715735fff1feecac6": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "ab42406482bcdf25e6845dc6b14f65b24d72000ea70ea584932e3b3ae8284f1f"
+    },
+    "59c606822aaba60d68f1": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "8cd5f1dc7191fda551e8b73af4f4a8c45a180cb813270ea885f856aabdb16596"
+    },
+    "45cefd5e888a2528affe": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "b46e3edf12369bdf171d0823a10ca9bdcaf48a4fb717b0cd4bf673b3f3eab540"
+    },
+    "4e85da42c0af506be632": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "f822240c76a6987deb93b63b0d53c120a59564efb74de7cd35b321413ad92d84"
+    },
+    "fa5165a0f679e3977a2a": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "e3256e8c5262226db6f8b75a5654f3dfb583adca6b1420982b5fe4afd35916bb"
+    },
+    "c4132709b5f8512a78e0": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "78b8c4ddbe67b7744ab31e8acd0ddb2105c5a73df572e73029f8c1536d6afb00"
+    },
+    "4524e8483a24740709bb": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "28fbcbdc71409f8789a6adf41b2c7fc4acde313760f123fca84b97dbcc7be5f1"
+    },
+    "fa389d669e606b2dbc45": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "aeec8aa03c83242be5379d69f9c3610f88d24173d591128c25756f2ce80e5e1c"
+    },
+    "3be8e6f6cca146373190": {
+      "n": 864,
+      "f": 860,
+      "rgb": false,
+      "sha": "663df55a55d77cf21621da12a98fc75f233ce00dc93c3f2a34dceee420145c22"
+    },
+    "17409ae9886f72188b7a": {
+      "n": 864,
+      "f": 860,
+      "rgb": false,
+      "sha": "26cfc33bb524423e3e0c35cd56a4ea84d98675b3971be1643e93e245fe8e6a2e"
+    },
+    "44766ef9c609657c06db": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "62bc16a8301abbfcf39560437c701bf925a53e0a70cdc7129a64c32d4f321f96"
+    },
+    "92f7b8cb6b15cd79fb4c": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "48a2fd86ff45ced6e2d11dc71741da84779cd19515c6c8103fb31ef0aedce7f0"
+    },
+    "1ec327ebb54ccbe1c415": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "f603e42eda85567abe6a7b041f03273d2015c5f9b2a290c31fa3a78ca1a7fbad"
+    },
+    "6be35522f728d3b2f1d0": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "3ddd76093b27030f7b27378d614b000206a6bd4104fba9171c676724ad8cee7b"
+    },
+    "93edfd3401209a262f58": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "0b2722f8e41ca3dcba985b515d49adf053f29f007026fe69d01007da17ccbc57"
+    },
+    "e3528bca294c33a0e5c2": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "6889ec83cbad73477421ad73c17768d836e4f56a4737c40a839c2eb2b44a3988"
+    },
+    "ccb2258217ef32127426": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "d2624874ee1346e1481750c8881fe39f16a0724b57ac3b341a2e55af86088c8d"
+    },
+    "289c2da0835d32653c7b": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "4421107183a2c22cdf4e182df5f1cc14668305145775c38e5f54842ca90abd28"
+    },
+    "ca5cb01594cca27dcc17": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "f8ac224bc0b31c2aa67ccc9a80ec14585a91bf7cd9adb1004cec79fd62dd5d59"
+    },
+    "af533d7a61a4824d07d4": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "dbe59ad9be4869ffc8fdf9914bf282d5382a4367139dae181bfa66dee6ba4a26"
+    },
+    "0b469aae504c7165d93d": {
+      "n": 52916,
+      "f": 98152,
+      "rgb": true,
+      "sha": "d213bc7811c33cd63c297ee3881aa343fe9f9be065567f1cb965eabb6c865ffb"
+    },
+    "887346dbc1a426c0944f": {
+      "n": 29973,
+      "f": 52544,
+      "rgb": true,
+      "sha": "3986e37068055d9daa813384613aad495cad73509ebe58506628140fce1872bf"
+    },
+    "25356a92a3c7b8c1e08b": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "0443c96273647f3ed1158fd38de17fd268e2fc732f72c9fb8d3b800c166133ff"
+    },
+    "e89b6f101c678e49d283": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "4964f92c447b6111696fad7d15a4dc01e344854c9d270e35a3cb076be990c3aa"
+    },
+    "bc486cea7e598605c524": {
+      "n": 32814,
+      "f": 57706,
+      "rgb": true,
+      "sha": "c8037b3453e426602d4e43fb2ce8e252abcae9c4eaecd443184667ce4393907f"
+    },
+    "fac65495960d96841f86": {
+      "n": 31092,
+      "f": 54416,
+      "rgb": true,
+      "sha": "d05b6b194a81034cea0e9fa0d7f6249ca204ef38d0455848ceb8a2d4d724dd50"
+    },
+    "7c0a9f2fc405ca1a466d": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "5bea7ae4eed8e4b0f9ae15667b7f7ee8ac217a9eef54298c2b16a136039ac7bd"
+    },
+    "638fce763a19ae072ea9": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "30da5828b0e1548caf648a5688a5a950f619c92669b71e159cb5e37df659d094"
+    },
+    "6bf5872e84b3843325b6": {
+      "n": 77836,
+      "f": 147030,
+      "rgb": true,
+      "sha": "43a876a9fcaf4ce79ff847712b5c64f2038cc7419c693020e9a0d97e13eb43cb"
+    },
+    "0efffa65f00e36b712a1": {
+      "n": 71785,
+      "f": 134018,
+      "rgb": true,
+      "sha": "c7e8cf21d850c12efb19cc1cc8e9564ffeb40479522b54a7817cf7a7a740a70b"
+    },
+    "109735797ac2b3167eeb": {
+      "n": 52341,
+      "f": 96392,
+      "rgb": true,
+      "sha": "747598f0ffaecdc878bc7f163413d924970544306a65d7f4547e1569c4fe92aa"
+    },
+    "8824898e77268bc63d40": {
+      "n": 37517,
+      "f": 67142,
+      "rgb": true,
+      "sha": "2d9aba1c9782b947c63ef8dc654635179c6b2f9ae5533753cdf16209cc2545ee"
+    },
+    "b3577cba6ebc26823db4": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "13f2076b72c9a10603a43ce31cb27d855ec32619f2a38950ad2a7ae283a56f2d"
+    },
+    "431bfccc6abea937ad8e": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "161f61f3b14248bb4c79f1db14af6d7acdacec488a1983919401ab12236656ed"
+    },
+    "88b310cf3e9b9c6665b9": {
+      "n": 52911,
+      "f": 98148,
+      "rgb": true,
+      "sha": "90b261408591e414679b53c1dd7426664dcb72d42100bdd0982e9982fad0c408"
+    },
+    "8654e048399cb6d54c46": {
+      "n": 29973,
+      "f": 52544,
+      "rgb": true,
+      "sha": "8b3992b8ddd18d68149a8ee18425ac356e529c90799a925a88dbdd5c2c69864b"
+    },
+    "06260739dd4e4b0e60e9": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "2f19307fcf94cd4984d7adf82dbcfdd680faef2ea59f21f62edfb1f993f3d1b8"
+    },
+    "251745e35bf88dd327cb": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "3dd2cf7a951d63ed7470f3775a4069c4b02bf5c1f2995271b46deae1b95e0f65"
+    },
+    "f04d21d87103cbcc5178": {
+      "n": 32833,
+      "f": 57724,
+      "rgb": true,
+      "sha": "7432b7e1ec1bccfef84d2b80f4690aac123717fdff6f05a6ec1030866aec163c"
+    },
+    "385c00b653f0bd4765fa": {
+      "n": 31092,
+      "f": 54416,
+      "rgb": true,
+      "sha": "5b4fc3ee3a8dcce311a01db1e733a05848851d8405799228d01629ff89c43860"
+    },
+    "fb41bf61d0104dddd0c1": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "52efeb18e78659c6738511092ae399e16ef1284f2d37a19fae25ffe92f8a83f9"
+    },
+    "7d429f0988e28d33a507": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "f05f29b5548cfbf5594b67a900834c3277b81ffc3c14770efc1ce54b13bac758"
+    },
+    "0ad27f36ba92aad56f47": {
+      "n": 72438,
+      "f": 135272,
+      "rgb": true,
+      "sha": "e0152a9b97d9c512a5ca8353fe9e501026c1a846942f15adca284b552897d266"
+    },
+    "00c676e87a0eae8914ad": {
+      "n": 82881,
+      "f": 155270,
+      "rgb": true,
+      "sha": "0a234a8209e87be78304ddc3c66cfd7042bc1a4d8196801d96ddf308b801fbfe"
+    },
+    "1f9cbc52cbe7e6111e8f": {
+      "n": 52341,
+      "f": 96396,
+      "rgb": true,
+      "sha": "e7051f05e9dbd71e2a193ee48f5bb5835478c3c288de40579e5f94aca7e4cfc2"
+    },
+    "8727c03ef0f74973c933": {
+      "n": 37517,
+      "f": 67142,
+      "rgb": true,
+      "sha": "1c53ffeebc64e5cbe6d90b2c4401248227348efb14ea4a4f03a2ea79afa544c9"
+    },
+    "4f9a5bd7ba3a0fefa06c": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "26be896d4d9aa5842a0ca8fae32cbc6a7c04c4a4b766820546a7630181f04a61"
+    },
+    "719379270786ee34ea89": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "2facfa25aa83d26c17c75aa13224279a6316803c31feba09c683f443cc61a6c6"
+    },
+    "f4b13596ac237ae55586": {
+      "n": 52902,
+      "f": 98140,
+      "rgb": true,
+      "sha": "04084d5a700114227889c25312ade11ba3746cc8369803f9062874c6276729fc"
+    },
+    "242dd812e6b75fc1c258": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "796f2b2b36bb0a3670225e37e0f932ffc713b34e815823890d450ffee5ed7cb8"
+    },
+    "be25bb591bc6881cfd7d": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "19364584534216f32eceac271920ea1f464b7b58daa2679a49aa6355edce42f2"
+    },
+    "87d7cf623f9b07493141": {
+      "n": 32827,
+      "f": 57714,
+      "rgb": true,
+      "sha": "7354160eda72204491c63d5910bf07cb7c939016d222886242fcc8f3e9181916"
+    },
+    "da61e31291b670603a6e": {
+      "n": 31092,
+      "f": 54416,
+      "rgb": true,
+      "sha": "caa23a5b8c6c1b9ea69827aecc985938b718b957632a0f08d5a2ccbcd77b0423"
+    },
+    "49081107bf1136a5c05b": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "9b404bfc881b42191c2304c5edc8916b63fdbb18751c0cc1f916c659d50b394d"
+    },
+    "f2d103548c1b437bc711": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "54721c3a5759c5ad1f27d2fed8078625fe230d2a1a059b61b78993882fc5f40a"
+    },
+    "91e70b66c0d2e1ef0754": {
+      "n": 104696,
+      "f": 199242,
+      "rgb": true,
+      "sha": "3ce98478cd50d1bd01833dc67c90f536965953dc8ef0d2f74a6807b5997ab02e"
+    },
+    "cdc7336c19cfae29096b": {
+      "n": 100920,
+      "f": 190700,
+      "rgb": true,
+      "sha": "96b94e6ceb359648aa3988fc5b5be9d9471157f6a2f84f87a09c81958ace7a58"
+    },
+    "e34a19d1e913b06d929e": {
+      "n": 52350,
+      "f": 96408,
+      "rgb": true,
+      "sha": "e9b3b2d67363bbf779db762799bd823782f42af2e6377f706db153210fbc8748"
+    },
+    "cb5a56b3f42b2f2d4b84": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "78306a0421cd1e12b1fb970fd18cc080cd3ee6ae7dd66e82a126ac14ee4a4514"
+    },
+    "aa564e528f605eb3b1e1": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "536492253dd23ee4993557353baf275caf81e24917b5430a16041f73ed6e1ec0"
+    },
+    "5739cd02e1e6fa5bd458": {
+      "n": 52913,
+      "f": 98148,
+      "rgb": true,
+      "sha": "6298f2a5827ebf01b1318e07e97548f8cf4e25aca09750152a51b1b2b7adb18f"
+    },
+    "68a7382338ef8aefbb50": {
+      "n": 29973,
+      "f": 52544,
+      "rgb": true,
+      "sha": "5a671042e2f0d4ad530df8d867ede6644ee3afc8e21b7f9d121e11a49a04ad3f"
+    },
+    "e66f83e8ba3a624511bb": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "efa4f5bf5033d87d7ca89ef7cfa8eaf52de122e8731d49b3727aed96abc4e1e0"
+    },
+    "6c883ef9eddf1dba4233": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "e179f6daba7c77709c62bdb1be3a195308dafeb389940e33e5587f2df2cf1353"
+    },
+    "2c165b75ff38586ae791": {
+      "n": 32819,
+      "f": 57710,
+      "rgb": true,
+      "sha": "e6a4d8656ef9cd6f7a6cb30d57f87d0dc850f68e251e8c50d9b7e527f7465f57"
+    },
+    "7785777557cdfa90b112": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "1e30e60be0c3ec6532e608e2152b2bbb8d63d0a6748c822461c72ba81a9f2443"
+    },
+    "6ba8f5e4c379b05be140": {
+      "n": 256,
+      "f": 252,
+      "rgb": false,
+      "sha": "cbee87541dc42eb71c489c61568c5cc258e0d2731e4fc43d51a32082c6157fe0"
+    }
+  },
+  "fit": {
+    "digest": "82aa6c31915b73c7c53d94fffb753e0655098a58165678dbfbe917b9ed8ec341",
+    "files": [
+      "A-head-1.3mf",
+      "B-body-pins-1.3mf"
+    ]
+  }
+}

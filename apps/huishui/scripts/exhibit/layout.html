@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>洄水镇 · 街景模型馆</title>
+<style>/*SKIN*/</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none">
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="grab"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="home"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path d="M6 4l13 8-13 8Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="moon"><path d="M21 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="day"><circle cx="12" cy="12" r="5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#174c4c"/><g fill="#ffd58a"><path d="m28 7 2.7 8.2L39 18l-8.3 2.8L28 29l-2.9-8.2L17 18l8.1-2.8z"/><circle cx="13" cy="25" r="2"/></g><path d="M9 31q5 5 11 0t12 0t12 0M12 38q4 4 10 0t10 0t9 0" stroke="#a2e2d6" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div>洄水镇<small>HUISHUI</small></div></div>
+  <nav aria-label="选一个展区"></nav>
+  <span class="issue">街景模型馆<small id="number"></small></span>
+</header>
+<main>
+ <section id="stage" aria-label="三维展台">
+  <div id="water"></div>
+  <canvas tabindex="0" aria-label="拖动旋转，滚轮缩放，按空格暂停，按 Home 恢复"></canvas>
+  <div id="plate"><span id="serial"></span><span id="category"></span></div>
+  <div id="switch"><button id="pair" title="切换对照 (T)" hidden></button><button id="time"></button><button id="reset" title="恢复视角" aria-label="恢复视角"><svg><use href="#home"/></svg></button></div>
+  <div id="dock"><div id="acts"></div><div id="transport"><button id="go" aria-label="播放或暂停"></button><input type="range" id="progress" min="0" max="1" step=".001" aria-label="动画进度"><output id="timer"></output></div><p id="static">拖动模型旋转　·　滚轮缩放</p></div>
+  <div id="error" hidden></div>
+ </section>
+ <aside>
+  <div class="copy">
+   <div class="eyebrow"><span id="series"></span><span id="tag"></span></div>
+   <h1 aria-live="polite"></h1>
+   <p id="copy"></p>
+   <dl><div><dt>宽 × 高 × 深</dt><dd id="size"></dd></div><div><dt>三角面</dt><dd id="faces"></dd></div></dl>
+   <div id="take"><button id="glb"><svg><use href="#grab"/></svg>保存 GLB</button><button id="record"></button></div>
+  </div>
+  <div id="shelf">
+   <div id="panel"><b id="section"></b><div><button id="prev" aria-label="上一个"><svg><use href="#arrow"/></svg></button><span id="index"></span><button id="next" aria-label="下一个"><svg><use href="#arrow"/></svg></button></div></div>
+   <input type="search" placeholder="在本区找一找" id="find" aria-label="在本区搜索" hidden><p id="empty" hidden>没有找到，换个字试试</p>
+   <div id="list" aria-label="本区模型"></div>
+  </div>
+ </aside>
+</main>
+<footer><span>洄水镇　/　可复用数字模型　·　<em id="total"></em></span><span>本地离线　·　拖动旋转　·　方向键切换　·　空格暂停</span></footer>
+<script>/*ENGINE*/</script>
+<script id="archive" type="application/json">/*CONTENT*/</script>
+<script>/*VIEWER*/</script>
+</body>
+</html>

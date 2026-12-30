@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>海天放映簿 · 洄水镇</title>
+<style>/*THEME*/</style>
+</head>
+<body>
+<svg class="hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="rewind" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(15,12,12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.9 8h.2m3.8 4h.2m3.8 4h.2" stroke-width="3.4"/></g></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M10 3H3v7m11-7h7v7m0 4v7h-7M3 14v7h7"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<header>
+<div><svg viewBox="0 0 60 60" width="50" height="50" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#1c504e"/><path d="m28 7 3.2 11 11 3-11 3-3.2 11-3.2-11-11-3 11-3z" fill="#ffd380"/><g fill="none" stroke="#acded3" stroke-width="2.3" stroke-linecap="round"><path d="M10 35q6 6 12 0 8 7 15 0 7 6 13 0M15 43q3 3 7 0 9 7 16 0 4 3 7 0"/></g><circle cx="44" cy="13" r="2.4" fill="#fcf0cf"/></svg>
+<h1>海天放映簿<small>洄水镇　/　双台剧场</small></h1></div>
+<span>60 颗种子　·　240 次离线演练</span>
+</header>
+<main>
+<div id="curator"><nav aria-label="推荐对照"></nav><button id="draw"><svg aria-hidden="true"><use href="#dice"/></svg>抽两场</button></div>
+<section id="wall" aria-label="双台对照">
+<div id="left" class="bay"></div><div id="right" class="bay"></div>
+</section>
+<div class="playbar">
+<div class="time">
+<button id="run" aria-label="播放"></button>
+<button id="restart" title="从头开始" aria-label="从头开始"><svg aria-hidden="true"><use href="#rewind"/></svg></button>
+<input id="track" aria-label="双台对照进度" type="range" min="0" max="15.9" step=".01" value="0">
+<output id="now" for="track">0.0 / 15.9 s</output>
+<button id="home" title="复位视角" aria-label="复位视角"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+</div>
+<div class="chapters"><div id="stops" role="group" aria-label="看同一幕"></div>
+<div id="keytip">拖动画面旋转双台　·　空格暂停</div></div>
+</div>
+<div class="notes">
+<div><small id="label"></small><h2 id="question"></h2><p id="explain"></p></div>
+<details><summary>如何挑选和复用片段</summary>
+<p>在两边各选一组观测和一颗种子。下拉框按是否转交分组，列出每颗种子的接手者。两台按幕对齐，时间轴表示放映进度。没有转交的一侧会停在拾取动作末尾，字幕显示各自的镇上时刻。</p>
+<p>「动画」保存该场原速 GLB，单人场次没有停顿。不同演练可能共用造型和动作。动画不带台词，请另存记录。按 O 进入小镇的海天观测室，选择「读入重演」来重现该样本。离线放映不会修改镇史。</p>
+<p>演练使用同一个清晨作为起点，每次更换世界种子重新推演。三组持续变化的观测共做成 180 件作品，其中 30 次经人转交。其余 60 次孤立高浪都被筛掉。数据用于试验规则，不能推算实况发生比例。</p>
+</details></div>
+<p id="status" role="status"></p>
+</main>
+<script id="payload" type="application/json">/*CONTENT*/</script>
+<script>/*ENGINE*/</script>
+<script>/*VIEWER*/</script>
+</body></html>

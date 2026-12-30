@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "余晖图书馆",
+  "note": "星光从纸页间穿过。候车的人可以借走一小段黄昏，有些书却要等到下次流星经过才能读完。",
+  "art": "orbit",
+  "rule": "signal",
+  "home": "阅星阁",
+  "shop": "装订室",
+  "field": "星光收集台",
+  "mail": "借阅处",
+  "locals": ["栖栖", "瓦蓝", "岚七"],
+  "jobs": ["余晖装订师", "守夜馆员", "远行地图师"],
+  "material": "微光",
+  "machine": "压光机",
+  "paper": "星砂纸",
+  "open": 9, "close": 21, "slots": 2, "need": 2,
+  "fresh": 10, "rain": 11, "period": 5, "width": 2,
+  "activities": [
+    {
+      "id": "lastlight", "track": "beacon",
+      "title": "借给夜班的人一页黄昏",
+      "plans": ["把傍晚的颜色装订进书里", "看看错过日落的人会喜欢什么颜色"],
+      "stages": [
+        ["field", "evening", "在天刚擦黑时记下最后一抹橙色"],
+        ["shop", "open", "把两层薄纸夹进了一本无字书"],
+        ["mail", "friend", "请值夜的朋友把书页对着灯翻开"]
+      ],
+      "result": "纸页间亮起了第二次日落。", "souvenir": "橙色的半张借书卡"
+    },
+    {
+      "id": "margins", "track": "orbit",
+      "title": "找回星图里消失的小路",
+      "plans": ["弄清旧星图边缘为什么有一个缺口", "替一本写到一半的旅行记找个结尾"],
+      "stages": [
+        ["mail", "friend", "和朋友借来两张不同年代的星图"],
+        ["field", "stars", "看清了星图折痕里的三颗小星"],
+        ["home", "morning", "在缺口旁补了一条淡淡的虚线"]
+      ],
+      "result": "原来那是从旧车站回家的捷径。", "souvenir": "在折痕里找到的星图"
+    },
+    {
+      "id": "quietlist", "track": "whale",
+      "title": "为图书馆编一份声音目录",
+      "plans": ["试试分辨翻书和翅膀扇动的声音"],
+      "stages": [
+        ["mail", "morning", "坐在门口听第一本书被翻开"],
+        ["home", "day", "把录下的声音按轻重排了个序"]
+      ],
+      "result": "最轻的一声，来自有人悄悄夹回书签。", "souvenir": "第一张声音索引"
+    }
+  ]
+}

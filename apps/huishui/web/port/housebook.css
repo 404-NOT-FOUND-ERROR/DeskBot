@@ -1,0 +1,237 @@
+/* The surveyor's ledger */
+.coastPage{width:min(914px,96vw);--lake:#194950;--cloud:#f6f0e3;--golden:#ffdb88;--fog:#64756e;--moss:#e9f0df}
+.coastPage .dlgBody{display:flex;flex-direction:column;gap:15px;line-height:1.64;color:#2a4648}
+.coastPage .dlgBody>*{flex-shrink:0;min-width:0}
+.coastPage :is(h3,p,small,b){margin:0;overflow-wrap:anywhere}
+.coastPage p{font-size:14px}
+.coastPage small,.ashHint{font-size:12px;color:var(--fog)}
+.coastPage h3{font-size:19px;line-height:1.4;color:var(--lake)}
+.coastPage button:focus-visible,.bankPin:focus-visible,#shoreDock button:focus-visible{outline:3px solid #ed884c;outline-offset:2px}
+.ashTabs,.ashFigures,.ashSteps,.ashBtns,.ashPeople,.ashPart,.ashIntro,.ashPolicy,.ashWeatherPick,.ashWeatherPick label,.ashKey,.inletHouses,.foundThing{display:flex;align-items:center;gap:11px}
+.ashTabs{padding:4px;border-radius:16px;background:#e9eee0;gap:4px}
+.ashTabs button{font-size:14px;font-weight:750;color:var(--lake);text-align:center;padding:9px 3px;border-radius:12px;flex:1}
+.ashTabs button[aria-pressed=true]{background:#215759;color:#fffbea;box-shadow:0 3px 8px #21241926}
+.ashTabs button:not([aria-pressed=true]):hover,.ashTasks button:hover,.ashItem:hover,.ashRoom:hover,.ashTests button:hover,.ashPeople button:hover{background:#e1ebd8;border-color:#9bba9a}
+.ashCover,.ashWeather{display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;border-radius:21px;background:#184b50;color:#fff9e6;position:relative}
+.ashCover img,.ashWeather img{grid-row:1;grid-column:2;width:100%;height:100%;object-fit:cover;min-height:214px}
+.ashCover:before,.ashWeather:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#184b50 47%,transparent 67%);pointer-events:none}
+.ashCover>div,.ashWeather>div{display:flex;align-items:flex-start;justify-content:center;gap:10px;flex-direction:column;position:relative;grid-area:1/1/2/2;margin:23px 0 24px 25px}
+.ashCover small,.ashWeather small,.ashCover .link{color:var(--golden);font-weight:650}
+.ashCover h3,.ashWeather h3{font-size:24px;color:#fff8e3}
+.ashCover p,.ashWeather p{color:#fbf4dd;font-size:14px}
+.ashCover .btn.primary{background:var(--golden);border-color:#ffe8af;color:#273f41;box-shadow:0 3px 0 #d29b46}
+.ashCover .btn.primary:hover{background:#ffeaaf}
+.ashCover .ashBtns{padding-top:6px}
+.ashFigures{gap:0;justify-content:space-around}
+.ashFigures span{display:flex;align-items:center;justify-content:center;gap:6px;color:#576f66;font-size:13px;font-weight:600}
+.ashFigures b{font-size:21px;font-variant-numeric:tabular-nums;color:var(--lake);font-weight:780}
+.ashPart,.ashPolicy,.ashWeatherPick{justify-content:space-between}
+.ashPart{margin-top:4px}
+.ashBtns,.ashPeople,.foundThing,.inletHouses{flex-wrap:wrap;row-gap:8px;column-gap:16px}
+.nudge{padding:11px 15px;border:1px dashed #cdbb8e;background:#fff7e0;border-radius:14px}
+.memoBack{justify-content:space-between}
+.ashHint,.ashPolicy{padding:15px 17px;border-radius:14px;background:#f4eddc;font-size:14px;line-height:1.75}
+.ashPolicy p{font-size:13px;color:#5e6c5c}
+.ashPolicy .btn{flex-shrink:0}
+.ashTime{display:flex;flex-direction:column;border-top:1px solid #e1dccd}
+.ashRow{display:grid;grid-template-columns:auto 1fr auto;gap:15px;text-align:left;align-items:center;padding:11px 3px;border-bottom:1px solid #e1dccd}
+.ashRow>button{display:flex;flex-direction:column;text-align:left;color:var(--lake);gap:2px;font-size:14px;line-height:1.55}
+.ashRow>button:hover b{text-decoration:underline}
+.ashSeal{width:45px;min-height:28px;display:grid;place-items:center;font-size:12px;font-weight:700;border-radius:8px;background:#ebebd9;color:#65704c;flex:none}
+[data-kind="breakage"] .ashSeal,[data-kind="mending"] .ashSeal{background:#ffdfc4;color:#9d452a}
+[data-kind="openLot"] .ashSeal,[data-kind="openRoom"] .ashSeal,[data-kind="mended"] .ashSeal{background:#d4efce;color:#325e39}
+[data-kind="shoreUp"] .ashSeal,[data-kind="crossing"] .ashSeal{background:#d4ecf0;color:#186275}
+.coatEye,.ashRoom,.ashTasks button,.ashItem,.ashTests button,.ashPeople button{display:flex;align-items:center;color:var(--lake);gap:8px;text-align:left;font-size:14px;min-width:0}
+.coatEye{font-size:12px;font-weight:700;background:#e2eee1;border-radius:40px;padding:9px 13px}
+.coatEye svg{width:13px;height:13px}
+.coatEye:hover{background:var(--lake);color:#fffbe6}
+.ashFamilies,.ashTests,.ashTasks,.ashIslandList{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ashFamilies{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ashRoom,.ashTasks button,.ashTests button,.ashPeople button{border-radius:16px;background:#fcf8eb;padding:14px;border:1px solid #dcdccb;line-height:1.54}
+.ashRoom>span:not(.sprite),.ashTests button>span,.ashTasks button span{display:flex;flex:1;flex-direction:column;min-width:0}
+.ashRoom>span>small{color:#4f675a}
+.ashRoom>span>b{font-size:14px}
+.ashRoom i{display:flex;gap:3px;margin-top:6px}
+.ashRoom i s{width:16px;height:4px;border-radius:2px;background:#dedbcc}
+.ashRoom i s.ready{background:#43887a}
+.ashRoom>svg,.ashTasks button>svg,.ashTests button>svg,.ashPeople button>svg,.ashIntro>svg{flex-shrink:0}
+.ashTasks button{background:#edf4e4;gap:13px}
+.ashTasks button b{margin-bottom:3px}
+.ashIntro{padding:15px 19px;border-radius:21px;background:#e8f1dd;gap:17px}
+.ashIntro h3{margin-bottom:6px}
+.ashLead{display:grid;gap:5px}
+.ashLead h3{font-size:22px}
+.ashPeople button{padding:3px 15px 3px 7px;border-radius:33px}
+.inletHouses,.foundThing{padding:11px 15px;border-radius:13px;background:#e5efdb}
+.inletHouses b{width:100%}
+.foundThing span{flex:1}
+.ashPair{display:grid;grid-template-columns:1.68fr 1fr;gap:15px;align-items:center}
+.ashIslandList{gap:4px}
+.ashItem{padding:5px 7px;border-radius:10px;font-weight:700;font-size:13px}
+.ashItem small{display:block;font-weight:500}
+.ashItem b,.ashKey i{display:grid;place-items:center;border-radius:100%;width:24px;height:24px;flex-shrink:0}
+.ashKey{justify-content:space-evenly;font-size:12px;margin-top:10px;gap:5px}
+.ashKey span{display:flex;align-items:center;gap:6px}
+.ashKey i{width:12px;height:12px}
+.shoreInk{position:relative;border-radius:20px;overflow:hidden;border:1px solid #94c5ba}
+.shoreInk canvas{display:block;width:100%;height:auto}
+.islandWrap button.bankPin,.shoreInk button.bankPin{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);box-shadow:0 2px 4px #12454460;padding:0;font-weight:760;font-size:12px;width:27px;height:27px;border:2px solid #fffbe8;border-radius:100%}
+.islandWrap button.bankPin{width:22px;height:22px;font-size:11px}
+.shoreInk button.bankPin:hover,.islandWrap button.bankPin:hover{background:#ffebbe;color:#35352e;z-index:3;outline:3px solid #204c55}
+.coastPage .asleep{background:#f4fff3;color:#266576}
+:is(.coastPage,.islandWrap) .bankPin.disaster,.ashItem b.disaster,.ashKey i.disaster{background:#cc4d2b;color:white}
+:is(.coastPage,.islandWrap) .bankPin.complete,.ashItem b.complete,.ashKey i.complete{background:#245d41;color:white}
+:is(.coastPage,.islandWrap) .bankPin.silt,.ashItem b.silt,.ashKey i.silt{background:#e7c072;color:#4f3526}
+:is(.coastPage,.islandWrap) .bankPin.beam,.ashItem b.beam,.ashKey i.beam{background:#295c83;color:white}
+.ashKey i.asleep{border:1px solid #79ada3}
+.ashSteps{gap:4px}
+.ashSteps span{display:flex;gap:4px;align-items:center;justify-content:center;flex:1;white-space:nowrap;border-radius:11px;background:#e8e6da;color:#687165;padding:11px 6px;font-size:13px}
+.ashSteps .done{background:#225b50;color:#fffbea}
+.ashWeather{background:#6f392e;grid-template-columns:1.33fr 1fr}
+.ashWeather:before{background:linear-gradient(96deg,#6f392e 57%,transparent 82%)}
+.ashWeather img{min-height:0;max-height:212px}
+.ashWeatherPick,.ashWeatherPick label{flex-wrap:wrap;gap:8px;font-size:14px}
+.ashWeatherPick select{font:inherit;border-radius:11px;background:#f9f4e4;min-height:40px;padding:5px 12px;color:#214e55;border:1px solid #c4c9bb}
+.ashTests button{gap:14px;padding:14px 17px}
+.ashTests i{font-style:normal;font-size:12px;color:#685b2e}
+.ashTests button:disabled{opacity:.56}
+
+
+/* A short sequence recorded as part of the actual town. */
+#shoreDock{display:none}
+#harbor.inShore :is(.portBottom,#portGuide,#fieldDock,#streetLead,#freight){display:none}
+#harbor.inShore:not(.clean):not(.touring) #shoreDock:not(:empty){display:block;position:absolute;z-index:4;bottom:max(var(--inset),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(810px,94vw)}
+@media(min-width:941px){#harbor:not(.clean,.inYard,.inMemory,.touring,.inShore) .portView:has(>.placechip){left:calc(var(--inset) + 248px);transform:none}}
+#harbor.inShore:not(.clean) .portView{top:var(--inset);left:calc(var(--inset) + 248px);right:auto;transform:none}
+#harbor.inShore .portView button{max-width:255px;overflow:hidden;text-overflow:ellipsis}
+#harbor.inShore .portRight :is(.exteriorNav,.fieldEntry,.roamEntry){display:none}
+#harbor.inShore .portRight .roofsEntry.hc.round{display:flex}
+@media(max-width:880px){
+ #harbor.inShore:not(.clean) .portView{top:calc(var(--inset) + 113px);left:var(--inset)}
+ #harbor.inShore .portRight .roofsEntry.hc.round{display:none}
+}
+@media(max-width:700px){
+ #harbor.inShore:not(.clean) .portView{top:calc(var(--inset) + 108px)}
+ #harbor.inShore .portView .placechip{min-height:34px;font-size:12px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #harbor.inShore:not(.clean) .portView{top:var(--inset);left:40%}
+}
+.roofStrip,.bookViewer,.leafControls,.leafLinks,.roofDesc,.leafNav,.coatFoot,.leafStory button,.roofDesc b{display:flex;align-items:center;gap:8px}
+.roofStrip,.bookViewer{position:relative;gap:24px;margin:auto;background:#fff8e9fa;color:#25434c;border-radius:22px;padding:14px 17px 15px 22px;box-shadow:0 6px 23px #162e3c40,0 2px 0 #bbaa87;border:2px solid #fffce5;line-height:1.4;overflow:hidden}
+.roofStrip{width:max-content;max-width:100%;border-radius:44px;padding:7px 12px;gap:32px}
+.roofDesc,.leafStory button{font-size:15px;text-align:left;color:inherit}
+.roofDesc:hover b,.leafStory button:hover b{text-decoration:underline}
+.roofDesc small,.leafStory small{font-size:12px;color:#636b5a}
+.leafStory{flex:1;min-width:0}
+.leafStory button{flex-direction:column;align-items:flex-start;line-height:1.47;gap:3px;margin-top:3px}
+.leafStory b{font-size:17px}
+.leafStory span{font-size:13px}
+.leafNav{flex-direction:column;align-items:stretch}
+.leafControls button{display:flex;align-items:center;justify-content:center;height:37px;min-width:37px;border-radius:55px;font-size:13px;line-height:1;font-weight:700;background:#dfeada;color:#1e5353}
+.leafControls .coatFoot{padding:0 14px}
+.leafControls button:nth-child(2),.leafControls .coatFoot:last-child{background:#245656;color:#fffbe6}
+.leafControls button:disabled{opacity:.5}
+.leafControls button:hover:not(:disabled){background:#ffdb78;color:#4a3e27}
+.leafControls small{white-space:nowrap;font-size:12px;font-weight:700;min-width:43px;text-align:center}
+.leafLinks{justify-content:space-between}
+.leafLinks .link{font-size:12px;font-weight:700;white-space:nowrap}
+.leafTime{position:absolute;bottom:0;left:0;right:0;height:3px;background:#f0e1c4}
+.leafTime span{display:block;width:100%;height:100%;background:#319e91;transform:scaleX(0);transform-origin:left;transition:transform .3s linear}
+@media(max-width:1530px){.portRight .roofsEntry.hc.round span{display:none}.portRight .roofsEntry.hc.round{min-width:44px;padding:0}}
+@media(max-width:1230px){.portRight .roofsEntry.hc.round{display:none}}
+@media(max-width:850px){
+ .ashPair{grid-template-columns:1.2fr 1fr;gap:8px}
+ .ashFamilies{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ashRoom{padding:10px}
+ .ashCover>div,.ashWeather>div{margin:16px 0 17px 18px}
+ .ashFigures span{font-size:12px}
+ .ashHint,.ashPolicy{flex-direction:column;align-items:flex-start}
+ .ashWeatherPick{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:680px){
+ .coastPage .dlgBody{gap:12px}
+ .ashPair,.ashTasks,.ashTests{grid-template-columns:1fr}
+ .ashFigures span{flex-direction:column;gap:0;line-height:1.35}
+ .ashItem{padding:7px 9px;border:1px solid #d7dece}
+ .ashSteps{display:grid;grid-template-columns:repeat(3,1fr)}
+ .ashCover,.ashWeather{grid-template-columns:1fr;grid-template-rows:136px 1fr}
+ .ashCover img,.ashWeather img{grid-area:1/1/2/2;min-height:0;object-position:center 48%}
+ .ashCover>div,.ashWeather>div{grid-area:2/1/3/2;margin:7px 18px 17px;gap:7px}
+ .ashCover:before{background:linear-gradient(0deg,#184b50 calc(100% - 138px),transparent calc(100% - 91px))}
+ .ashWeather:before{background:linear-gradient(0deg,#6f392e calc(100% - 138px),transparent calc(100% - 91px))}
+ .ashCover h3,.ashWeather h3{font-size:20px}
+ .ashCover .ashBtns{gap:10px;padding-top:0}
+ .ashTabs button{font-size:13px}
+ .ashTime .ashRow{gap:9px}
+ .ashTime .ashRow>button{font-size:13px}
+ .ashRow small{font-size:11px}
+ .coatEye{font-size:0;gap:0;padding:12px}
+ .ashSeal{font-size:11px;width:36px}
+ .ashBtns{column-gap:14px}
+ .ashSteps span{padding:7px}
+ .ashIntro{padding:11px 13px;gap:9px}
+ .ashIntro .portrait{width:51px;height:51px}
+ .coastPage p,.coastPage .link,.coastPage .btn{font-size:13px}
+ .ashRoom{position:relative;flex-direction:column;gap:3px;align-items:flex-start}
+ .ashRoom>svg:last-child{position:absolute;top:19px;right:15px}
+ .ashRoom>span>b{font-size:13px}.ashRoom .sprite{align-self:flex-start}
+ .ashTime{margin-top:0}
+ .ashWeatherPick select{max-width:100%}
+ .ashTabs{gap:1px;padding:4px}
+ .shoreInk button.bankPin{width:25px;height:25px}
+ .bookViewer,.roofStrip{flex-direction:column;gap:9px;padding:12px 15px;border-radius:20px}
+ .roofStrip{width:100%}
+ .leafNav{width:100%;gap:5px}
+ .leafControls,.leafLinks{justify-content:space-evenly}
+ .leafStory{width:100%}
+ .leafStory b{font-size:15px}
+ .leafStory span{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .leafControls .coatFoot{padding:0 11px;gap:5px}
+ .leafControls .coatFoot svg{width:15px;height:15px}
+}
+@media(max-height:635px) and (orientation:landscape){
+ .bookViewer,.roofStrip{flex-direction:row;padding:7px 12px}
+ .leafStory span,.leafLinks{display:none}
+ .leafStory button{font-size:14px}
+ .leafControls{gap:5px}
+ .leafControls .coatFoot svg{display:none}
+}
+
+
+.ashCommons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(263px,100%),1fr));gap:9px}
+.ashCommons button{display:flex;align-items:center;gap:15px;padding:13px 16px;border-radius:15px;background:#e1e9ea;color:#275d63;text-align:left;font-size:15px}
+.ashCommons button:hover{background:#d7e4e5}
+.ashCommons span{flex:1;display:flex;flex-direction:column;line-height:1.53}
+:is(.coastPage,.islandWrap) .bankPin.copied,.ashItem b.copied,.ashKey i.copied{background:#795093;color:#fffbe8}
+@media(max-width:670px){.ashKey span{gap:3px}.ashKey i{width:9px;height:9px}.ashKey{font-size:11px}}
+
+
+.strandPost{position:relative;display:flex;align-items:center;gap:13px;padding:15px 18px;min-height:77px;isolation:isolate;overflow:hidden;width:100%;border:0;border-radius:19px;background:linear-gradient(105deg,#133f49,#276764);text-align:left;color:#fff9e5;box-shadow:inset 0 0 0 1px #afceae55}
+.strandPost:before,.strandPost:after{content:"";pointer-events:none;position:absolute;top:40%;left:38%;border:1px solid #b6e2c230;width:46%;height:125%;border-radius:50%;transform:rotate(-12deg);z-index:-1;box-shadow:0 0 0 8px #b6e2c213,0 0 0 14px #b6e2c211}
+.strandPost:after{top:-98%;left:48%;width:26%;transform:rotate(11deg)}
+.strandPost .twine,.windPlay{display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.strandPost .twine{width:46px;height:46px;border-radius:50%;color:#a7e8c2;background:#d4fada13;border:1px solid #bce3c47d}
+.strandPost b,.strandPost small{display:block}
+.strandPost small{font-size:12px;color:#fae3ad;letter-spacing:.04em}
+.strandPost b{margin-top:3px;font-size:17px;line-height:1.5;color:#fffaeb}
+.windPlay{margin-left:auto;color:#194948;background:#ffdb96;height:38px;padding:0 13px;gap:6px;border-radius:16px;font-size:13px}
+.strandPost:hover .windPlay{background:#ffefcd}
+@media(max-width:544px){.strandPost{gap:9px;padding:13px 12px}.strandPost .twine{display:none}.windPlay{font-size:12px;padding:0 10px;gap:3px}.strandPost b{font-size:15px}.strandPost small{font-size:11px;letter-spacing:0}}
+@media(max-width:350px){.windPlay strong{display:none}}
+
+
+.cinemaLink{display:flex;align-items:center;gap:12px;padding:13px 17px;border-radius:17px;color:#235850;background:#e1eee6;text-decoration:none;margin-top:2px}
+.cinemaLink span{flex:1;display:grid;gap:3px}
+.cinemaLink small{font-weight:470;font-size:12px;line-height:1.48}
+.cinemaLink b{font-size:14px}
+.cinemaLink:hover{background:#d1e5da}
+
+
+.voyageBar{border-radius:19px;padding:16px 19px;background:linear-gradient(130deg,#d8efe8,#e5efdc 91%);color:#194648}
+.voyageText{display:flex;gap:4px 11px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:16px;line-height:1.45}
+.voyageText span{font-size:14px;color:#307768;font-weight:650}
+.voyageNote{font-size:14px;line-height:1.7;margin-top:6px;color:#48665d}
+.voyageBar .ashBtns{margin-top:9px}
+.ashRow[data-kind=driftOff] .ashSeal{background:#cee8df;color:#14594e}
+@media(max-width:540px){.voyageBar{padding:14px}.voyageText b{width:100%}}

@@ -1,0 +1,30 @@
+.atDesk .row,.atDesk .newstools{flex-wrap:wrap}
+.atDesk .newsline,.deskThreads .newsline{display:flex;align-items:center;padding:0}
+.atDesk .newsline small,.deskThreads small,.deskRoute small{color:#4d6a60;font-size:13px;letter-spacing:.03em}
+.atDesk h2,.atDesk p,.deskCard p,.deskRoute p{overflow-wrap:anywhere}
+.atDesk .newstools{justify-content:space-between}
+.inkMark{display:inline-grid;place-items:center;flex:none;color:#236b63;width:43px;height:43px;border-radius:48% 52% 46% 54%;background:#e8f2eb}
+.inkMark>svg:not(.ico){width:32px;height:32px}
+.deskCard{background:#edf4ec;border:1px solid #dfeae2;padding:15px 21px 21px;border-radius:17px}
+.deskCard .inkMark{background:#fff9ed;transform:rotate(-10deg);box-shadow:0 0 0 2px #edf4ec,0 0 0 3px #b5cdbc}
+.deskCard small{font-size:13px;color:#477065}
+.deskCard p{margin:7px 0 0;font-size:19px;line-height:1.7;color:#174f45;letter-spacing:.015em;font-weight:600}
+.deskRoute{padding:0 0 0 8px;margin:3px 0 6px;list-style:none}
+.deskRoute li{position:relative;padding:0 0 19px 23px}
+.deskRoute li:last-child{padding-bottom:4px}
+.deskRoute li::before{content:"";position:absolute;background:#ceded4;top:12px;bottom:-12px;left:0;width:2px}
+.deskRoute li:last-child::before{display:none}
+.deskRoute li::after{content:"";position:absolute;top:7px;left:-4px;background:#7aab9b;border-radius:50%;width:10px;height:10px;box-shadow:0 0 0 3px white}
+.deskRoute li.deskNow::after{background:#d88748}
+.deskRoute p{margin-top:6px;font-size:15px;line-height:1.8}
+.deskNow small{color:#92521f;font-weight:600}
+.deskThreads .newsline{padding:15px 0;border-bottom:1px solid var(--line)}
+.deskThreads .newsline:last-child{border:0}
+@media(max-width:450px){.deskCard{padding:13px 15px}.deskCard p{font-size:17px}.deskRoute p{font-size:14px}.deskRoute li{padding-left:17px}}
+.deskCard p,.deskRoute p,.deskThreads .newsline p{text-wrap:pretty}
+@media(max-width:450px){
+  .deskLinks{justify-content:space-between}
+  .deskLinks a.soft{font-size:13px;padding-inline:12px}
+  .deskLinks a.soft:has(+a),.deskLinks a.soft+a{flex:1;justify-content:center}
+  .dialogbody:has(.deskCard){gap:12px;padding-bottom:19px}
+}

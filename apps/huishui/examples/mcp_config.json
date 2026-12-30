@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tablemate": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/DeskBot/apps/huishui/src/mcp.mjs"]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "art": "harbor",
+  "name": "潮间岛",
+  "home": "海边的阁楼",
+  "shop": "旧船坞",
+  "field": "浅滩",
+  "mail": "漂流邮局",
+  "rule": "tide",
+  "locals": [
+    "阿屿",
+    "苔米",
+    "北北"
+  ],
+  "jobs": [
+    "掌灯人",
+    "渡船木匠",
+    "潮汐记录员"
+  ],
+  "material": "海玻璃",
+  "machine": "磨轮",
+  "paper": "航海笺",
+  "open": 8,
+  "close": 18,
+  "slots": 1,
+  "need": 3,
+  "fresh": 0,
+  "rain": 24,
+  "period": 6,
+  "width": 3,
+  "note": "潮退才能捡到海玻璃。岛上只有一台磨轮，得和修船的人错开。"
+}

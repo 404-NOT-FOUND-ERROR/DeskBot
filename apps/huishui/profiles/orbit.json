@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "art": "orbit",
+  "name": "近星台",
+  "home": "观测舱",
+  "shop": "中继站",
+  "field": "接收阵列",
+  "mail": "信号塔",
+  "rule": "signal",
+  "locals": [
+    "阿澈",
+    "白露",
+    "弦"
+  ],
+  "jobs": [
+    "译码员",
+    "舱外技师",
+    "星图员"
+  ],
+  "material": "回波",
+  "machine": "解码盘",
+  "paper": "频谱卡",
+  "open": 7,
+  "close": 21,
+  "slots": 2,
+  "need": 3,
+  "fresh": 16,
+  "rain": 9,
+  "period": 5,
+  "width": 2,
+  "note": "远星转入视野时才收得到回波。回波会消散，流星雨能延长接收时段。"
+}

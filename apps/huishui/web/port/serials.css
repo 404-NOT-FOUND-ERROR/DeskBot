@@ -1,0 +1,102 @@
+/* A little stitched book. The same two figures on the cover appear in
+   the scenes. Keep the dated record next to it even on a short screen. */
+#dialog.serialDialog{width:min(927px,97vw)}
+#dialog.serialDialog .dlgBody{padding:15px 22px 17px}
+.serialReader,.serialSpread,.bookCover{display:grid;min-width:0}
+.serialReader{gap:15px}
+.serialTop,.pairSelectors,.serialTop>div,.pinPair,.serialGuide,.pairBottom,.pairMovie,.pairVisit,.shelfRow,.doubleFaces,.pairShelf,.pairBottom .link,.pairMoments li span{display:flex;align-items:center}
+.serialTop,.pairBottom{justify-content:space-between;gap:9px;flex-wrap:wrap}
+.serialTop>div{gap:15px}
+.pairSelectors{color:#ad6f43}
+.pairSelectors label{position:relative;display:block}
+.pairSelectors label>span{position:absolute;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.pairSelectors select{max-width:11em;min-width:7.7em;background:#f5f6ea;color:#224e49;border:1px solid #dce5d0;border-radius:12px;font-size:14px;font-weight:700;min-height:39px;padding:6px 12px;cursor:pointer}
+.pinPair{gap:6px;font-weight:700;font-size:13px;border-radius:11px;min-height:39px;padding:8px 13px;background:#fbebc1;color:#7e4a1e}
+.pinPair[aria-pressed="true"]{background:#205251;color:#fff8dc}
+.pinPair[aria-pressed="true"] svg{fill:#ffe09a;color:#ffe09a}
+.serialSpread{grid-template-columns:minmax(280px,.8fr) minmax(0,1.22fr);gap:23px}
+.bookCover{--fabric:#17404e;--light:#3c837b;--band:#ce7c4f;--sky:#f0d594;--ring:#ffe39680;position:relative;padding:31px 14px 25px 22px;color:#fff8e2;border-radius:7px 20px 20px 7px;background:linear-gradient(90deg,#132e4266,#53624210 4px,transparent 10px,#0715363b 12px,transparent 15px),radial-gradient(ellipse at 63% 35%,var(--light),transparent 64%),var(--fabric);box-shadow:inset 0 -3px 0 #0003,0 2px 0 #f1dfb1,0 4px 0 var(--fabric),0 5px 11px #1b273117;justify-items:center;align-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.bookCover[data-color="1"]{--fabric:#1e3653;--light:#41669c;--sky:#b4dddd;--band:#b06f2c}
+.bookCover[data-color="2"]{--fabric:#56304a;--light:#a55357;--sky:#f5cda2;--band:#ac6b30}
+.bookCover[data-color="3"]{--fabric:#214b3e;--light:#5e9470;--sky:#f2d89d;--band:#cf8154}
+.bookCover::before{position:absolute;content:"";inset:10px 9px 9px 19px;border:1px dashed var(--ring);border-radius:4px 14px 14px 4px;pointer-events:none;z-index:-1}
+.bookCover>small{color:#f6dca8;font-size:11px;font-weight:700;letter-spacing:.19em}
+.bookCover h3,.bookCover h4{color:#fff8de;font-family:var(--display);margin:0;font-weight:800}
+.bookCover h3{margin:8px 0;font-size:clamp(20px,2vw,25px);letter-spacing:.05em;line-height:1.35}
+.bookCover h4{font-size:18px;line-height:1.4;margin-top:9px}
+.bookCover h4 em{font:400 13px/1.3 var(--sans);color:#e8dcb7;padding:0 .3em}
+.bookCover p{margin:7px 0 16px;font-size:12px;color:#f7e3b9}
+.pairStudio{position:relative;isolation:isolate;width:min(96%,272px);aspect-ratio:1.5;overflow:visible}
+.pairStudio>div{position:absolute;inset:3% 8% 5%;border-radius:100% 100% 45% 45% /100% 100% 30% 30%;overflow:hidden;background:radial-gradient(ellipse at 32% 30%,#fff3c5 0 12%,transparent 12.5%),radial-gradient(ellipse at 68% 78%,#ffefb9 0 23%,transparent 24%),linear-gradient(185deg,var(--sky),#ffeac1);box-shadow:0 0 0 4px var(--fabric),0 0 0 5px var(--ring)}
+.pairStudio>div:after,.pairStudio>div:before{content:"";position:absolute;inset:45% -10% -11%;border-radius:80% 40% 0 0/65% 32% 0 0;background:var(--light);transform:rotate(-8deg)}
+.pairStudio>div:after{inset:65% -40% -35%;background:var(--fabric);transform:rotate(16deg)}
+.pairStudio>img{position:absolute;bottom:0;width:56%;left:0;z-index:1;transform:rotate(4deg);filter:drop-shadow(1px 5px 4px #17243d44)}
+.pairStudio>img+img{left:auto;right:-1.5%;bottom:1%;transform:scaleX(-1) rotate(3deg)}
+.pairStudio::before,.pairStudio::after{content:"✦";position:absolute;top:18%;right:5%;text-shadow:-18px -20px 0 #fff6c8ba;color:#fce59d;font-size:21px}
+.pairStudio::after{left:6%;right:auto;top:34%;font-size:13px}
+.pairMovie{background:#ffe6a7;color:#493407;gap:8px;border-radius:32px;padding:11px 22px;font-weight:800;font-size:14px;
+ box-shadow:inset 0 -2px 0 #9d642650}
+.pairMovie:hover,.pinPair:hover{filter:brightness(1.065)}
+.serialText{display:flex;flex-direction:column;min-width:0;justify-content:center;gap:8px}
+.pairMoments{position:relative;list-style:none;margin:0;padding:0 0 0 20px}
+.pairMoments:before{content:"";position:absolute;left:5px;width:1px;top:19px;bottom:10%;background:linear-gradient(#c69750 70%,transparent)}
+.pairMoments>li{position:relative;display:grid;align-items:start;padding:0;border-bottom:1px dashed #d8e2d9}
+.pairMoments>li:before{position:absolute;content:"";left:-20px;top:14px;width:11px;height:11px;border-radius:50%;background:#fbf1d0;border:2px solid #ba914f;box-shadow:0 0 0 3px #fffdf4}
+.pairMoments>li:last-child:before{background:#245f57;border-color:#245f57}
+.pairMoments>li.fresh:before{background:#f8b757}
+.pairMoments button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--ink);text-align:left;padding:11px 10px;width:100%;border-radius:12px}
+.pairMoments button:hover,.shelfRow:hover{background:#f6f2df}
+.pairMoments button b{font-size:15px;color:#224f49;font-weight:760;line-height:1.5;white-space:normal}
+.pairMoments button small{font-size:11px;color:#986330;font-weight:680;padding-right:92px;line-height:1.55}
+.pairMoments button p,.paperNote,.emptyEdition{font-size:13px;line-height:1.52;color:#516462;margin:0;white-space:normal}
+.pairMoments li span{gap:2px;pointer-events:none;font-size:11px;font-weight:650;position:absolute;top:11px;right:5px;color:#697e75}
+.serialText .kinJump{margin-left:20px;padding:6px 4px;justify-content:flex-start}
+.serialGuide,.serialReader .pairBottom small{color:#60716a;font-size:12px}
+.serialGuide{border-radius:11px;gap:8px;line-height:1.55;padding:11px 14px;background:#f2f5e7;color:#3d6358;margin:0}
+.serialGuide svg{min-width:15px}
+.pairBottom{margin-top:-5px}
+.pairShelf{overflow-x:auto;gap:8px;padding:3px 1px}
+.doubleFaces img{height:31px;width:31px;object-fit:contain}
+.doubleFaces img+img{margin-left:-8px}
+.pairVisit,.shelfRow{background:#f3f5eb;border-radius:12px;gap:8px;padding:6px 12px;font-size:13px;color:#315c51}
+.shelfRow{font-weight:690;flex-shrink:0;border:1px solid #dee4d7}
+.shelfRow[aria-pressed=true]{background:#faedc5;border-color:#d9bc85;color:#734614}
+.shelfRow i,.pairMoments i{font-size:10px;background:#c36338;color:white;font-weight:780;border-radius:5px;padding:2px 5px;font-style:normal;margin-right:4px}
+.pairVisit{flex-wrap:wrap;background:#f7edd1;color:#75531c;padding:10px 15px}
+@media(max-width:750px){
+#dialog.serialDialog .dlgBody{padding:12px 13px 18px}
+.serialTop{justify-content:center;gap:7px}
+.serialTop>div{min-width:0;justify-content:space-between;gap:8px}
+.serialTop .pairSelectors{flex:1}
+.pairSelectors label{max-width:44%}
+.pairSelectors select{min-width:0;width:100%;padding:6px 10px}
+.serialSpread{grid-template-columns:1fr;gap:12px}
+.serialReader{gap:10px}
+.bookCover{grid-template-columns:37% minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;align-content:center;padding:21px 13px 20px 23px;column-gap:4px;min-height:152px}
+.bookCover small{display:none}
+.bookCover>h3{grid-area:1/2;font-size:17px;margin:0 0 4px}
+.bookCover>h4{grid-area:2/2;margin:0;font-size:14px}
+.bookCover>p{grid-area:3/2;font-size:11px;margin:3px 0 6px}
+.bookCover .pairMovie{grid-area:4/2;padding:8px 14px;font-size:13px}
+.pairStudio{grid-area:1/1/-1/2;width:101%}
+.pairStudio::before,.pairStudio::after{font-size:11px}
+.pairMoments button{padding:9px 5px}
+.pairMoments button b{font-size:14px}
+.pairMoments li span{top:9px;right:1px;font-size:10px}
+.pairMoments button small{padding-right:78px}
+.serialGuide,.serialReader .pairBottom small{font-size:11px}
+.serialText .kinJump{margin-left:10px}
+.serialText{gap:5px}
+}
+@media(max-width:490px){
+.serialTop .pairSelectors,.serialTop>div{width:100%;justify-content:space-between}
+.pairSelectors label{width:45%}
+.pinPair{min-height:34px;padding:6px 11px}
+.serialInvite{max-width:94vw}
+.serialInvite button:first-child{overflow:hidden;text-overflow:ellipsis}
+}
+
+
+.pairMoments button:has(.beatItem){padding-left:55px;position:relative}
+.pairMoments .beatItem{width:47px;height:47px;position:absolute;left:2px;top:50%;transform:translateY(-50%);object-fit:contain;filter:drop-shadow(0 3px 3px #4128081e)}
+@media(max-width:490px){.pairMoments button:has(.beatItem){padding-left:44px}.pairMoments .beatItem{width:39px;height:39px}.pairMoments button:has(.beatItem) small{padding-right:78px}}

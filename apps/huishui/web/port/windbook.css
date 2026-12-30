@@ -1,0 +1,111 @@
+/* The weather vane is a lens on one occupied rooftop, never a second world. */
+.atRoof :is(.portBottom,.portStrip,#streetLead,.portPins,#helm,#portGuide,#freight){display:none!important}
+#windRose{position:absolute;inset:0;z-index:4;pointer-events:none;color:#243e46}
+#windRose:empty,.clean #windRose{display:none}
+.windHead,.windHead button,.windTools,.windLabel,.windEnd,.windLinks,.windPage button,.windItem,.windPaperTitle,.windSeal{display:flex;align-items:center}
+.windHead{position:absolute;top:max(var(--inset),env(safe-area-inset-top));inset-inline:var(--inset);justify-content:space-between}
+.windHead button,.windPage button,.windItem{cursor:pointer;pointer-events:auto;gap:7px;color:inherit;font-weight:700;line-height:1.2;border-radius:30px;background:none;padding:0}
+.windTools,.windBack{border:1px solid #ffefbc94;box-shadow:var(--cast);background:var(--opaque);color:#fff7dc}
+.windTools{padding:4px 6px;border-radius:42px;gap:2px;pointer-events:auto}
+.windHead .windBack{background:var(--glass);padding:0 17px;height:43px;box-shadow:var(--cast)}
+.windTools button{height:35px;justify-content:center;min-width:36px;font-size:13px}
+.windTools i{display:grid;place-items:center;color:var(--lit)}
+.windTools button:hover{background:#ffffff28}
+.windTools .windTemp{padding:0 13px}
+.windPage{--seagreen:#186361;--biscuit:#ffe4aa;position:absolute;top:50%;right:clamp(22px,4vw,84px);width:clamp(309px,25.8vw,396px);transform:translateY(-48%);pointer-events:auto;border-radius:17px 34px 20px 21px;box-shadow:0 2px 0 #d3a962,0 5px 0 #805637,0 14px 38px #2e1b0c44;background:linear-gradient(135deg,#fffef2,#fff5da);overflow:hidden;--cut:24px;padding:0 var(--cut) 23px;border:2px solid #fff3d8;text-wrap:pretty}
+.windPage[data-tone=botany]{--seagreen:#32634a}
+.windPage[data-tone=baker]{--seagreen:#913b28}
+.windPage[data-tone=sky]{--seagreen:#454676}
+.windLabel{justify-content:space-between;background:var(--seagreen);font-weight:680;color:#fffbe8;font-size:13px;margin:0 calc(-1 * var(--cut)) 19px;padding:16px var(--cut);letter-spacing:.03em}
+.windLabel b{color:var(--biscuit)}
+.windEntry h3,.roofPaper h3{font-size:clamp(23px,2vw,30px);color:var(--seagreen,#153d43);letter-spacing:.02em;font-weight:850;line-height:1.3;margin:0}
+.windEntry h3{min-height:54px;display:flex;align-items:center}
+.windEntry p,.roofPaper p,.roofPaper li{color:#394d4b;font-size:15px;margin:14px 0;line-height:1.86}
+.windEntry p{min-height:5.58em}
+.windPage .windTabs{padding:4px;display:flex;gap:2px;background:#40402212;border-radius:14px}
+.windPage .windTabs button{justify-content:center;min-height:39px;flex:1;font-size:14px;white-space:nowrap}
+.windPage .windTabs button[aria-pressed=true]{background:#fffdf3;color:var(--seagreen);box-shadow:0 1px 5px #67432048;border-radius:11px}
+.windLinks{border-top:1px dashed #b0a379;justify-content:space-between;margin-top:18px;padding:14px 0}
+.windPage .windText{font-size:14px;color:var(--seagreen);padding:7px 2px}
+.windPage .windCta{background:var(--seagreen);justify-content:center;color:#fff9de;font-size:15px;min-height:45px;flex:1}
+.windSeal{background:radial-gradient(#fff9dd 52%,#ffebb9 70%);border:2px solid #e1ab50;box-shadow:0 0 0 3px #fff7d6,0 2px 0 4px #7c4e3a44;flex:none;width:52px;height:52px;border-radius:50%;justify-content:center;color:#1a6259}
+.windSeal svg{width:79%;height:79%}
+.windEntry .windSeal{float:right;transform:rotate(8deg);margin:2px 1px 5px 12px}
+.windPage button:hover,.windBack:hover,.windItem:hover{filter:brightness(.96);text-decoration:underline;text-underline-offset:4px}
+.windPage button:focus-visible,.windHead button:focus-visible,.windItem:focus-visible{outline:3px solid #e69726;outline-offset:1px}
+#dialog.windArchive{width:min(620px,calc(100vw - 26px))}
+.roofPaper{color:#213e41;padding:3px 4px 9px}
+.roofPaper small{color:#616550;font-weight:650;font-size:13px}
+.roofPaper h3{font-size:23px;margin:.2em 0 0}
+.roofPaper h4{font-size:17px;margin:16px 0 8px}
+.roofPaper p,.roofPaper li{font-size:14px;line-height:1.76;margin:9px 0}
+.windPaperTitle{gap:16px}
+.roofPaper ol{list-style:none;padding:5px 0;margin:14px 0;border-block:1px dashed #bfb59d}
+.roofPaper li{display:grid;grid-template-columns:76px auto;gap:10px}
+.roofPaper time{font-size:13px;color:#22645b;font-weight:740;text-align:center;background:#1464550b;border-radius:8px;align-self:start;padding:2px}
+.roofPaper .link{margin:3px 14px 3px 0;min-height:34px}
+.roofPaper .routesPair,.roofPaper .windItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:11px}
+.routesPair section{border-radius:16px;background:#fffdf6;padding:12px 16px;border:1px solid #ded6bd}
+.routesPair section[data-picked=true]{border-color:#408671;background:#edf5e9}
+.routesPair section>b{font-size:12px;color:#a25828}
+.routesPair section .windSeal{float:right;margin:3px 0 0 4px;width:42px;height:42px}
+.routesPair section h4{margin:5px 0 12px}
+.routesPair section p{font-size:13px;margin:6px 0}
+.roofPaper .windItem{padding:12px 10px;background:#fffdf5;border-radius:14px;gap:12px;text-align:left}
+.windItem .windSeal{height:41px;width:41px;margin-left:5px}
+.windItem b,.windItem small{display:block;font-size:15px}
+.windItem small{font-size:12px;margin-top:6px}
+.windItem>svg{margin-left:auto}
+@media(max-height:575px) and (min-width:552px) and (min-aspect-ratio:104/100){
+  .windPage{top:57%;width:clamp(260px,39vw,343px);--cut:16px;padding:0 var(--cut) 12px;max-height:calc(100% - 81px);overflow:auto;transform:translateY(-49%);right:16px}
+ .windLabel{margin-bottom:9px;padding-block:10px}
+ .windEntry h3{min-height:38px;font-size:21px}
+ .windEntry .windSeal{width:39px;height:39px}
+ .windEntry p{font-size:14px;line-height:1.57;min-height:0;margin:8px 0}
+ .windLinks{padding:5px 0;margin-top:7px}
+ .windPage .windCta{min-height:35px}
+}
+@media(max-height:422px) and (min-width:552px) and (min-aspect-ratio:104/100){
+ .windPage{width:min(42vw,334px);--cut:12px;max-height:calc(100% - 70px);padding-bottom:9px;top:57.5%}
+ .windLabel{font-size:12px;margin-bottom:6px;padding-block:8px}
+ .windEntry h3{min-height:32px;font-size:20px}
+ .windEntry p{font-size:13px;line-height:1.5;margin:4px 0 7px}
+ .windEntry .windSeal{width:36px;height:36px}
+ .windPage .windTabs button,.windPage .windText{font-size:13px;min-height:32px;padding:4px 2px}
+ .windPage .windTabs{padding:3px}
+ .windLinks{padding:2px 0 3px;margin-top:5px}
+}
+@media(max-width:551px),(max-aspect-ratio:1039/1000){
+ .windPage{bottom:max(13px,env(safe-area-inset-bottom));top:auto;right:50%;width:min(500px,calc(100vw - 24px));transform:translateX(50%);border-radius:16px;--cut:17px;padding:0 var(--cut) 11px;max-height:45%;overflow:auto}
+ .windHead .windBack{font-size:13px;gap:4px;padding:0 10px;height:39px}
+ .windTools button{height:31px;min-width:33px;font-size:12px}
+ .windTools .windTemp{padding:0 7px}
+ .windTools{padding-inline:4px}
+ .windEntry h3{min-height:0;font-size:21px}
+ .windEntry .windSeal{height:44px;width:44px;margin:5px 1px 2px 12px}
+ .windEntry p{min-height:0;margin:5px 0 8px;line-height:1.63;font-size:14px}
+ .windLabel{font-size:12px;padding-block:8px;margin-bottom:10px}
+ .windPage .windTabs button{font-size:13px;min-height:33px}
+ .windPage .windTabs{padding:3px}
+ .windLinks{justify-content:flex-start;gap:14px;border:0;margin-top:8px;padding:1px 0;float:left}
+ .windPage .windText{font-size:13px;gap:4px;min-height:35px}
+ .windPage .windCta{font-size:13px;min-height:35px;padding:0 9px;flex:inherit;white-space:nowrap}
+ .windEnd{justify-content:flex-end;margin-top:8px}
+ .windPage .windCta svg{display:none}
+}
+@media(max-width:505px){
+ .roofPaper .routesPair,.roofPaper .windItems{grid-template-columns:1fr}
+ .roofPaper{padding:0}
+ .roofPaper h3{font-size:21px}
+}
+@media(max-width:407px){
+ .windPage{--cut:14px}
+ .windPage .windText svg{display:none}
+ .windTools .windTemp{padding-inline:6px}
+}
+@media(max-width:347px){
+ .windLinks{gap:7px}
+ .windHead .windBack{padding:0 6px}
+ .windTools button{min-width:28px;gap:3px}
+ .windPage .windText,.windPage .windCta{font-size:12px}
+}

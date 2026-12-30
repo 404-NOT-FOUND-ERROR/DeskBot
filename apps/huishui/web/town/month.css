@@ -1,0 +1,58 @@
+dialog.monthDialog{width:min(922px,100vw - 32px)}
+.monthArt{height:172px;display:flex;gap:4px;align-items:flex-end;justify-content:center;border-radius:16px;padding:14px;background:linear-gradient(0deg,#496f4140,transparent),url(/art/shore.png) 49% 45%/135% auto}
+.monthArt i{filter:drop-shadow(0 3px 6px #49382660)}
+.calWrap{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:start}
+.calWrap>*{min-width:0}
+.calGrid{display:grid;gap:9px}
+.calCount{margin:0;font-size:13px;color:var(--text)}
+.calCount b{font-size:16px;color:var(--brand)}
+.calTitle,.calBtns,.calLinks,.calHero,.calSteps{display:flex;align-items:center;gap:10px;min-width:0}
+.calTitle h3,.calStory h3{font-size:18px;overflow-wrap:anywhere}
+.calDates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calDates b{font-size:12px;color:var(--muted);text-align:center;padding:3px}
+.calDates b:nth-of-type(n+6){color:var(--warm)}
+.calDate{display:grid;grid-template-rows:16px 1fr;padding:3px 0 4px;border:1px solid #e9e7d7;border-radius:10px;background:#f7f7ee;position:relative;color:var(--brand);min-width:0;line-height:1.25}
+.calDate span{justify-self:flex-start;font-size:11px;margin:1px 0 0 6px;font-weight:600}
+.calDate div{display:flex;align-items:center;height:30px;justify-content:center;color:#8e7848}
+.calToy{display:block;width:var(--icon);height:var(--icon)}
+.calDate.starDay{background:#fff2d5;border-color:#efd8a7;color:#9d5a32}
+.calDate.starDay:after{content:"";position:absolute;right:6px;top:7px;background:#d67d35;border-radius:50%;width:5px;height:5px}
+.calDate:hover,.calDate[aria-pressed=true]{background:#dceade;border-color:#48886d}
+.calDate[aria-pressed=true]{box-shadow:inset 0 0 0 1px #33725d;color:var(--deep)}
+.calHint{font-size:12px;color:var(--muted);line-height:1.6}
+.calStory{display:grid;gap:14px;background:linear-gradient(147deg,#eff4e0,#fff9e9 85%);border:1px solid #e3e8d4;padding:18px;border-radius:18px}
+.calStory .linehead{margin:0;color:var(--warm)}
+.calStory p{font-size:14px;line-height:1.7;margin:4px 0 0}
+.calHero{gap:15px}.calHero i,.calStory>.sprite{flex:none}
+.calStory>div{min-width:0}.calHero span{font-weight:600;color:var(--brand)}.calHero small{font-weight:normal}
+.calBtns{flex-wrap:wrap;gap:6px}.calBtns .btn{font-size:13px;min-height:36px;padding:7px 11px}
+.calList{display:grid;gap:2px;border-top:1px dashed #d9d9bf;padding-top:9px}
+.calList>small{padding-bottom:3px}
+.calList button{display:flex;gap:10px;align-items:baseline;padding:5px 6px;border-radius:8px;text-align:left;font-size:13px;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.calList button:hover{background:var(--mint)}
+.calList button[aria-pressed=true]{background:#fffefa;box-shadow:var(--shadow);color:var(--brand);font-weight:600}
+.calList button small{color:var(--warm);font-size:11px}
+.calSteps{overflow-x:auto;gap:6px;margin:16px 0 6px;padding:2px 2px 8px;scrollbar-width:thin;flex-wrap:wrap}
+.miniStep{display:flex;align-items:center;padding:6px 10px;border-radius:14px;background:#eff2e8;white-space:nowrap;font-size:12px;color:var(--brand)}
+.miniStep[aria-pressed=true],.miniStep:hover{background:#dceade;color:var(--deep)}
+.calLinks{flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.calLinks .link{font-size:13px}
+.monthAccess{flex-wrap:wrap;row-gap:8px}
+@media(max-width:759px){
+ dialog.monthDialog{width:min(540px,100vw - 18px)}
+ dialog.monthDialog .dlgBody{padding:14px 15px 20px}
+ .calWrap{grid-template-columns:1fr;gap:13px}
+ .calTitle .sprite{--size:44px!important}
+ .calTitle h3,.calStory h3{font-size:16px}
+ .calGrid{gap:6px}.calDates{gap:4px}
+ .calDate{grid-template-rows:12px 1fr;padding-top:1px;border-radius:7px}
+ .calDate div{height:26px}.calDate span{margin-left:4px;font-size:10px}
+ .calDate div .sprite{--size:27px!important}.calDate div .calToy{--icon:26px!important}
+ .calDate.starDay:after{top:5px;right:4px}
+ .calCount{font-size:12px}.calCount b{font-size:14px}
+ .calStory{padding:13px;gap:8px}
+ .calHero .sprite{--size:54px!important}.calHero .calToy{--icon:54px!important}
+ .calList button{padding:5px 4px}
+ .calLinks{gap:6px 14px}
+ .calBtns .btn{padding:6px 9px}
+}

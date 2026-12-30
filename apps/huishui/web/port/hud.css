@@ -1,0 +1,355 @@
+#harbor[hidden],#harbor [hidden],.atPort #mast,.atPort #app{display:none!important}
+.atPort{overflow:hidden;overscroll-behavior:none}
+#harbor{--foam:#fffae8;--rim:#f0c97e;--abyss:#223e50;--lit:#ffdd82;--glass:linear-gradient(162deg,#fffef4,#fff5d9);--opaque:linear-gradient(150deg,#294e5af5,#20324bf2);--cast:0 3px 0 #70463757,0 7px 23px #32202326,0 1px 0 #fff8 inset;--inset:clamp(16px,2.1vw,38px);position:fixed;inset:0;color:var(--abyss);background:#9fdbdb;user-select:none;contain:layout paint}
+.portCanvas,.portShade,.portPins,#portLoad{position:absolute;inset:0;width:100%;height:100%}
+.portCanvas{display:block;cursor:grab;touch-action:none;outline:none}
+.portCanvas.grip{cursor:grabbing!important}
+.portShade,.portPins{pointer-events:none}
+.portShade{background:linear-gradient(180deg,#1a465b29,transparent 18%,transparent 74%,#192a423d)}
+.portPins{z-index:1}
+.portPins button,.placechip{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--opaque);border:1px solid #fff6d492;box-shadow:0 3px 8px #4428183b;color:var(--foam);border-radius:27px;font-size:13px;font-weight:650;white-space:nowrap;padding:5px 12px;transition:none}
+.portPins button{position:absolute;top:0;left:0;will-change:transform}
+.portPins button:after{content:"";width:0;height:0;position:absolute;top:calc(100% - 1px);border:6px solid transparent;border-top-color:#21384f}
+.portPins button.actorLabel{color:#233a45;background:var(--foam);font-size:12px;border-color:var(--foam);padding:4px 10px}
+.portPins button.actorLabel:after{border-top-color:var(--foam)}
+.portPins button.ownerLabel{background:#ffdb78;padding:5px 12px;letter-spacing:.03em;border-color:#fff8c2}
+.portPins button.ownerLabel:after{border-top-color:#ffdb78}
+.portPins button:hover{filter:brightness(1.07);z-index:2}
+.portStrip,.portBottom{position:absolute;inset-inline:var(--inset);display:flex;justify-content:space-between;pointer-events:none;z-index:3}
+.portStrip{top:max(env(safe-area-inset-top),var(--inset));align-items:flex-start}
+.portBottom{bottom:max(env(safe-area-inset-bottom),var(--inset));align-items:flex-end;gap:14px}
+.portStrip>*,.portBottom>*,.hudReturn{pointer-events:auto}
+.portLeft,.portClock,.portTime,.hc,.portRight,#portNav,#portFocus,.portFocusIn,#portTools,.hudReturn,.portWho strong,.portClock b,.portClock small,.portMode,.pad,.followTools{display:flex;align-items:center}
+.portLeft{align-items:flex-start;flex-direction:column;filter:drop-shadow(0 6px 13px #28313e28)}
+.portClock{gap:10px;background:var(--glass);padding:8px 20px 9px 10px;border:2px solid #fffcdf;border-radius:42px 24px 24px 42px;z-index:1;position:relative;box-shadow:inset 0 0 0 1px #d8975036,0 3px 0 #a8854d70}
+.portClock b{font-family:var(--display);font-size:21px;letter-spacing:.04em;font-weight:900;line-height:1.3;gap:12px}
+.portClock b i{font-family:var(--sans);font-size:12px;letter-spacing:.03em;background:#f7e5b8;color:#735124;border-radius:20px;padding:3px 8px;font-weight:700;font-style:normal}
+.portClock small{font-weight:650;letter-spacing:.02em;color:#58716f;gap:6px;font-size:12px;margin-top:3px}
+.portClock small u{width:3px;height:3px;border-radius:50%;background:#a9ac9a;margin-inline:3px}
+.portClock small svg{color:#bd691f}
+.portEmblem{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 17%,#427573,#1a424d 70%);box-shadow:inset 0 -2px 0 #202c496b,0 0 0 2px #ebc676}
+.portEmblem img{width:46px;height:46px}
+.portTime{background:var(--opaque);color:var(--foam);padding:12px 9px 6px 13px;gap:10px;margin:-8px auto 0;border-radius:0 0 21px 21px;box-shadow:0 2px 0 #5e454236,0 0 0 1px #fff9d360;min-width:82%;justify-content:center}
+.portMode{font-size:12px;font-weight:700;color:#ffedb7;gap:2px}
+.portTime strong{font-size:16px;line-height:1.35;letter-spacing:.04em}
+.hc{justify-content:center;gap:6px;font-weight:700;line-height:1.2;position:relative;white-space:nowrap}
+.hc svg{flex-shrink:0}
+.hc:hover,.placechip:hover,.portMode:hover,.portFocusIn:hover,.hcSpeed:hover{filter:brightness(1.1)}
+.portTime .hc,.hcSpeed{width:26px;height:26px;border-radius:50%;font-weight:800;font-size:13px;text-align:center}
+.portTime .hc:hover,.hcSpeed:hover{background:#ffffff1e}
+.portTime .hcPlay{background:var(--lit);color:#31404b;width:28px;height:28px}
+.portTime .hcPlay:hover{background:#ffecb2}
+.portRight{gap:11px}
+.hc.round,.hc.opaque,.placechip{box-shadow:var(--cast);border:1px solid #fffbd59c;background:var(--glass);border-radius:42px;min-height:44px;min-width:44px}
+.hc.round:has(span),.hc.opaque:has(span){padding-inline:17px;gap:7px;font-size:14px;letter-spacing:.055em}
+.hc.round:hover,.hc.opaque:hover{transform:translateY(-2px)}
+.hc.opaque,.hc.round.on,.placechip{background:var(--opaque);color:var(--foam)}
+.placechip{padding:0 18px;font-size:14px}
+.portView{position:absolute;top:var(--inset);left:50%;transform:translateX(-50%);z-index:2}
+#portFocus,#portNav,#portTools{background:var(--glass);border:2px solid #fffbe9;border-radius:42px;box-shadow:var(--cast);gap:7px}
+#portFocus{padding:6px 11px 6px 7px;max-width:min(340px,29vw);border-radius:44px 27px 27px 44px;gap:14px}
+.portFocusIn{gap:12px;min-width:0}
+.hlPortrait{flex:none;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 2px #d7913e61,inset 0 -5px 9px #b0643226;background:radial-gradient(#fff8d3,#ffdd96);width:57px;height:57px}
+.hlPortrait .sprite{transform:scale(1.14) translateY(-3px)}
+.portWho{min-width:0}
+.portWho strong{gap:6px;font-size:17px;white-space:nowrap;overflow:hidden}
+.portWho strong em{font-size:12px;font-weight:700;color:#9b5c2a;font-style:normal}
+.portWho small{display:block;font-size:13px;color:#4c686b;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:1px}
+.hc.solid{border-radius:50%;height:43px;width:43px;flex:none;color:#fff6cd;background:linear-gradient(165deg,#26786d,#194450);box-shadow:inset 0 -2px 0 #18233969,0 1px 0 #cdaf7e}
+#portNav{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--opaque);border:1px solid #fff1bc99;gap:1px;padding:5px 13px;border-radius:25px}
+#portNav .hc{flex-direction:column;color:#fff8e7;min-width:62px;min-height:59px;border-radius:16px;gap:5px;font-size:12px;font-weight:650}
+#portNav .hc svg{stroke-width:1.75;color:#ffdd8f}
+#portNav .hc:hover{background:#fff2bd24;transform:translateY(-3px)}
+.alertPin:after{content:"";height:7px;width:7px;border-radius:50%;background:#ff8453;box-shadow:0 0 0 2px #233b49;position:absolute;right:14px;top:6px}
+#portTools{padding:5px 6px;gap:2px}
+#portTools button{width:38px;height:38px;border-radius:50%}
+#portTools button:hover,#portTools button.on{background:#f3dfaf}
+.hudReturn{position:absolute;bottom:var(--inset);right:var(--inset);display:none;gap:8px;opacity:.54}
+.hudReturn:hover{opacity:1}
+#portGuide{position:absolute;right:var(--inset);bottom:calc(var(--inset) + 68px);z-index:3}
+.pad,.followTools{gap:7px}
+.hc.round.ridePrint{background:linear-gradient(#ffe5a9,#ffce72);color:#49352b;border-color:#fff4c7;box-shadow:inset 0 -3px 0 #bd702530,var(--cast)}
+.rideTools .hc.round:focus-visible,.hc.round.ridePrint:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:425px){#harbor #portGuide .rideTools .hc.round:has(span){min-width:44px;padding:0 9px;letter-spacing:0;gap:3px}}
+@media(max-width:369px){#harbor .rideTools .hc.round svg{display:none}}
+.clean :is(.portShade,.portStrip,.portPins,.portBottom,#portGuide,.portView){display:none}
+.clean .hudReturn{display:flex}
+#portLoad{display:grid;place-content:center;justify-items:center;gap:11px;color:var(--foam);background:radial-gradient(at 62% 77%,#296d70,#20374c);z-index:5}
+#portLoad b{letter-spacing:.17em;font-size:16px}
+#portLoad i{display:block;width:58px;border-radius:50px;height:4px;background:#ffde80;animation:portLoad 1s alternate infinite}
+@keyframes portLoad{to{width:131px;opacity:.52}}
+.portLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.portTile{display:flex;align-items:center;gap:11px;padding:13px 15px;font-weight:650;border-radius:16px;background:#f3f2e3;border:1px solid var(--line);color:var(--deep);font-size:15px}
+.portTile svg:last-child{margin-left:auto}
+.portTile small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.portTile:hover{background:#e4efdf}
+.portImage{width:100%;height:auto;display:block;border-radius:17px}
+.portDetails .inspector{height:auto;min-height:auto;display:flex;flex-direction:column;overflow:visible;gap:14px;padding:0;box-shadow:none;border:0}
+.portDetails>.actions{margin-top:15px}
+.portDetails .peek{min-height:185px;max-height:50vh}
+@media(min-width:1750px){
+ .portStrip,.portBottom{zoom:1.1}
+}
+@media(max-width:1190px){
+ #portNav{left:55%;padding:5px 9px}
+ #portNav .hc{min-width:53px}
+ #portFocus{max-width:33vw}
+}
+@media(max-width:940px){
+ #portNav{left:auto;right:0;transform:none}
+ #portFocus{max-width:43vw}
+ #portTools{position:absolute;right:0;bottom:85px;flex-direction:column;gap:0;padding:5px}
+ #portGuide{right:calc(var(--inset) + 62px);bottom:calc(var(--inset) + 89px)}
+ .portView{top:104px;left:auto;right:var(--inset);transform:none}
+ .portRight{gap:7px}
+}
+@media(max-width:700px){
+ #harbor{--inset:12px}
+ .portClock{border-radius:40px 20px 20px 40px;gap:9px;padding:6px 13px 6px 7px}
+ .portClock b{font-size:16px;gap:6px}
+ .portClock b i,.portClock small{font-size:11px}
+ .portClock small{gap:3px}
+ .portEmblem{width:42px;height:42px}.portEmblem img{width:36px;height:36px}
+ .portTime{gap:4px;justify-content:space-around;width:98%;padding-inline:8px}.portTime strong{font-size:14px}
+ .portRight .hc.round span{display:none}.portRight .hc.round{padding:0;min-width:40px;min-height:40px}
+ .portBottom{display:grid;gap:11px}
+ #portFocus{max-width:calc(100vw - 74px);gap:10px;width:fit-content;padding:5px 8px 5px 6px}
+ .hlPortrait{width:42px;height:42px}.hlPortrait .sprite{zoom:.806}
+ .portWho strong{font-size:15px}.portWho small{font-size:12px}
+ .hc.solid{width:36px;height:36px}
+ #portNav{position:static;justify-content:space-around;min-width:calc(100vw - 2*var(--inset));padding:4px 6px;border-radius:21px}
+ #portNav .hc{min-width:0;flex:1;font-size:11px;min-height:51px}
+ #portNav .hc svg{width:19px;height:19px}
+ #portTools{padding:2px;bottom:73px}
+ #portTools button{width:36px;height:36px}
+ #portGuide{bottom:calc(var(--inset) + 138px)}
+ .portView{top:111px}
+ .portTile{padding:11px 10px;font-size:14px;gap:7px}
+}
+@media(max-width:445px){.portRight{display:grid;grid-template-columns:repeat(2,40px)}.portTile{font-size:13px}.portLinks{gap:6px}}
+@media(max-height:530px) and (min-width:530px){
+ #harbor{--inset:10px}
+ .portStrip,.portBottom,#portGuide,.portView{zoom:.81}
+ #portTools{bottom:77px}
+ #portGuide{bottom:94px}
+ .portView{top:69px}
+ .portBottom{display:flex}
+ #portNav{position:static;min-width:0}
+ #portNav .hc{min-width:47px}
+}
+
+/* A portable print tells the same story on a 3D easel and in this little book. */
+.stories{line-height:1.6}
+.stories h3{font-size:17px;margin:2px 0 7px}
+.stories p{margin:4px 0 9px}
+.stories b{color:var(--deep)}
+.stories section{min-width:0}
+.stories small{color:var(--muted);line-height:1.6}
+.inkHero,.inkTip,.inkNews{display:flex;gap:17px;align-items:center;background:#e4f0e8;border:1px solid #d8e7df;border-radius:21px;color:#234849;min-width:0;padding:18px 21px;width:100%;text-align:left}
+.inkHero{background:radial-gradient(circle at 18% 13%,#ffe1a45c,transparent 55%),linear-gradient(125deg,#fff0d5,#f7edda);border-color:#ebdbbd;box-shadow:inset 0 0 0 5px #fff9e5b3;gap:25px}
+.inkHero:not(.muted):hover,.inkNews:hover{border-color:#a27748}
+.inkHero>span,.inkNews>span{display:grid;gap:6px;flex:1}
+.inkHero b{font-size:22px;line-height:1.28}
+.inkHero em{font-style:normal;color:#905429;display:flex;align-items:center;font-size:13px;font-weight:700;gap:6px}
+.inkNews{padding:11px 16px;background:#f7f2e3;border-color:#eadcc8}
+.inkNews>span{gap:3px}
+.inkTip>.sprite,.sealPic,.inkTip>svg{flex:none}
+.sealPic{filter:drop-shadow(1px 3px 1px #7a51331c);object-fit:contain;max-width:100%;height:auto}
+.inkHero .sealPic{width:min(32%,141px);transform:rotate(-6deg);transition:transform .33s}
+.inkHero:hover .sealPic{transform:rotate(4deg)}
+.inkWall,.castGifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.inkWall button,.castGifts button{padding:14px 4px 10px;display:grid;justify-items:center;gap:3px;border-radius:16px;min-width:0;border:1px solid #e9dcca;background:#fff9ea;color:var(--deep)}
+.inkWall button:hover,.castGifts button:hover{background:#f5e8cd;transform:translateY(-2px)}
+.inkWall button b{font-size:14px;line-height:1.45}
+.inkWall button small{font-size:12px}
+.castGifts{grid-template-columns:repeat(4,1fr)}
+.castGifts button{font-size:13px;padding:6px}
+.inkList,.reportCard,.printMore{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fffdf4}
+.printMore summary{cursor:pointer;color:var(--deep);font-weight:600;padding:12px 16px}
+.printMore pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 15px;max-height:250px;overflow:auto}
+.reportCard{padding:12px 16px}
+.inkActors{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:7px 0;font-size:13px}
+.driftLine{background:none;display:flex;align-items:center;width:100%;gap:12px;padding:13px;border:none;color:#284b52;text-align:left}
+.driftLine+.driftLine{border-top:1px dashed #e6ddc8}
+.driftLine:hover{background:#f5f2df}
+.driftMark{border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:none;background:#f1ead2;color:#8d562b}
+.driftLine>span:nth-child(2){display:grid;gap:3px;flex:1;line-height:1.48}
+.driftLine small{font-size:13px}
+.inkChoose{display:flex;flex-wrap:wrap;gap:7px}
+.inkChoose button,.printDrop{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:13px;background:#faf4e5;border:1px solid var(--line);color:var(--deep)}
+.inkChoose button[aria-pressed=true]{background:#e5f2dc;border-color:#417866;box-shadow:inset 0 0 0 1px #417866}
+.inkChoose i{display:block;width:14px;height:14px;border-radius:50%;border:1px solid #54351833}
+.printDrop{flex-wrap:wrap;cursor:pointer;padding:16px;justify-content:center;border-style:dashed}
+.printDrop input{min-width:0;max-width:100%}
+.lilIsland{text-align:left;border:none;color:#fff7e1;display:grid;gap:4px;justify-items:start;background:linear-gradient(130deg,#065c62,#389e96);padding:18px;border-radius:20px;position:relative;overflow:hidden}
+.lilIsland strong{font-size:22px;color:#ffecae}
+.lilIsland small{color:#fff7e1}
+.lilIsland span{justify-self:center;margin:10px;color:#ffd282;transition:transform .3s}
+.lilIsland:hover span{transform:translateY(-5px) rotate(5deg)}
+.lilIsland em{display:flex;align-items:center;gap:4px;font-weight:600;font-size:14px;font-style:normal}
+.lil-starlit{background:linear-gradient(145deg,#252358,#785088)}
+.bud,.seedTile i{font-size:46px;line-height:1;color:var(--fl);font-style:normal}
+.seedTile i{font-size:34px}
+.seedTile:disabled{filter:grayscale(.75);opacity:.7}
+@media(max-width:540px){
+ .inkHero,.inkTip,.inkNews{padding:12px;gap:10px}
+ .inkHero b{font-size:18px}.inkHero>span{font-size:13px}
+ .inkTip{flex-wrap:wrap}.inkTip>div{flex:1;min-width:170px}
+ .inkWall{grid-template-columns:repeat(2,1fr)}
+ .lilIsland{padding:13px}.lilIsland strong{font-size:19px}
+ .driftLine{gap:7px;padding:10px}.driftLine small{font-size:12px}
+ .seedTile{flex-wrap:wrap}.seedTile i{font-size:24px}
+}
+
+.inPocket .portView{display:flex}
+.inPocket #portNav .hc{min-width:65px}
+.inPocket #portNav .hc[title="看看家里的收藏"]{min-width:101px}
+@media(max-width:740px){
+  .inPocket #portNav .hc{min-width:0}
+  .inPocket .portView{top:122px;z-index:2}
+  .inPocket .portRight .hc:first-child{display:flex}
+}
+@media(max-width:525px) and (min-height:500px){
+ .inPocket .portView{top:135px}
+ .inPocket #portNav{max-width:calc(100% - 10px)}
+ .inPocket #portNav .hc{padding-inline:4px;font-size:12px}
+}
+
+body.atPort #toast{bottom:auto;top:calc(100% - 141px);pointer-events:none}
+@media(max-width:760px){body.atPort #toast{top:calc(100% - 204px);max-width:72%}}
+
+
+@media(max-width:520px){
+  .followTools{max-width:calc(100vw - 91px);justify-content:flex-end;flex-wrap:wrap;row-gap:6px}
+  .followTools .hc.round{font-size:12px;min-height:38px;gap:5px;padding:0 10px}
+  .followTools .hc.round svg{width:16px}
+}
+
+
+.fishGrid,.fishLamp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.fishLamp{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:9px 0}
+.fishCard,.fishSlot{background:#efefe5;color:#5d756f;display:flex;flex-direction:column;align-items:center;min-width:0;justify-content:center;border:1px solid transparent;border-radius:16px;gap:4px;padding:11px 4px}
+.fishCard svg,.fishSlot svg{max-width:88%;height:auto}
+.fishCard.seen,.fishSlot[aria-pressed=true]{background:#ffefd2;color:#784c24;border-color:#efd393}
+.fishCard.here,.fishSlot{background:#e4f0ec;color:#235956}
+.fishSlot{padding:6px 0;min-height:85px}
+.fishSlot svg{margin:auto}
+.fishCard b{font-size:15px}.fishCard small,.fishSlot b{font-size:12px}
+.fishCard:not(:disabled):hover,.fishSlot:hover{border-color:#1d7264}
+#harbor .hc.shine{background:#ffdc75;color:#433428;box-shadow:0 3px 22px #ffe99888}
+@media(max-width:535px){.fishGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fishSlot b{font-size:10px}.fishLamp{gap:2px}}
+
+
+/* A single optional, closable invitation. No red counters or interrupted play. */
+.portInvite,.portInvite button,.memoryTools,.memoryButton,.sceneBadge,.chapterRow,.chapterRow button,.chapterDots,.chapterTab,.chapterMain{display:flex;align-items:center}
+.portInvite{border:1px solid #fff9da94;border-radius:30px;background:var(--opaque);box-shadow:var(--cast);pointer-events:auto;white-space:nowrap}
+.portInvite button{color:var(--foam);gap:7px;font-size:13px;font-weight:700;letter-spacing:.012em;padding:6px 9px 6px 8px;height:42px}
+.portInvite img{width:32px;height:32px;transform:rotate(-11deg)}
+.portInvite button+button{opacity:.79;border-left:1px solid #fffad734;border-radius:0;padding-left:7px;height:20px}
+.portInvite button:hover,.memoryButton:hover{color:#ffd77d}
+#memoryScene{position:absolute;inset:0;z-index:5;pointer-events:none}
+#memoryScene button{pointer-events:auto}
+.inMemory :is(.portPins,.portBottom,.portStrip,#portGuide,.portView),.clean #memoryScene,#memoryScene:empty{display:none}
+.inMemory .portShade{background:linear-gradient(0deg,#14283885,transparent 35%,transparent 82%,#25162d3d)}
+.memoryTools,.sceneBadge,.chapterFoot{position:absolute;border-radius:42px;background:var(--opaque);color:var(--foam);padding:0 15px;box-shadow:var(--cast);border:1px solid #fffae5ab;font-weight:600}
+.sceneBadge,.memoryTools{top:var(--inset);font-size:14px;min-height:44px}
+.sceneBadge{left:var(--inset);gap:6px}
+.sceneBadge b,.sceneBadge svg{color:#ffdb78}
+.memoryTools{right:var(--inset);padding:0 6px}
+.memoryButton{padding:10px;gap:7px;font-size:14px;color:var(--foam);font-weight:600}
+.storyCard,.chapterFoot{position:absolute;bottom:clamp(46px,6.2vh,69px);left:50%;transform:translateX(-50%)}
+.storyCard{width:min(610px,92%);padding:0 23px 13px;border:2px solid #fffdf1;border-radius:28px 28px 36px 36px;background:var(--glass);color:#304655;box-shadow:inset 0 0 0 1.5px #f0c78177,0 6px 0 #82503632,0 12px 42px #120e3238;pointer-events:auto;animation:storyArrive .22s ease-out}
+@keyframes storyArrive{from{transform:translate(-50%,8px);opacity:.4}}
+.reduced .storyCard{animation:none}
+.chapterTab{gap:10px;justify-content:space-between;font:700 14px var(--display);margin-top:-12px;min-height:35px}
+.chapterTab span{padding:6px 16px;color:var(--lit);background:var(--opaque);border-radius:33px;border:1px solid #ffdfa0;box-shadow:0 2px 4px #632d2921}
+.chapterTab small{padding-top:9px;color:#966338;letter-spacing:.015em}
+.chapterMain{gap:16px;padding:13px 0 14px;border-bottom:1px dashed #c79b6570;margin-bottom:10px}
+.chapterFace{display:grid;place-items:center;flex:0 0 auto;filter:drop-shadow(0 4px 5px #843e222a);transform:rotate(-7deg)}
+.chapterMain h3{font-family:var(--display);font-size:20px;font-weight:900;margin:0 0 4px;color:#183d50;line-height:1.35}
+.chapterMain p{font-weight:500;font-size:15px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+.chapterRow{justify-content:space-between}
+.chapterRow>button{padding:8px 16px;border-radius:24px;font-weight:700;gap:7px}
+.memoryPrev{color:#5c6256}
+.memoryNext{flex-direction:row-reverse;background:#20645d;color:var(--foam);box-shadow:0 2px 0 #134941}
+.memoryPrev:hover,.memoryNext:hover{filter:brightness(1.12)}
+.chapterDots button{height:34px;padding:0 5px}
+.chapterDots i{display:block;width:8px;height:8px;border-radius:6px;background:#dbc69c}
+.chapterDots .chosen i{width:22px;background:#dc8738}
+.chapterFoot{font-size:11px;padding:4px 12px;bottom:12px;white-space:nowrap}
+@media(max-width:640px){
+ .portInvite{font-size:12px;margin-top:18px}
+ .portInvite img{width:26px;height:26px}
+ .portInvite button{height:36px;font-size:12px}
+ .sceneBadge,.memoryTools{min-height:38px;padding:0 10px;font-size:12px}
+ .memoryButton{font-size:0;padding:9px;gap:0}
+ .storyCard{padding:0 15px 11px;width:94%}
+ .chapterMain{gap:10px;padding:11px 0}
+ .chapterMain h3{font-size:17px}
+ .chapterMain p{font-size:13px}
+ .chapterFace img,.chapterFace>span{width:49px!important;height:49px!important}
+ .chapterTab{font-size:12px;gap:8px}
+ .chapterTab span{padding:6px 11px}
+ .chapterRow>button{padding:8px 10px;font-size:13px}
+ .chapterDots button{padding:0 3px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .storyCard{zoom:.76;bottom:10px}.chapterFoot{display:none}
+ .memoryTools,.sceneBadge{zoom:.85}
+}
+@media(prefers-reduced-motion:reduce){.storyCard{animation:none}}
+
+
+.yardBadge{display:flex;align-items:center;gap:8px;color:var(--foam);background:var(--opaque);border:1px solid #fff8c9bf;box-shadow:var(--cast);border-radius:40px;padding:13px 19px;font-size:14px;font-weight:700}
+.yardBadge svg{color:var(--lit)}
+.yardGoods,.yardPlan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.yardPlan{grid-template-columns:repeat(6,1fr)}
+.yardGoods button,.yardPlan button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:12px 4px;min-height:84px;font-size:13px;border-radius:18px;background:#fff8e1;border:1.5px solid #ecdbad;color:#354852}
+.yardGoods button svg,.yardPlan button svg{color:#a05d27}
+.yardGoods button:hover,.yardPlan button:hover,.yardPlan .active{background:#dcf0de;color:#215951;border-color:#649b76}
+.yardLetter{display:flex;gap:16px;align-items:center;border-top:1px dashed #b5926863;padding:14px 0}
+.yardLetter p{margin:5px 0;font-weight:600}
+.yardLetter>.avatar{flex:0 0 auto}
+.inYard .portPins{display:none}
+@media(max-width:660px){
+ .yardGoods{grid-template-columns:repeat(3,1fr)}
+ .yardPlan{gap:3px}
+ .yardPlan button{font-size:10px;min-height:58px;padding:7px 2px;border-radius:10px}
+ .yardBadge{font-size:12px}
+ .inYard .portView{top:75px}
+ .inYard .portRight{display:flex}
+ .inYard #portGuide{right:var(--inset)}
+ .inYard .followTools{gap:6px}
+}
+
+@media(max-width:700px){
+ .inYard #portGuide{right:calc(var(--inset) + 55px);bottom:calc(var(--inset) + 139px)}
+ .inYard #portFocus{max-width:calc(100vw - 99px)}
+ .inYard #portTools{bottom:67px}
+}
+
+
+/* The ambient tour leaves one compact caption on the water. */
+#harbor.touring :is(.portShade,.portStrip,.portPins,.portBottom,#portGuide,.portView,.hudReturn,#streetLead,#freight){display:none!important}
+#roaming{position:absolute;z-index:17;left:50%;bottom:max(env(safe-area-inset-bottom),clamp(16px,4.1vh,47px));transform:translateX(-50%);
+  display:flex;align-items:center;gap:26px;justify-content:space-between;max-width:calc(100% - 28px);width:max-content;
+  color:#fff8dc;background:linear-gradient(164deg,#193f46f5,#20334ced);border:1px solid #fff0c95c;border-radius:21px;
+  box-shadow:0 5px 30px #10253035,0 2px 2px #0723264f;backdrop-filter:blur(13px);padding:14px 15px 16px 20px;overflow:hidden}
+#roaming i{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffda80;transform-origin:0 50%;transform:scaleX(var(--trip,0));transition:transform .33s linear}
+.roamText{display:flex;flex-direction:column;min-width:256px;max-width:420px;gap:4px;line-height:1.5}
+.roamText div{display:flex;gap:10px;align-items:baseline}
+.roamName{font-size:16px;font-weight:700;letter-spacing:.35px}
+.roamNow{color:#f9d684;font-size:12px;font-weight:700;letter-spacing:.7px}
+.roamLine{color:#fff6dada;font-size:13px}
+.roamOps{display:flex;gap:7px;align-items:center}
+#roaming .hc{border-radius:99px;background:#fff6d414;width:36px;height:36px;color:#fff8dc;justify-content:center;box-shadow:none;border:1px solid #fff8dc34}
+#roaming .hc.leaveTrip{color:#143b46;background:#ffecba;width:auto;padding:0 13px;font-size:13px}
+#roaming .hc:is(:hover,:focus-visible){background:#fff4cf;color:#1c4050}
+@media(max-width:1020px){#harbor .portRight .roamEntry{display:none}}
+@media(max-width:610px){#roaming{gap:11px;border-radius:17px;padding:13px 12px 14px 16px;width:min(380px,94vw)}
+.roamText{min-width:0;flex:1}.roamName{font-size:14px}.roamLine{font-size:12px}.roamNow{display:none}
+.roamOps{gap:5px}#roaming .hc.leaveTrip{width:34px;padding:0}#roaming .hc{width:34px;height:34px}
+#roaming .leaveTrip span{display:none}}
+.portTime .hc.hcLately{width:auto;padding:0 6px;gap:3px;color:#fff2ca;font-size:13px;border-radius:10px}
+.portTime .hc.hcLately span{display:inline}
+@media(max-width:445px){.portTime .hc.hcLately{font-size:12px;padding:0 2px}.portTime .hc.hcLately svg{display:none}}

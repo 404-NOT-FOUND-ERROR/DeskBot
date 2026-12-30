@@ -1,0 +1,24 @@
+.cornerDots{display:inline-flex;align-items:center;gap:5px;margin:0 4px}
+.cornerDots i{width:10px;height:10px;border-radius:50%;background:#e5e3cb;box-shadow:inset 0 0 0 1px #1d4d4b12}
+.cornerDots i.inked{background:#db953c;box-shadow:inset 0 0 0 2px #ffe7ae}
+.cornerNow,.cornerList button{display:flex;align-items:center;width:100%;gap:13px;text-align:left}
+.cornerNow{padding:9px 16px;background:#e2efdb;border-radius:16px;color:#305c4c}
+.cornerNow b,.cornerNow small,.cornerList b,.cornerList small{display:block}
+.cornerNow small,.cornerList small{font-size:12px;color:#587267;margin:5px 0 0;font-weight:500;line-height:1.5}
+.cornerNow img{width:88px;height:57px;object-fit:cover;border-radius:11px}
+.cornerNow span,.cornerList button>span:nth-child(2){flex:1}
+.cornerList{padding:10px 5px}
+.cornerList button{padding:9px 5px;border-radius:9px;border-bottom:1px dashed #d9d2b9}
+.cornerList button,.cornerNow{font-size:14px}
+.cornerList button:hover,.cornerNow:hover{color:#206756;background:#deead5}
+.kinJump.cornerLink{margin:9px auto 17px}
+.plantShow button.plantPhoto{display:block;width:100%;padding:0}
+.plantShow button.plantPhoto:hover{box-shadow:0 0 0 3px #259880}
+@media (max-width:600px){
+ .cornerDots{gap:3px;margin-inline:0}.cornerDots i{width:8px;height:8px}
+ .cornerList button,.cornerNow{gap:7px;font-size:13px;line-height:1.6}
+ .cornerNow img{width:64px;height:51px}
+ .cornerList h3{font-size:16px}
+ .cornerNow{padding:10px}
+ .kinFoot>div{flex-wrap:wrap}
+}

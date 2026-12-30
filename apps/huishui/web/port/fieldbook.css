@@ -1,0 +1,128 @@
+/* Country field guide and live tracking. */
+#harbor .hc.fieldEntry{background:#214856;color:#ffe19b;box-shadow:0 3px 11px #20243933;border-color:#fff1c4c9}
+#harbor .fieldEntry.ripe::after{content:"";width:10px;height:10px;border-radius:100%;background:#80e6bd;border:2px solid #234852;position:absolute;top:-1px;right:1px}
+#fieldDock:empty,.clean #fieldDock,.touring #fieldDock,.inPocket #fieldDock,.inField :is(.portPins,.portBottom,#portGuide,#streetLead,#freight,.portView){display:none}
+#fieldDock{position:absolute;left:50%;bottom:max(env(safe-area-inset-bottom),var(--inset));transform:translateX(-50%);z-index:5;width:min(756px,95vw)}
+.fieldControls,.fieldKeys,.fieldText>div,.fieldIntro,.fieldCard,.fieldTrains,.fieldPass,.fieldCard small,.fieldHead>i,.fieldFooter{display:flex;align-items:center}
+.fieldControls{gap:16px;justify-content:space-between;background:#173b46f5;color:#fff5df;border:1px solid #ffedb9d6;border-radius:24px;padding:16px 16px 17px 24px;overflow:hidden;position:relative;box-shadow:var(--cast)}
+.fieldKeys{gap:7px}
+.fieldKeys .hc.round,.fieldKeys .hc.opaque{min-width:37px;min-height:37px;border-width:1px;background:#ffffff0d;color:#fff1cc;border-color:#faf4d63d;box-shadow:none}
+.fieldKeys .hc.round:hover{background:#ffffff2b}
+.fieldKeys .hc.opaque{padding-inline:12px;font-size:13px;flex-shrink:0}
+.fieldKeys .hc{flex-shrink:0}
+.fieldKeys .hc.opaque,.fieldKeys .hc[data-a="port:eventHold"]{background:#ffda8b;color:#263d40}
+.fieldKeys .hc[data-a="port:eventPace"]{font-variant-numeric:tabular-nums;font-size:13px}
+.fieldText{min-width:0}
+.fieldText>div{gap:10px;flex-wrap:wrap}
+.fieldText b{font-family:var(--display);font-size:19px;letter-spacing:.04em}
+.fieldText em{color:#ffda8b;font-style:normal;font-weight:600;font-size:12px}
+.fieldText>span{display:block;font-size:13px;color:#e3eee4;line-height:1.6;margin-top:2px;min-height:1.6em}
+.progressField{position:absolute;inset:auto 0 0;height:4px;background:#fdf4da26}
+.progressField i{display:block;height:100%;background:#f9d480;transform:scaleX(0);transform-origin:left}
+#dialog.fieldDialog{width:min(892px,95vw)}
+#dialog.fieldDialog .dlgBody{padding-top:16px}
+.fieldShelf{display:grid;gap:16px}
+.fieldIntro{justify-content:space-between;gap:20px}
+.fieldIntro .btn{flex:none}
+.fieldIntro b{font:800 20px/1.42 var(--display);color:var(--deep)}
+.fieldIntro p{font-size:13px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+.fieldGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fieldCard{--em:#1c6256;position:relative;background:#fffaf0;border:1px solid #57492428;border-radius:19px;box-shadow:0 3px 0 #62523d14;flex-wrap:wrap;justify-content:space-between;text-align:left;overflow:hidden;isolation:isolate}
+.fieldCard.dune{--em:#9d4a2c}
+.fieldCard.glacier{--em:#385e8e}
+.fieldCard>div{width:100%;aspect-ratio:1.67;position:relative;background:var(--em);overflow:hidden}
+.fieldCard img{height:100%;width:100%;object-fit:cover;transition:transform .36s}
+.fieldCard:hover img{transform:scale(1.06)}
+.fieldCard>div small{position:absolute;left:8px;top:8px;gap:4px;padding:4px 8px;color:#fff9df;background:#173b46de;font-size:11px;letter-spacing:.04em;border-radius:12px}
+.fieldCard span{margin:10px 0 12px 13px}
+.fieldCard b{font:800 17px/1.5 var(--display);color:var(--em)}
+.fieldCard span small{font-size:12px;color:var(--muted);margin-top:1px}
+.fieldCard i{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--em);color:var(--em);margin-right:12px;border-radius:100%}
+.fieldCard:hover i{background:var(--em);color:#fff1cc}
+.fieldCard em,.fieldFooter i{display:inline-block;width:11px;height:11px;border-radius:100%;background:#55d8a1;border:2px solid #fffbe9;box-shadow:0 0 0 1px #2f564c44}
+.fieldCard em{position:absolute;right:12px;top:13px}
+.fieldFooter{align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.fieldFooter i{margin-right:8px;vertical-align:middle}
+.fieldTrains,.fieldFoot{gap:8px;flex-wrap:wrap}
+.fieldPass{background:#e8eee1;border:1px solid #1b43441c;color:#20484a;border-radius:16px;min-height:45px;font-size:13px;gap:9px;padding:9px 15px;font-weight:650;flex:auto}
+.fieldPass:hover{background:#dae7dd}
+.fieldPass svg:last-child{margin-left:auto}
+.fieldFoot{display:flex;align-items:center;font-size:12px;color:var(--muted)}
+.fieldHead{display:grid;width:100%;text-align:left;gap:4px;padding:20px 24px;border-radius:22px;color:#fffae4;background:linear-gradient(90deg,#164449 8%,#164449e6 34%,#16444900 79%),var(--bg) no-repeat right 38%/70% auto;position:relative}
+.fieldHead b{font:800 25px/1.4 var(--display)}
+.fieldHead span{color:#ffd584;font-size:12px;letter-spacing:.1em}
+.fieldHead>i{position:absolute;bottom:15px;right:15px;background:var(--glass,#fff5de);padding:8px 14px;color:var(--deep);font-weight:700;border-radius:24px;font-size:13px;font-style:normal}
+.fieldHead small{font-size:13px}
+@media(max-width:1269px){#harbor .portRight .hc.round.fieldEntry{padding:0;min-width:43px}#harbor .portRight .fieldEntry span{display:none}}
+@media(max-width:1210px){#harbor .portRight .hc.roamEntry{min-width:43px;padding:0}#harbor .portRight .roamEntry span{display:none}}
+@media(max-width:760px){
+  .fieldGrid{gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fieldControls{flex-direction:column;align-items:stretch;gap:11px;padding:13px 16px 15px}
+  .fieldKeys{justify-content:flex-start}
+  .fieldKeys .leaveField{margin-left:auto}
+  #fieldDock{width:min(450px,94vw)}
+  .fieldIntro{gap:9px}
+  .fieldIntro b{font-size:16px}
+  .fieldIntro p,.fieldText>span{font-size:12px}
+  .fieldIntro .btn{padding-inline:11px;font-size:13px}
+  .fieldHead{padding:18px;background:linear-gradient(90deg,#164449f2,#1644494d),var(--bg) center/cover}
+  .fieldHead>i{bottom:auto;top:13px;right:10px}
+  .fieldFooter span+span{display:none}
+  .fieldCard b{font-size:15px}
+  .fieldCard span{margin:8px 0 10px 10px}
+  .fieldCard i{margin-right:8px;height:25px;width:25px}
+  .fieldCard span small{font-size:11px}
+  .fieldTrains .fieldPass{font-size:12px;gap:7px}
+}
+@media(max-width:550px){#harbor:not(.inPocket):not(.inYard) .portRight{display:grid;grid-template-columns:repeat(3,40px);justify-items:end;direction:rtl}#harbor .portRight .hc.round.fieldEntry{min-width:40px}#harbor .portRight .hc{direction:ltr}}
+@media(max-width:440px){
+.fieldKeys .hc.leaveField span{display:none}
+.fieldKeys .hc.leaveField{padding:0}
+.fieldKeys{justify-content:space-between;gap:4px}
+.fieldKeys .leaveField{margin-left:0}
+}
+@media(max-width:377px){
+  #harbor:not(.inPocket):not(.inYard) .portRight{grid-template-columns:repeat(2,38px);gap:6px}
+  #harbor:not(.inPocket):not(.inYard) .portRight [data-a="port:sound"]{display:none}
+  .fieldKeys{gap:4px}.fieldKeys .hc.round{min-height:34px;min-width:34px}
+  .fieldKeys .hc.leaveField span,.fieldCard i{display:none}
+  .fieldKeys .hc.leaveField{padding:0}
+}
+@media(max-height:530px) and (min-width:530px){.fieldControls{zoom:.77;flex-direction:row}.fieldText b{font-size:16px}#fieldDock{width:min(623px,96vw)}}
+.onTrack .fieldKeys .hc.openTop{background:#fff3c5;color:#183c47}
+@media(max-width:395px){
+ .onTrack .fieldKeys .hc.openTop{font-size:12px;padding-inline:8px}
+ .onTrack .fieldKeys .hc.openTop svg{display:none}
+}
+#dialog.railEnvelope{width:min(738px,95vw);border-radius:24px;background:#fff7e4}
+.railEnvelope .dlgTop{padding:17px 22px 12px;border:0}
+.railEnvelope .dlgBody{padding:0}
+.railSlip{padding:0 22px 22px}
+.railFrame{padding:19px;border-radius:15px;background:repeating-linear-gradient(40deg,#ffffff06 0 1px,transparent 1px 5px),#164650}
+.railSlip canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px #08192243)}
+.railCaption,.railCaption strong,.railBtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.railCaption{justify-content:space-between;margin:20px 0 6px}
+.railCaption strong{font:700 21px var(--display);color:#184649}
+.railCaption span{font-size:14px;color:#516461}
+.railSlip p{margin:0 0 19px;color:#405555;line-height:1.7;font-size:15px}
+.railBtns{justify-content:flex-end}
+.railKeep{color:#fff9e8;background:#18615c}
+.railKeep:hover{background:#104840;color:#fff4dd}
+#fieldDock .onTrack .hc.stubLink{min-width:auto;padding:0 11px;width:auto;gap:6px;font-size:13px}
+@media(max-width:520px){
+ .railEnvelope .dlgTop{padding:12px 13px}
+ .railSlip{padding:0 12px 14px}
+ .railFrame{padding:7px;border-radius:10px}
+ .railCaption{margin:12px 0 5px;gap:4px}
+ .railCaption strong{font-size:17px;gap:5px}
+ .railCaption span,.railSlip p{font-size:13px}
+ .railBtns .btn{padding:9px 12px;font-size:13px;gap:6px}
+ .onTrack .hc[data-a="port:area:plain"]{display:none}
+}
+@media(max-width:400px){
+ #fieldDock .onTrack .hc.stubLink{width:36px;min-width:36px;padding:0}
+ #fieldDock .onTrack .hc.stubLink span{display:none}
+ .railBtns{gap:5px}
+ .railBtns .btn{padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){.fieldCard img{transition:none}.fieldCard:hover img{transform:none}}

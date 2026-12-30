@@ -1,0 +1,459 @@
+#portFocus:has(.wbBookmark){position:relative}
+#portFocus .hc.wbBookmark{position:relative;display:flex;flex-direction:column;gap:1px;border-radius:14px;margin-inline:-8px -5px;background:#ede3c7;color:#90401e;flex:none;width:39px;height:43px;min-height:0;padding:2px}
+#portFocus .hc.wbBookmark span{display:block;font-size:10px;line-height:13px}
+#portFocus .hc.wbBookmark:hover,.wbClip:hover{background:#fbdc9c}
+#portFocus .hc.onClip svg,.wbClip[aria-pressed=true] svg{fill:#ffb756}
+.wbSlip{position:absolute;display:flex;gap:0;align-items:center;left:11px;bottom:calc(100% + 8px);border:1px solid #fffde7;border-radius:16px 16px 16px 5px;padding:2px 2px 2px 5px;background:#fffae8;color:#213f4a;box-shadow:0 4px 13px #3822092e;white-space:nowrap;max-width:min(351px,calc(100vw - 95px))}
+.wbSlip:after{content:'';position:absolute;left:15px;top:100%;border:7px solid transparent;border-top-color:#fffbe9}
+.wbSlip button{display:flex;align-items:center;gap:6px;border:0;background:none;color:inherit;min-width:0;font-size:13px;padding:0 3px 0 0;border-radius:15px;min-height:32px}
+.wbSlip button:hover{color:#b45320}
+.wbSlip button+button{width:28px;justify-content:center;flex:none;color:#796652}
+.wbSlip svg{flex:none}
+.wbSlip svg[viewBox="0 0 64 64"]{width:27px;height:27px;color:#175b61;border-radius:50%;background:#ffe7b4;transform:rotate(-9deg)}
+.wbSlip b{overflow:hidden;text-overflow:ellipsis}
+.wbSlip small{color:#a75325;font-weight:700}
+.wbClip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 9px;background:#f5e7c8;border-radius:12px;white-space:nowrap;color:#88401c;font-size:12px;font-weight:660;margin-left:auto}
+.wbClip[aria-pressed=true]{background:#ffe3b4}
+.wbLabel:has(.wbClip){flex-wrap:wrap}
+#harbor:has(#portGuide>div:not([hidden])) .wbSlip{display:none}
+@media(max-width:700px){#portFocus .hc.wbBookmark{margin-inline:-4px -4px}.wbSlip{left:3px;bottom:calc(100% + 9px)}.wbSlip button{font-size:12px}.wbSlip button:first-child svg:last-child{display:none}.wbClip{font-size:11px;gap:2px;padding:5px 6px}}
+@media(max-height:530px),(max-width:348px){.wbSlip{display:none}#portFocus .hc.wbBookmark{margin-inline:-1px -6px;width:30px}}
+/* A window to the harbour and one leaf of a thick, hand-bound notebook. */
+dialog.windowBook {
+  --wb-paper:#fff9eb;--wb-ink:#173f47;--wb-quiet:#617064;--wb-faded:#ded9be;
+  --wb-red:#a54930;--wb-green:#16635d;
+  border:2px solid #fff9e8;isolation:isolate;border-radius:29px;
+  background:var(--wb-paper);color:var(--wb-ink);width:min(1116px,96vw,139dvh);
+  max-height:min(96dvh,1010px);max-width:96vw;
+  box-shadow:0 21px 80px #18193450,0 6px #d9bc8d,0 9px #6244457d;
+}
+dialog.windowBook::backdrop{background:#162e37a1;backdrop-filter:blur(7px) saturate(.73)}
+.windowBook button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:inherit}
+.windowBook button:focus-visible{outline:3px solid #b7542e;outline-offset:2px}
+.windowBook button svg{flex:none;vertical-align:middle}
+.windowBook .dlgTop{flex:none;border-bottom:1px solid #e5d6b8;gap:20px;padding:15px 21px 15px 25px}
+.windowBook .dlgTop h2{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:.05em;font-weight:760}
+.windowBook .dlgTop h2 svg{color:var(--wb-red)}
+.windowBook .dlgTop .icon{height:36px;width:36px;background:#ece8d6;color:#52645c}
+.windowBook .dlgTop .icon:hover{background:#f7dbb7}
+.windowBook .dlgBody {display:flex;flex-direction:column;padding:0;min-height:0;overflow:auto}
+.windowBook [hidden]{display:none!important}
+.wbTabs{display:flex;gap:2px;padding:3px;background:#f0e9d6;border:1px solid #dfd6bb;border-radius:60px}
+.wbTab{padding:7px 20px;font-size:13px;border-radius:40px;font-weight:680}
+.wbTab:hover{background:#ffffff85}
+.wbTab[aria-pressed="true"]{background:#fffdf5;box-shadow:0 1px 4px #92764731;color:var(--wb-green)}
+.wbLayout {display:grid;grid-template-columns:minmax(0,1.166fr) minmax(0,1fr);
+  height:clamp(423px,min(65.5dvh,52vw),578px);min-height:0;flex:0 0 auto}
+.wbTheatre{
+  --paper-top:#f5d5ac;--paper-foot:#fbe7b7;position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 48% 58%,#fffae6 3%,transparent 71%),linear-gradient(var(--paper-top),var(--paper-foot));
+  box-shadow:inset -11px 0 25px -26px #2e160099,inset 0 0 55px #76492411;
+  border-right:1px solid var(--wb-faded)
+}
+.wbTheatre[data-field="maker"]{--paper-top:#b6dfd6;--paper-foot:#efe4b9}
+.wbTheatre[data-field="botany"]{--paper-top:#c1dbac;--paper-foot:#f8eab6}
+.wbTheatre[data-field="sky"]{--paper-top:#b9d7ee;--paper-foot:#f6e1d0}
+.wbTheatre.late{--paper-top:#92b0c6;--paper-foot:#dcc4ba}
+.wbTheatre:before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(circle at 43% 50%,transparent 0 48%,#fffcde5e 48.15% 48.3%,transparent 48.4% 51%,#ffffe766 51.15% 51.24%,transparent 51.36%),
+  radial-gradient(circle,#815b4230 .77px,transparent 1.1px) 0 0/12px 12px;
+  mask-image:linear-gradient(122deg,#000 4%,#0002 35%,#000 88%)}
+.wbCanvas{position:absolute;left:0;top:5.4%;height:93%;width:100%;cursor:grab;touch-action:none;outline:none;display:block;user-select:none}
+.wbCanvas:active{cursor:grabbing}
+.wbSceneNote{pointer-events:none;position:absolute;top:17px;left:19px;right:16px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:600;line-height:1.42}
+.wbSceneNote strong{border-radius:7px;font-size:12px;font-weight:690;color:#fff8dc;letter-spacing:.02em;background:#21494c;padding:5px 10px}
+.wbSceneNote span{color:#25484b}
+.wbPrint{position:absolute;bottom:16px;left:18px;display:inline-flex;gap:6px;align-items:center;
+  background:#fffdf2ed;border:1px solid #fffcde;border-radius:20px;padding:0 12px;height:36px;
+  color:#215150;box-shadow:0 2px 4px #3228171c;font-size:13px;font-weight:720}
+.wbPrint:hover{background:#fff;transform:translateY(-1px)}
+@media(max-width:760px),(max-height:620px){
+  .wbPrint{bottom:9px;left:10px;height:32px;gap:4px;font-size:12px;padding:0 9px}
+}
+.wbTools{position:absolute;bottom:16px;right:18px;display:flex;gap:7px}
+.wbTools button{width:36px;height:36px;background:#fffdf2de;color:#215150;box-shadow:0 2px 4px #3228171c;border-radius:50%;border:1px solid #fffce7}
+.wbTools button:hover{background:#fffdf2;transform:translateY(-1px)}
+.wbFlat{display:flex;height:100%;align-items:center;justify-content:center;gap:21px}
+.wbFlat>svg{width:94px}
+.wbRead{display:flex;flex-direction:column;min-height:0;position:relative;padding:0 clamp(21px,2.92vw,42px);
+  background:linear-gradient(to right,#795e3924,transparent 4%,#fffdfa36 9.5%,transparent 16%)}
+.wbTop,.wbTop>div,.wbLabel,.wbLine,.wbButtons,.wbFaces,.wbInsignia,.wbRank,.wbCluster{display:flex;align-items:center;gap:8px}
+.wbTop{flex:none;font-size:13px;font-weight:650;justify-content:space-between;color:var(--wb-quiet);
+  min-height:clamp(48px,7dvh,64px);border-bottom:1px dashed #d6caae}
+.wbTop i{margin:0 3px;width:3px;height:3px;background:currentColor;border-radius:50%}
+.wbTop>div{gap:6px}
+.wbBare{padding:8px 0;font-size:13px;font-weight:650}
+.windowBook .wbBare:hover{color:var(--wb-red);text-decoration:underline;text-underline-offset:4px}
+.wbLeaf{flex:auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#d1c6a9 transparent;padding:clamp(15px,2.8dvh,34px) 4px 7px;scrollbar-gutter:stable;margin:0 -8px 0 -4px;overflow-wrap:anywhere}
+.wbLabel{font-size:13px;font-weight:660;gap:10px;color:var(--wb-red);min-height:29px;margin-bottom:14px}
+.wbLabel:empty{display:none}
+.wbEar{display:flex;gap:5px;align-items:center;justify-content:center;margin-left:auto;border:1px solid #acd1bb;font:inherit;font-size:13px;line-height:1;min-height:32px;color:#146155;padding:6px 10px;border-radius:20px;background:#f1f4de;white-space:nowrap}
+.wbEar:hover{background:#e1eee0}
+.wbEar[aria-pressed=true]{background:#196860;color:ivory;border-color:transparent}
+.wbEar+.wbClip{margin-left:0}
+.wbWas{display:flex;align-items:center;gap:8px}
+.wbThen{display:none}
+.wbLeaf>.wbLine{border:none;margin:10px 0 0;padding:0}
+.wbSpeaking{margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.wbAside{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:11px;padding:12px 15px;border-radius:8px 15px 15px;background:#f4e6c9;color:#864322}
+.wbAside[data-as="0"]{background:#e1eee2;color:#165957}
+.wbPortrait{display:inline-flex;overflow:hidden;border-radius:50%;background:#fff7e3}
+.wbAsideHead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:13px;font-weight:540}
+.wbAsideHead b{font-size:15px;overflow-wrap:anywhere}
+.wbAside .wbAsideHead button{font-size:12px;min-height:24px;padding:2px;margin-left:auto}
+.wbAside .wbAsideHead button svg{width:14px}
+.wbSpeaking .wbAside p{font-size:clamp(14px,1.14vw,16px);margin:3px 0 0;line-height:1.65;color:#254845}
+.wbSpeaking>small{display:block;font-size:12px;color:var(--wb-quiet);line-height:1.58}
+@media(max-width:856px),(max-height:736px){
+ .wbLabel:has(.wbEar){flex-wrap:wrap;gap:4px 7px}
+ .wbEar,.wbEar+.wbClip{min-height:30px;font-size:12px;padding:4px 7px;gap:3px}
+ .wbEar svg,.wbEar+.wbClip svg{width:14px}
+ .wbSpeaking{margin:8px 0;gap:7px}
+ .wbAside{padding:9px 10px;gap:7px}
+ .wbAside .wbPortrait{width:32px;height:32px;align-items:center;justify-content:center}
+ .wbAside .wbPortrait>*{transform:scale(.8);flex-shrink:0}
+ .wbAsideHead{font-size:12px}
+ .wbAsideHead b{font-size:13px}
+}
+@media(max-width:436px){.wbLabel:has(.wbEar):has(.wbClip) .wbFaces{display:none}}
+.wbBadge{display:none;align-items:center;margin-left:auto;gap:3px;font-size:12px;color:var(--wb-green)}
+.wbBadge svg{width:24px}
+.wbFaces{gap:0}
+.wbFaces>*{margin-right:-4px;box-shadow:0 0 0 2px #fff9e8;border-radius:50%}
+.wbFaces>:last-child{margin-right:1px}
+.wbLeaf h3{font-size:clamp(22px,2.25vw,32px);font-weight:750;letter-spacing:.01em;line-height:1.37;text-wrap:balance}
+.wbLeaf p,.wbLeaf blockquote{font-size:clamp(15px,1.16vw,17px);color:#385450;margin:14px 0 0;line-height:1.88;text-wrap:pretty}
+.wbLeaf blockquote{position:relative;font-weight:540;color:var(--wb-ink);border-radius:5px 10px 8px 6px;background:#f1e9cf;
+  padding:15px 20px 9px 19px;margin-top:21px;line-height:1.78}
+.wbLeaf blockquote:before{content:"";position:absolute;top:-6px;right:22px;width:55px;height:13px;transform:rotate(5deg);background:#e7ba7480}
+.wbLeaf cite{display:block;text-align:right;font-size:13px;color:#836b3c;font-weight:700;font-style:normal;margin-top:5px}
+.wbRead h2[tabindex="-1"]:focus,.windowBook .dlgTop h2[tabindex="-1"]:focus{outline:none}
+.wbLeaf .wbMuted,.wbLeaf .wbPost{font-size:13px;color:var(--wb-quiet);line-height:1.64;margin-top:12px}
+.wbLeaf .wbPost{border-top:1px dashed var(--wb-faded);padding-top:11px}
+.wbReason,.wbInsignia{margin-top:19px;background:#e6efdc;gap:14px!important;padding:15px 18px;border-radius:15px;width:100%}
+.wbReason:hover{background:#dfebcf}
+.wbReason span,.wbInsignia span{flex:1;display:grid;gap:3px;font-size:13px;color:#416559}
+.wbReason span b,.wbInsignia b{font-size:15px;color:var(--wb-green)}
+.wbInsignia svg{width:38px}
+.wbSlip{border-left:3px solid #db874a;padding:4px 0 5px 16px;margin-top:18px}
+.wbSlip p{margin-top:5px;font-size:15px}
+.wbRank{background:#eeeacf;font-size:13px;border-radius:13px;padding:13px;justify-content:space-around;margin-top:18px;text-align:center}
+.wbRank b{display:block;font-size:15px;margin-top:5px}
+.wbRank>div:last-child{color:var(--wb-green)}
+.wbRows,.wbFork{display:grid;gap:8px;margin:14px 4px 5px 0}
+.wbRows button,.wbFork button{border:1px solid #e6d7bb;border-radius:14px;gap:12px;padding:11px 12px;background:#fffff685;line-height:1.44}
+.wbRows button:hover,.wbFork button:hover,.wbFork button[aria-pressed="true"]{background:#e3ecd9;border-color:#adc7a9}
+.wbRows button span,.wbFork button>span:nth-child(2){display:block;flex:1;min-width:0}
+.wbRows b,.wbFork b{display:block;font-size:15px}
+.wbRows small,.wbFork small,.wbFork strong{display:block;font-size:12px;color:#5c685c;margin-top:3px}
+.wbFork strong{color:var(--wb-red)}
+.wbRows i,.wbSeal{display:grid;place-items:center;border-radius:50%;background:#f4e8c8;flex:none;color:#14605d;width:40px;height:40px}
+.wbRows i svg,.wbSeal svg{width:31px}
+.wbFoot{flex:none;padding:4px 0 clamp(18px,3dvh,34px)}
+.wbLine,.wbButtons{justify-content:space-between}
+.wbLine{color:var(--wb-green);flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d5c8a8}
+.wbButtons>span{color:#937144;font-size:13px;font-variant-numeric:tabular-nums;font-weight:670;white-space:nowrap}
+.wbButtons i{font-style:normal;font-weight:400;color:#bdab8a;padding:0 2px}
+.wbOutline,.wbGo{min-height:42px;padding:8px 17px;font-size:14px;font-weight:700;border-radius:30px}
+.windowBook .wbOutline{border:1px solid #c4c1aa;background:#fffcef}
+.windowBook .wbOutline:not(:disabled):hover{background:#eee4c4}
+.windowBook .wbGo{border:1px solid #175552;background:var(--wb-green);color:#fff9de;box-shadow:0 3px #104548}
+.windowBook .wbGo:hover{background:#28756d}
+.wbCluster{margin:18px 0 10px;gap:13px;flex-wrap:wrap}
+.wbRail{flex:none;overflow-x:auto;position:relative;padding:16px 24px 15px;border-top:1px solid #e0d5b7;background:#f5eed9;scrollbar-width:thin;scrollbar-color:#b3baa1 transparent}
+.wbStops{display:flex;min-width:max-content}
+.wbStops button{overflow:visible;white-space:nowrap;position:relative;flex:1;min-width:64px;flex-direction:column;gap:8px;padding:5px 3px 0;font-weight:620;color:#666c60;font-size:13px}
+.wbStops button:not(:last-child):before{content:"";position:absolute;left:50%;top:10px;background:#d4c7a9;width:100%;height:2px}
+.wbStops button.past:not(:last-child):before{background:#4f9790}
+.wbStops button[aria-current="step"]:before{background:#d4c7a9!important}
+.wbStops button span{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid #b4a481;background:#f5eed9;transition:transform .15s}
+.wbStops button.past span{background:#297c70;border-color:#297c70}
+.wbStops button[aria-current="step"] span{background:#d8693c;box-shadow:0 0 0 2px #f9edcf,0 0 0 4px #d8693c;border-color:#d8693c}
+.wbStops button[aria-current="step"]{color:#953b25;font-weight:750}
+.wbStops button:hover span{transform:scale(1.22)}
+.windowBook .wbStops button:focus-visible{outline:1px dashed #b95c31;border-radius:5px}
+@media(min-width:761px) and (max-height:780px){
+  dialog.windowBook{width:min(1052px,96vw,149dvh);max-height:95dvh}
+  .windowBook .dlgTop{padding:10px 18px}
+  .wbLabel{margin-bottom:9px}
+  .wbLeaf{padding-top:12px}
+  .wbLeaf h3{font-size:23px}
+  .wbLeaf p,.wbLeaf blockquote{font-size:15px;line-height:1.67;margin-top:9px}
+  .wbLeaf blockquote{padding:11px 14px}
+  .wbFoot{padding:0 0 16px}
+  .wbLine{padding-bottom:5px;margin-bottom:7px}
+  .wbRail{padding:10px 19px}
+}
+@media(max-width:900px){
+  .wbRead{padding-inline:19px}
+  .wbSceneNote{top:10px;left:11px;right:11px;gap:9px}
+  .wbSceneNote span{font-size:12px}
+  .wbOutline,.wbGo{padding-inline:13px}
+}
+@media(max-width:760px),(max-aspect-ratio:5/6){
+  dialog.windowBook{width:min(590px,96vw);height:min(95dvh,980px);max-height:min(95dvh,980px);border-radius:22px}
+  .windowBook .dlgTop{padding:10px 13px;gap:10px}
+  .windowBook .dlgTop h2{font-size:17px;gap:5px}
+  .wbTab{padding:6px 11px;font-size:12px}
+  .wbLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(187px,35dvh,396px) minmax(0,1fr);height:auto;flex:1;min-height:0}
+  .windowBook:not(.readingNote) .wbLayout{grid-template-rows:clamp(146px,26dvh,302px) minmax(0,1fr)}
+  .windowBook .dlgBody{flex:1;overflow:hidden}
+  .wbCanvas{top:3.5%;height:95%;width:calc(100% - 16px)}
+  .wbTheatre{border-right:0;border-bottom:1px solid #ddcfb1}
+  .wbSceneNote{display:block;left:9px;top:10px}
+  .wbSceneNote strong{display:inline-block;font-size:10px;padding:4px 7px}
+  .wbSceneNote span{display:none}
+  .wbTools{right:10px;bottom:9px;flex-direction:column}
+  .wbTools button{width:32px;height:32px}
+  .wbRead{background:none;padding-inline:17px}
+  .wbTop{min-height:39px;font-size:12px}
+  .wbLeaf{padding-top:7px}
+  .wbLabel{min-height:22px;gap:8px;margin-bottom:6px;font-size:12px}
+  .wbLeaf h3{font-size:21px}
+  .wbLeaf p,.wbLeaf blockquote{font-size:14px;line-height:1.6;margin-top:8px}
+  .wbLeaf blockquote{padding:9px 12px 6px;margin-top:12px}
+  .wbLeaf cite{margin-top:0}
+  .wbBare{font-size:12px}
+  .wbFoot{padding:0 0 15px}
+  .wbLine{padding:0;margin:0 0 7px;border:0}
+  .wbOutline,.wbGo{min-height:38px;padding:7px 13px;font-size:13px}
+  .wbReason,.wbInsignia{padding:10px 13px;margin-top:11px}
+  .wbRail{padding:9px 11px 7px}
+  .wbStops button{min-width:53px;font-size:12px;gap:6px}
+  .wbBack{padding:5px 0}
+  .wbInsignia{display:none}
+  .wbBadge{display:inline-flex}
+  .wbCanvas{left:1%;top:3%;height:95%;width:93%}
+  .wbLeaf{padding-block:5px 7px}
+}
+@media(max-width:405px){
+  .windowBook .dlgTop{gap:7px}
+  .windowBook .dlgTop h2 svg{display:none}
+  .wbTab{padding-inline:9px}
+  .wbLeaf{margin-right:-5px}
+  .wbLine{gap:7px}
+}
+@media (max-height:650px){
+  .windowBook .dlgBody{overflow:auto}
+  .windowBook .wbLayout{min-height:400px}
+  .windowBook .wbTop{min-height:38px}
+}
+@media (max-width:760px) and (max-height:650px){
+  .windowBook .wbLayout{min-height:514px}
+  .windowBook .dlgTop h2{font-size:15px}
+  .wbTools{flex-direction:row}
+}
+
+/* The two letters share the same time controls, including on a phone. */
+#wbDispatch{display:grid;margin:0 2px 13px}
+#wbDispatch fieldset{min-width:0;display:grid;gap:12px;padding:0;margin:16px 0 0;border:0}
+#wbDispatch fieldset:disabled{opacity:.68}
+#wbDispatch label{font-size:13px;color:#4c6359;font-weight:650;min-width:0;margin:0}
+#wbDispatch select,#wbDispatch input{font:inherit;border:0;box-shadow:none;color:var(--wb-ink);
+  font-size:15px;font-weight:570;line-height:1.53;width:100%;background:none;padding:12px 4px;min-width:0}
+#wbDispatch select{font-size:14px;margin-top:4px;padding:10px 22px 10px 8px;border:1px solid #dbd1b0;border-radius:10px;text-overflow:ellipsis;background:#fffdf5}
+.wbTitleLine,.wbCompose{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wbTitleLine .wbBare,.wbCompose .wbBare{color:var(--wb-green)}
+.wbInput{display:flex;gap:9px;align-items:center;padding:3px 10px;
+  background:linear-gradient(90deg,#fffcee,#fffef8);border:1px solid #ddcfac;border-radius:13px}
+.wbInput:focus-within{outline:2px solid #769486}
+.wbInput input:focus{outline:none}
+.wbStart{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(112px,1fr);gap:10px;text-align:left}
+.wbInput i,.wbInput .icon{width:27px;height:27px;font-style:normal;border-radius:8px;display:grid;
+  color:#fff8e5;background:var(--wb-green);flex:none;place-items:center}
+.wbInput:last-of-type i{background:var(--wb-red)}
+.wbInput .wbRemove{font-size:22px;font-weight:400;flex:none;min-width:31px;height:32px;border-radius:50%;color:#9e653d}
+.wbInput .wbRemove:hover{background:#ece7d6}
+.wbCompose{margin:7px 0 5px}
+.wbWarn{color:#9c3427;background:#fee8d4;border-radius:9px;padding:9px 12px;font-size:14px;margin:9px 0 0;font-weight:600}
+#wbDispatch .wbFine{border-top:1px dashed #d8c9a6;padding-top:11px}
+.writing .wbLeaf{scroll-padding-bottom:14px}
+.wbLabel .wbBack+.wbBare{margin-left:auto}
+.comparing .wbLayout{display:flex;flex-direction:column;height:auto;min-height:0}
+.comparing .wbTheatre{height:clamp(214px,min(38.3dvh,34vw),384px);border:none;
+  background:radial-gradient(ellipse 34% 96% at 24% 54%,#fffde5e6,transparent),
+    radial-gradient(ellipse 34% 96% at 77% 54%,#fffde5cf,transparent),
+    linear-gradient(90deg,#bbe6d7,#dee6cb 49.92%,#eece9f 50%,#f6daae 50.09%,#f7ceae)}
+.comparing .wbTheatre:before{background:radial-gradient(circle,#815b4241 .75px,transparent .98px) 0 0/12px 12px;
+  mask-image:none}
+.comparing .wbSceneNote,.comparing .wbLeaf{display:grid;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.comparing .wbSceneNote{top:11px;left:0;right:0}
+.comparing .wbSceneNote div{display:flex;align-items:center;gap:9px;font-size:14px;justify-content:center;padding-inline:21px}
+.comparing .wbSceneNote span{display:block;font-weight:740;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.comparing .wbSceneNote strong{flex:none;background:var(--wb-green)}
+.comparing .wbSceneNote div+div strong{background:var(--wb-red)}
+.comparing .wbCanvas{height:calc(100% - 34px);top:34px}
+.comparing .wbRead{display:contents}
+.comparing .wbRead .wbTop,.comparing .wbRead .wbLeaf{padding:0;margin:0;overflow:visible;flex:none;border:none}
+.comparing .wbTop{order:2;background:#f6ecd4;padding-inline:19px!important;min-height:0;gap:13px;
+  border-top:1px solid #e0d6b9!important;border-bottom:1px solid #e0d6b9!important}
+.comparing .wbLeaf{order:3}
+.comparing .wbLeaf article{display:flex;flex-direction:column;gap:5px;align-items:flex-start;
+  padding:clamp(11px,1.78dvh,24px) clamp(19px,3.3vw,44px) 9px}
+.comparing .wbLeaf article+article{border-left:1px dashed #e0c8a1}
+.comparing .wbLeaf .wbTime{font-size:13px;display:flex;gap:4px 14px;flex-wrap:wrap;color:#5c6c59;font-weight:630}
+.comparing .wbLeaf h3{font-size:clamp(19px,1.73vw,23px);margin:0}
+.comparing .wbLeaf p,.comparing .wbLeaf small{margin:0;line-height:1.58;font-size:14px}
+.comparing .wbLeaf small{display:block;margin-top:auto;font-size:13px;color:#687362;padding:7px 0}
+.comparing .wbLeaf .wbBare{margin-top:auto;color:var(--wb-green)}
+.comparing .wbLeaf article+article .wbBare{color:var(--wb-red)}
+.comparing .wbRail{padding:10px clamp(22px,3.8vw,48px)}
+.wbTop .wbRoute{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
+.wbRoute button{height:35px;padding:4px clamp(10px,1vw,16px);border-radius:40px;font-weight:700;white-space:nowrap;font-size:14px}
+.wbRoute button[aria-pressed="true"]{background:var(--wb-ink);color:#fffdf0}
+.wbRoute button:not([aria-pressed="true"]):hover{background:#fffdf0}
+.wbSkyDate,.wbDay,.wbEnd{display:flex;align-items:center;gap:9px}
+.wbEnd{justify-content:space-between;color:#626a59;font-size:13px;font-weight:570;line-height:1.57}
+.wbEnd .wbOutline{white-space:nowrap;flex:none;padding:6px 13px;min-height:35px}
+.wbDay{flex:none;white-space:nowrap}
+.wbDay input{accent-color:var(--wb-green);width:min(18vw,183px);min-width:46px}
+.wbDay button{background:#fffbf0;border-radius:50%;padding:6px;min-width:31px}
+.wbWindows{display:flex;align-items:center;gap:.42em .9em;flex-wrap:wrap;margin:12px 0 6px}
+.wbWindows small{color:#876849;font-size:13px}
+.wbWindows .wbBare{display:inline-flex;gap:5px;align-items:center;color:var(--wb-green);font-weight:670}
+.wbDay button:disabled{opacity:.55}
+.wbDay .wbJump{border-radius:30px;font-size:13px;font-weight:690;padding:6px 11px}
+.wbDay .wbJump[aria-pressed=true]{background:#e3d6b4;color:#625534}
+.wbDay.wbBeat{gap:6px}
+.wbBeat label{position:relative;display:flex;align-items:center;height:32px}
+.wbBeat label span{position:absolute;pointer-events:none;bottom:2px;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#bf5d37}
+.wbBeat label output{border-radius:10px;position:absolute;left:50%;transform:translateX(-50%);
+  bottom:102%;background:#244740;color:#fff9ef;font-size:13px;font-weight:650;padding:7px 11px;pointer-events:none}
+@media(min-width:761px) and (max-width:960px){.wbBeat label input{width:clamp(84px,15vw,134px)}}
+@media(max-width:760px){.wbDay.wbBeat label input{width:clamp(73px,calc(92vw - 183px),295px)}}
+@media(max-width:950px){.wbSkyDate{display:none}.wbRoute button{font-size:13px;padding-inline:10px}}
+@media(max-width:760px),(max-aspect-ratio:5/6){
+  .windowBook .dlgTop{gap:6px;padding-left:12px;padding-right:10px}
+  .windowBook .wbTab{padding:6px 9px}
+  .comparing .wbTheatre{height:clamp(180px,min(41dvh,52vw),345px)}
+  .comparing .wbTools{bottom:8px;right:7px;gap:3px}
+  .comparing .wbTop{flex-direction:column;justify-content:flex-start;gap:1px;align-items:stretch;padding-inline:10px!important}
+  .comparing .wbSceneNote{top:7px}
+  .comparing .wbSceneNote div{padding-inline:11px;gap:5px;font-size:12px}
+  .comparing .wbSceneNote strong{padding:4px 6px}
+  .comparing .wbCanvas{top:28px;height:calc(100% - 35px)}
+  .comparing .wbLeaf article{padding:12px 13px 7px}
+  .comparing .wbLeaf h3{font-size:17px}
+  .comparing .wbLeaf p{font-size:13px}
+  .comparing .wbLeaf .wbTime{font-size:11px;gap:3px 8px}
+  .wbTime span{white-space:nowrap}
+  .wbTop .wbRoute{gap:0;justify-content:space-between}
+  .wbRoute button{padding:4px 7px;height:31px;font-size:12px}
+  .wbDay{justify-content:center;padding-bottom:6px}
+  .wbDay input{width:48vw}
+  .wbEnd{font-size:12px}
+  .comparing .wbRail{padding:8px 13px}
+  #wbDispatch fieldset{gap:8px;margin-top:10px}
+  #wbDispatch select{padding:7px 6px;font-size:13px}
+  #wbDispatch input{font-size:16px;padding:8px 1px}
+  #wbDispatch .wbFine{font-size:12px}
+}
+@media(max-width:443px){
+  .windowBook .dlgTop h2 svg{display:none}
+  .windowBook .wbTab{padding:6px 7px}
+  .comparing .wbLeaf article{padding-inline:11px}
+}
+@media(max-width:370px){
+  .windowBook .dlgTop h2{font-size:14px}
+  .windowBook .wbTab{padding:6px}
+  .comparing .wbTop{padding-inline:6px!important}
+  .wbRoute button{padding:3px 5px}
+}
+dialog.windowBook.comparing {height:auto}
+dialog.comparing .dlgBody{overflow:auto}
+dialog.comparing .wbLayout{min-height:0}
+.comparing .wbTheatre,.comparing .wbLayout,.comparing .wbRead>.wbTop,.comparing .wbRead>.wbLeaf,.comparing .wbRail{flex:none}
+@media(max-width:760px),(max-aspect-ratio:5/6){
+  dialog.comparing .wbTheatre{height:clamp(183px,min(43dvh,54vw),339px)}
+  .windowBook.comparing .wbTools{bottom:8px;right:8px;flex-direction:row;gap:4px}
+  .windowBook.comparing .wbTools button{height:26px;width:26px}
+  .windowBook.comparing .wbLeaf .wbBare{min-height:35px}
+}
+dialog.windowBook.comparing{height:fit-content;max-height:min(96dvh,1010px)}
+dialog.windowBook.comparing .dlgBody{flex:0 1 auto;max-height:calc(95dvh - 65px)}
+.wbClue{margin:-7px 0 0 8px;font-size:12px;color:#846951}
+.wbClue.matched{color:#417463}
+.wbInput:nth-last-of-type(1) i{background:var(--wb-red)}
+@media(max-height:800px),(max-width:760px){
+  #wbDispatch fieldset{gap:8px;margin-top:12px}
+  #wbDispatch label.wbInput{padding-block:0}
+  .wbClue{margin-top:-5px}
+  #wbDispatch .wbCompose{margin-block:2px}
+}
+/* Keep the moment and its page turns in the same viewport. Side by side
+   on a phone held sideways, one smaller theatre above the text otherwise. */
+.wbButtons button{white-space:nowrap}
+@media(max-width:400px){
+ .windowBook .wbButtons button{padding-inline:11px;gap:3px}
+ .windowBook .wbButtons{gap:4px}
+}
+@media(max-width:364px){
+ .windowBook .wbButtons button{padding-inline:8px;font-size:13px}
+ .windowBook .wbButtons button svg{width:14px}
+ .windowBook .wbTabs{gap:0}
+}
+@media(max-width:551px) and (min-height:551px){
+ .windowBook.readingNote .wbLayout{grid-template-rows:clamp(146px,29.5dvh,282px) minmax(0,1fr);min-height:0}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking){grid-template-rows:clamp(127px,24.6dvh,267px) minmax(0,1fr)}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside p{font-size:14px;line-height:1.51}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside{padding:7px 10px}
+}
+@media(max-width:551px) and (max-height:724px){
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbLeaf h3{font-size:17px}
+ .windowBook.readingNote .wbThen{font-size:13px}
+ .windowBook.readingNote .wbEar+.wbClip{gap:0}
+ .windowBook.readingNote .wbEar+.wbClip svg{display:none}
+ .windowBook.readingNote .wbLeaf>.wbLine{margin-top:5px}
+ .windowBook.readingNote .wbLeaf>.wbLine button{font-size:12px}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking){grid-template-rows:clamp(118px,21dvh,153px) minmax(0,1fr)}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside{grid-template-columns:1fr;padding:5px 9px}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbPortrait{display:none}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside p{font-size:13px;line-height:1.44;margin-top:0}
+ .windowBook.readingNote .wbFoot{padding:0 0 9px}
+ .windowBook.readingNote .wbTop{min-height:32px}
+ .windowBook.readingNote .wbButtons button{min-height:34px}
+ .windowBook.readingNote .wbLine{margin-bottom:1px}
+ .windowBook.readingNote .wbLine button{padding-block:3px}
+ .windowBook.readingNote .wbRail{padding-block:7px}
+ .windowBook.readingNote .dlgTop{padding-block:6px}
+}
+@media(min-width:552px) and (max-height:585px) and (min-aspect-ratio:11/10){
+ dialog.windowBook:not(.comparing){width:min(96vw,1032px);height:95dvh;max-height:95dvh;border-radius:16px}
+ .windowBook:not(.comparing) .dlgTop{padding:5px 14px}
+ .windowBook:not(.comparing) .dlgBody{flex:1}
+ .windowBook:not(.comparing) .wbLayout{grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:auto;flex:1;min-height:0}
+ .windowBook:not(.comparing) .wbRead{padding-inline:13px}
+ .windowBook:not(.comparing) .wbTop{min-height:32px;font-size:12px}
+ .windowBook:not(.comparing) .wbLeaf{padding-top:4px}
+ .windowBook:not(.comparing) .wbLabel{margin-bottom:3px}
+ .windowBook:not(.comparing) .wbLeaf h3{font-size:19px}
+ .windowBook:not(.comparing) .wbLeaf p{font-size:13px;line-height:1.53;margin-top:5px}
+ .windowBook:not(.comparing) .wbFoot{padding:0 0 6px}
+ .windowBook:not(.comparing) .wbLine{margin:0;border-top:1px dashed #d5c8a8;border-bottom:0;padding:0}
+ .windowBook:not(.comparing) .wbLine button{font-size:12px;padding:2px 0;min-height:24px}
+ .windowBook:not(.comparing) .wbButtons button{padding:4px 10px;font-size:13px;min-height:32px}
+ .windowBook:not(.comparing) .wbRail{padding:6px 12px}
+ .windowBook:not(.comparing) .wbStops button{gap:4px;font-size:11px;min-width:49px}
+ .windowBook:not(.comparing) .wbSceneNote>span{display:none}
+ .windowBook:not(.comparing) .wbTools{bottom:8px;right:8px;gap:4px}
+ .windowBook:not(.comparing) .wbTools button{height:30px;width:30px}
+ .windowBook:not(.comparing) .wbLabel:has(.wbEar):has(.wbClip) .wbFaces{display:none}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside{grid-template-columns:1fr;padding:5px 10px}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbPortrait{display:none}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside p{margin-top:0}
+}
+@media(max-height:658px){
+ .windowBook.readingNote .wbLeaf:has(.wbSpeaking) h3,.wbLabel .wbWas{display:none}
+ .wbThen{text-wrap:balance;display:block;flex:1;min-width:78px;padding-right:2px;color:#204044;font-size:14px;line-height:1.36}
+ .wbSpeaking{margin-top:4px}
+ .windowBook.readingNote .wbRail .wbStops button{gap:4px;font-size:11px}
+}
+@media(min-width:552px) and (max-height:433px){
+ .windowBook.readingNote .wbLayout{position:relative}
+ .windowBook.readingNote .wbRail{position:absolute;bottom:0;left:0;width:43%;padding-bottom:12px}
+ .windowBook.readingNote .wbTheatre{margin-bottom:56px}
+ .windowBook.readingNote .dlgBody{position:relative;overflow:hidden}
+ .windowBook.readingNote .wbTop{min-height:29px}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside{padding:5px 9px}
+ .windowBook.readingNote .wbLayout:has(.wbSpeaking) .wbAside p{line-height:1.42}
+}

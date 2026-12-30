@@ -1,0 +1,142 @@
+// Film / quiet evening / four coasts / five weather forks. The audience
+// should never need to accept an external source or spend a town tick.
+import assert from 'node:assert/strict'
+import {preview} from './port-preview.mjs'
+
+await preview('shorebook',async({page:p,url,shot,report,phone,viewport,wait})=>{
+  const requests=[]
+  p.on('request',r=>{
+    const path=new URL(r.url()).pathname
+    if(r.method()!=='GET'||path.startsWith('/api/'))requests.push([path,r.method()])
+  })
+  const show=async expected=>p.waitForFunction(
+    text=>document.querySelector('#titles h2')?.innerText.includes(text),expected,{timeout:30000})
+  const click=selector=>p.locator(selector).click()
+  const action=key=>click('#'+key)
+  const route=path=>click('[data-route="'+path+'"]')
+  const section=section=>click('[data-page="'+section+'"]')
+  const step=()=>p.locator('#ribbon [aria-current=true]').getAttribute('data-seek')
+  const pause=async()=>{
+    if(await p.locator('#toggle').getAttribute('title')==='暂停 · 空格')await action('toggle')
+  }
+  const frame=async(name,expected)=>{
+    await show(expected)
+    await pause()
+    const active=await p.locator('#paths [aria-pressed=true]').innerText()
+    const text=await p.locator('#titles').innerText()
+    assert.doesNotMatch(text,/undefined|null|NaN/)
+    report.journey.push({name,active,text})
+    await shot(name,610)
+  }
+  const page=async hash=>{
+    await p.goto(url+'/shore.html?slot=live'+hash)
+    await p.locator('body[data-state="ready"]').waitFor({timeout:43000})
+    assert.equal(await p.locator('#return').getAttribute('href'),'/town?slot=live#port')
+  }
+  await page('')
+  await shot('cover')
+  await action('sound')
+  assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true')
+  await click('.cta')
+  await show('水纹')
+  await action('tempo')
+  await action('tempo')
+  assert.equal(await p.locator('#tempo').innerText(),'2×')
+  await frame('coast','露出了水面')
+  const pos=await step()
+  await wait(920)
+  assert.equal(await step(),pos)
+  await p.keyboard.press('ArrowRight')
+  await frame('pickup','苔米')
+  await p.keyboard.press('ArrowLeft')
+  await show('露出了水面')
+  await action('widen')
+  await p.locator('#returnHUD').waitFor()
+  await action('returnHUD')
+  await action('sound')
+  assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false')
+  await action('tempo')
+  assert.equal(await p.locator('#tempo').innerText(),'1×')
+  await click('#filmstrip [aria-label*="云鲸投信"]')
+  await frame('sky-letter','云鲸')
+  await action('next')
+  await frame('silver','雪梨把半枚')
+  await p.keyboard.press('i')
+  await p.locator('#source[open]').waitFor()
+  await shot('fork')
+  await click('#facts button')
+  await p.locator('body[data-mode="shoal"]').waitFor()
+  await show('雪梨把半枚')
+  assert.match(await p.locator('#paths [aria-pressed=true]').innerText(),/霜糖台/)
+  for(const [k,a,b] of [
+    ['plume','想和大家','水车苗圃'],['birch','想和大家','冰晶听星台'],
+    ['wheat','想和大家','风筝织场'],['mirage','想和大家','花瓣接露庭']
+  ]){
+    await route('shoal/'+k)
+    await show(a)
+    await show(b)
+    await action('finish')
+    await frame(k,'建好了'+b)
+    await action('origin')
+    await show('水纹')
+  }
+  await section('winds')
+  await frame('fire','星火')
+  await action('details')
+  await shot('why')
+  await click('#facts button')
+  await frame('soup','瓷音来')
+  assert.match(await p.locator('#titles p').innerText(),/2 枚贝币/)
+  await action('origin')
+  await show('小满和瓷音开了')
+  for(const [k,v] of [
+    ['magnet','青瓦脊'],['rain','铜管'],['squall','交叉撑'],['snow','双层檐'],['heat','遮阳篷']
+  ]){
+    await route('winds/'+k)
+    await p.locator('#paths [data-route="winds/'+k+'"][aria-pressed=true]').waitFor()
+    await action('origin')
+    await show('带来了')
+    await action('finish')
+    await frame('after-'+k,'重新开门')
+    assert.ok((await p.locator('#titles p').innerText()).includes(v))
+  }
+  await section('story')
+  await show('水纹')
+  for(const [i,title] of ['水纹','雨琴','蛙掌印','水面','北针','清走焦木'].entries()){
+    await click('#paths button:nth-of-type('+(i+1)+')')
+    if(i===1)await show('打着拍子')
+    else await show(title)
+  }
+  await p.keyboard.press('Escape')
+  await p.locator('#cover').waitFor()
+  await p.setViewportSize(phone)
+  await shot('phone-cover')
+  await click('.minor')
+  await frame('phone-lunch','瓷音来')
+  await action('details')
+  await shot('phone-detail')
+  await p.keyboard.press('Escape')
+  await section('shoal')
+  await show('合建')
+  await action('finish')
+  await frame('phone-wheel','建好了')
+  await p.setViewportSize({width:844,height:390})
+  await shot('landscape')
+  await p.setViewportSize({width:1024,height:655})
+  await shot('tablet')
+  await p.setViewportSize(viewport)
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await p.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
+  await page('#winds/soup')
+  await show('瓷音来')
+  assert.match(await p.locator('#toggle').getAttribute('title'),/继续/)
+  await page('#story/999')
+  await frame('restart','水纹')
+  await p.keyboard.press('Space')
+  await p.locator('#toggle[title^="暂停"]').waitFor()
+  await p.keyboard.press('Space')
+  await p.locator('#toggle[title^="继续"]').waitFor()
+  await wait(240)
+  assert.deepEqual(requests,[])
+  report.witness.push('No API requests, no writes, no remote service')
+})

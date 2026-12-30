@@ -34,6 +34,13 @@ $excludedExtensions = @('.sqlite', '.sqlite-shm', '.sqlite-wal', '.log', '.wav',
 function Test-PublicPackagePath([string]$RelativePath) {
   $normalized = $RelativePath.Replace('/', '\')
   $segments = $normalized -split '\\'
+  # Only the bundled S17 display meshes and twelve sets of public previews.
+  # Keep all other model folders, print bundles and local state private.
+  if ($normalized -match '^apps\\huishui\\(?:data|backups)\\') { return $false }
+  if ($normalized -match '^apps\\huishui\\reports\\' -and $normalized -ne 'apps\huishui\reports\manufacturing.json') { return $false }
+  if ($normalized -match '^apps\\huishui\\web\\(?:mesh\\[a-f0-9]{20}|port\\s17(?:-cloth)?)\.bin$') { return $true }
+  if ($normalized -match '^apps\\huishui\\web\\models\\(?:catalog\.json|(?:peach|whale|beacon|orbit)-(?:cloud|stand|tide)\\(?:cover|back|side|hero|clay|interior|explode)\.webp)$') { return $true }
+  if ($normalized -match '^apps\\huishui\\.*\.(?:zip|3mf|blend.*|stl|db|sqlite.*)$') { return $false }
   if ($segments | Where-Object { $excludedDirectoryNames -contains $_ }) { return $false }
   if ($excludedFileNames -contains $normalized) { return $false }
   if ($normalized -match '(^|\\)(\.env($|\.)|.*credentials.*\.json$|.*secrets.*\.json$)') { return $false }
@@ -44,8 +51,9 @@ function Test-PublicPackagePath([string]$RelativePath) {
 
 function Get-PublicFiles([string]$Directory) {
   foreach ($item in Get-ChildItem -LiteralPath $Directory -Force) {
+    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
     if ($item.PSIsContainer) {
-      if ($excludedDirectoryNames -contains $item.Name) { continue }
+      if ($excludedDirectoryNames -contains $item.Name -and (Get-RepoRelativePath $item.FullName) -ne 'apps\huishui\web\models') { continue }
       Get-PublicFiles $item.FullName
       continue
     }
@@ -81,7 +89,8 @@ try {
     "archive=$([IO.Path]::GetFileName($archivePath))"
     "sha256=$hash"
     "file_count=$($files.Count)"
-    'excluded=.git,.pnpm-store,node_modules,tmp,dist,dist-server,build,coverage,.vercel,Python caches,SQLite/WAL,logs,audio,models,local configs'
+    'excluded=.git,.pnpm-store,node_modules,tmp,dist,dist-server,build,coverage,.vercel,Python caches,SQLite/WAL,logs,audio,model caches,local configs'
+    'included=Huishui web previews, no print bundles'
   ) | Set-Content -LiteralPath $manifestPath -Encoding utf8
 
   Write-Output "Source archive: $archivePath"
@@ -89,5 +98,15 @@ try {
   Write-Output "Files packaged: $($files.Count)"
   Write-Output "SHA-256: $hash"
 } finally {
-  if (Test-Path -LiteralPath $stagingRoot) { Remove-Item -LiteralPath $stagingRoot -Recurse -Force }
+  if (Test-Path -LiteralPath $stagingRoot) {
+    $stage = Get-Item -LiteralPath $stagingRoot -Force
+    $temporary = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\','/')
+    if ($stage.Parent.FullName.TrimEnd('\','/') -ne $temporary -or
+        $stage.FullName -ne [IO.Path]::GetFullPath($stagingRoot) -or
+        $stage.Name -notmatch '^deskbot-source-[a-f0-9]{32}$' -or
+        $stage.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+      throw 'Unexpected source staging directory'
+    }
+    Remove-Item -LiteralPath $stage.FullName -Recurse -Force
+  }
 }

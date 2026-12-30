@@ -1,3 +1,13 @@
 # Vendored upstream bytes are verified against vendor/manifest.json. Do not
 # apply platform newline conversion on checkout or silently normalize imports.
 services/deskbot-cognition/vendor/asamana/** -text
+
+# Locally rendered props, compressed geometry and journal illustrations.
+apps/huishui/** text=auto eol=lf
+apps/huishui/**/*.cmd text eol=crlf
+apps/huishui/**/*.ps1 text eol=crlf
+apps/huishui/**/*.bin binary
+apps/huishui/**/*.webp binary
+apps/huishui/**/*.png binary
+documentation/huishui/*.jpg binary
+documentation/huishui/*.gif binary

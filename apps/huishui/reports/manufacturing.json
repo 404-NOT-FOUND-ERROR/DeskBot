@@ -1,0 +1,134 @@
+{
+  "sets": 12,
+  "checked": [
+    {
+      "id": "beacon-cloud",
+      "sha": "e066413eee19415897ba272b7552a957af9900c77da72da4dc576e02fee9c9a9",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010439719613438534,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "beacon-stand",
+      "sha": "3e21f0aa7b747cb008150d7ed7a4d6695799a1ef1cfc16d674ec8b009b68456c",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010374526018588636,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "beacon-tide",
+      "sha": "0dff9eccd99714838bafa58b868a12c1b66ae15935b65933d0441833bc893f5a",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010374526018588636,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "whale-cloud",
+      "sha": "90b30d2334d51213fa1a606f6979604ffc8141ddb81d2d05252a3255d264cf92",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010529432859598475,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "whale-stand",
+      "sha": "668087b3200a021058718e7f9f71446590310364be54184625a5781e50a03276",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010529432859598475,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "whale-tide",
+      "sha": "1b310445f36647fc503c3d10ee62d50e908b84e2631c7010aad8143ac771a89e",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010529432859598475,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "orbit-cloud",
+      "sha": "2b9a6ac9fe080c0746bbc81b019b50ab4008249769c79c57933f19d9a993e67a",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010439719613438534,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "orbit-stand",
+      "sha": "3328d15ef82ca3627fedc75a8c75b87706c88d7a339a5a1b976631e62d74b70f",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010229461885165044,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "orbit-tide",
+      "sha": "e984e08f0cf0a68ed91419dce2bece5d80f766b8e11c5630f9c912ec8fc5bf23",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010221500231328207,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "peach-cloud",
+      "sha": "a809efbf2aaf4ed8f68190d829b314824138a69f74d7c2c4d2fb050ee8370a7b",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010439719613438534,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "peach-stand",
+      "sha": "a9fbac047e423a63985a5722088fea95a66e51290dbac87a8c6e872354b451d1",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010229461885165044,
+      "modelVerified": true,
+      "physicalTest": false
+    },
+    {
+      "id": "peach-tide",
+      "sha": "a14a9b1cb014248cfdb824eabcb4510828cac94f1f39465b16a31947c544fefd",
+      "items": 27,
+      "triangulations": 8,
+      "plates": 3,
+      "plateError": 0.0000010139215346938768,
+      "modelVerified": true,
+      "physicalTest": false
+    }
+  ],
+  "meshes": 78,
+  "calibration": {
+    "digest": "82aa6c31915b73c7c53d94fffb753e0655098a58165678dbfbe917b9ed8ec341",
+    "files": [
+      "A-head-1.3mf",
+      "B-body-pins-1.3mf"
+    ]
+  },
+  "physicalTest": false
+}

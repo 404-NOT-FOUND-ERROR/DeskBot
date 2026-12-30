@@ -1,0 +1,73 @@
+#dialog.skyBook{width:min(1094px,97vw)}
+#dialog.skyBook .dlgBody{padding:14px 18px 15px}
+.skySpread{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(353px,1fr);gap:22px;align-items:start}
+.nightWheel{align-self:start;position:sticky;top:0;padding:7px 6px 13px;overflow:hidden;border-radius:21px;background:radial-gradient(ellipse at 17% 2%,#34687c,transparent 47%),radial-gradient(ellipse at 85% 102%,#325c64,transparent 44%),radial-gradient(ellipse at center,#1c5159,#182b46 68%,#142943);color:#fffae4;box-shadow:inset 0 0 0 1px #476777,inset 0 0 0 5px #0b273725}
+.wheelSky{position:relative;aspect-ratio:1;container-type:inline-size;isolation:isolate}
+.wheelSky>svg{position:absolute;inset:0;pointer-events:none}
+.wheelSky path.faint{stroke-opacity:.48;stroke-width:1.26}
+.wheelSky path.passing{stroke-dasharray:4 6;stroke-width:1.8}
+.wheelSky path.picked{stroke-width:3.6;filter:drop-shadow(0 0 5px #ffdb7e89)}
+.wheelSky path.picked:not(.passing){stroke-dasharray:721;animation:lightPath .68s ease-out var(--start) both}
+@keyframes lightPath{0%{stroke-dashoffset:721;opacity:.1}100%{stroke-dashoffset:0;opacity:1}}
+.wheelSky button{display:grid;justify-items:center;align-content:center;position:absolute;transform:translate(-50%,-50%);line-height:1;min-width:0;min-height:0;background:none;color:inherit;border:0;padding:0;box-shadow:none}
+.wheelSky button:hover,.wheelSky button:focus-visible{z-index:5;transform:translate(-50%,-50%) scale(1.081)}
+.wheelSky .starPerson{width:10.5%;opacity:.86;transition:transform .16s,opacity .16s}
+.starPerson.near{width:12%}
+.starPerson i,.starCentre img,.findStar img{border-radius:50%}
+.starPerson i{width:72%;aspect-ratio:1;overflow:hidden;display:block;background:linear-gradient(160deg,#497488,#253c59);outline:1px solid #d8f5ea56;box-shadow:0 2px 5px #081d374d}
+.starPerson img{width:100%;transform:scale(1.11);display:block}
+.starPerson b{max-width:100%;font-weight:600;letter-spacing:.02em;font-size:clamp(10px,2.06cqw,14px);background:#162e45f2;border-radius:18px;line-height:1.14;padding:1px 5px 2px;margin-top:-.5cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
+.wheelSky .starPerson:is(:hover,:focus-visible,.bright,.contact,.finish){opacity:1}
+.starPerson.contact i{outline:2px solid var(--stroke)}
+.starPerson.bright i{background:#566867;outline:2px solid #ffde8a;box-shadow:0 0 18px #ffc25c9c}
+.starPerson:is(.bright,.finish,.anchor) b{background:#ffe29b;color:#543524}
+.starPerson.finish i{outline:3px double #baf4ec}
+.starPerson.finish b{background:#baf4ec;color:#214639}
+.starCentre{left:50%;top:50%;width:26%}
+.starCentre img{width:60%;background:radial-gradient(#568884,#24415b);box-shadow:0 0 27px #ffd18442,inset 0 0 0 1px #c4ead659}
+.starCentre strong{font-family:var(--display);font-size:clamp(13px,3.1cqw,22px);line-height:1.4;margin:.6cqw 0;font-weight:750;max-width:88%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.starCentre small{font-size:clamp(10px,2cqw,13px);color:#b4dad6}
+.wheelGuide,.wheelGuide span,.skySub,.skySub button,.skyID,.skyID section div,.nightProof footer,.streetProof>div,.streetProof section,.findStar,.nightNothing>div:not(.streetFriends){display:flex;align-items:center;gap:8px}
+.wheelGuide{justify-content:center;gap:20px;font-size:12px;padding-top:4px;color:#ededd7}
+.wheelGuide span:before{content:"";display:block;width:16px;border-top:2px solid #ffcb7e}
+.wheelGuide span:nth-child(2):before{border-color:#80e6cd}
+.wheelGuide span:nth-child(3):before{border-top:2px dashed #c4baef}
+.nightProof{min-width:0}
+.skySearch{margin-top:4px;display:grid;grid-template-columns:minmax(0,1fr) 29px minmax(0,1fr);align-items:center;gap:6px}
+.skySearch select{padding:8px 4px 8px 9px;border-radius:12px;min-width:0;max-width:100%;font-size:14px;border:1px solid #d7d9bf;background:#fffdf3;color:var(--deep)}
+.skySearch button{display:grid;place-content:center;color:#22776f;padding:0;aspect-ratio:1}
+.skySearch button:disabled{opacity:.3}
+.skySub{justify-content:space-between;margin:7px 0 16px}
+.skySub>button{font-size:13px;font-weight:650;color:#306961;min-width:0;overflow-wrap:anywhere}
+.skyID{gap:13px;border-radius:18px;background:linear-gradient(112deg,#edf1dc,#f8eed1);padding:14px}
+.skyID>div{flex:0 0 20%}
+.skyID section{min-width:0}
+.skyID img{display:block;width:100%;border-radius:50%;background:#fff8e3;box-shadow:0 2px 6px #79532b22}
+.skyID h3{font-size:20px;overflow-wrap:anywhere}
+.skyID small{font-size:12px;margin-left:4px;font-family:system-ui;color:#606856;font-weight:550}
+.skyBook .skyID p,.skyBook .streetTip,.skyBook .skyLegend,.skyBook .nightNothing p{font-size:13px;line-height:1.6;color:#566454}
+.skyBook .skyID p{margin:4px 0 9px}
+.nightProof .link{font-size:12px;letter-spacing:0;min-height:24px}
+.skyBook .skyLegend{font-size:12px;margin:10px 0 0;text-align:center}
+.nightProof h4{font-size:14px;color:#2b514b;margin:17px 0 10px;line-height:1.5;font-weight:750}
+.skyID section div,.streetProof>div,.streetProof section,.nightProof footer,.nightNothing>div:not(.streetFriends){flex-wrap:wrap}
+.streetFriends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.findStar{border-radius:12px;padding:6px 7px;background:#efeddd;gap:5px;text-align:left;min-width:0}
+.findStar:hover{background:#ffe5a9}
+.findStar img{display:block;min-width:0;width:32%;background:#fcfbf1}
+.findStar span{min-width:0;color:#2a493f;font-size:13px;font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.findStar small{display:block;font-size:11px;font-weight:500;color:#58685f;line-height:1.38;margin-top:3px}
+.streetProof{background:#edf2e5;padding:11px 14px;border-radius:16px;margin:8px 0}
+.streetProof:nth-of-type(even){background:#f7eed7}
+.streetProof i{display:grid;place-items:center;font:700 12px Georgia,serif;border-radius:50%;width:23px;height:23px;background:var(--stroke);color:#254238}
+.streetProof>div button{font-size:14px;font-weight:750;color:#244740;max-width:42%;overflow-wrap:anywhere}
+.streetProof>div small{margin-left:auto;font-size:11px;color:#655f52}
+.skyBook .streetProof p{font-size:13px;margin:7px 0 2px}
+.nightProof footer{margin-top:14px;border-top:1px solid #d6dfcc;padding-top:10px;justify-content:space-between;gap:7px}
+@media(max-width:915px){.skySpread{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:16px}.streetFriends{grid-template-columns:repeat(2,minmax(0,1fr))}.wheelGuide{gap:11px;font-size:11px}}
+@media(max-width:736px){#dialog.skyBook{width:min(470px,98vw)}#dialog.skyBook .dlgBody{padding:8px 10px 14px}.skySpread{display:block}.nightWheel{position:relative;top:auto;width:100%;padding:4px 2px 10px}.wheelGuide span{gap:5px}.wheelGuide span:before{width:12px}.skySub{margin:6px 0 10px}.skySearch{margin-top:14px}.starPerson b{padding:1px 2px}.skyID{padding:12px}.nightProof .link{min-height:28px}}
+@media(prefers-reduced-motion:reduce){.wheelSky path.picked:not(.passing){animation:none}.wheelSky .starPerson{transition:none}}
+
+.starPerson>small{position:absolute;right:0;top:0;display:grid;place-items:center;width:32%;aspect-ratio:1;border-radius:50%;font-size:clamp(9px,1.9cqw,12px);font-weight:750;background:#ffe291;color:#5c3f25;box-shadow:0 1px 5px #13243542}
+.starPerson.finish>small{background:#bbf1da;color:#1d493e}
+@media(max-width:736px){.starPerson>small{width:38%}.starCentre small{min-width:max-content;transform:scale(.95)}}

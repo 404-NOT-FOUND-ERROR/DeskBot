@@ -2,11 +2,16 @@
   "name": "deskbot",
   "version": "0.1.0",
   "private": true,
-  "description": "DeskBot / 聚形域 v0.6: grounded cognitive life, graded inputs, fantasy inquiry, relationships and reversible role wishes.",
+  "description": "DeskBot · 洄水镇与聚形域 | A persistent fantasy town for a desktop companion",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
+    "town": "node apps/huishui/scripts/town.mjs",
+    "town:server": "node apps/huishui/scripts/town.mjs --no-open",
+    "town:stop": "node apps/huishui/scripts/town.mjs --stop",
+    "town:compare": "node apps/huishui/scripts/life-branches.mjs",
+    "test:town": "npm --prefix apps/huishui test",
     "start": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -StartWeb",
     "start:service": "npm.cmd --prefix apps/deskbot-service start",
     "start:web": "npm.cmd --prefix apps/deskbot-web start",

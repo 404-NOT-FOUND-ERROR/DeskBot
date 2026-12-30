@@ -1,0 +1,174 @@
+/* The circle shows one person's eleven links. Each spoke can be followed
+   in either direction. Long names and the narrow layout retain full labels. */
+#dialog.kinDialog{width:min(1018px,96vw);color:var(--deep)}
+.kinDialog .dlgBody{padding-block:16px 23px}
+.kinDialog h3{margin:0;font-family:var(--display);letter-spacing:.03em}
+.kinDialog p{line-height:1.67;margin:.5em 0;font-size:14px}
+.kinTabs,.kinTabs button,.openKin,.kinJump,.kinPair,.kinVoice>div,.kinLegend,.kinLegend span,.kinTogether,.kinChip,.kinRow,.kinNews,.kinNews>button,.kinAll button,.kinIntro,.kinRefs,.kinTalk>div,.kinResponse,.kinTrains,.crewEntry,.kinFoot,.kinFoot>div,.kinChoose button,.tripTease,.futureRoutes span{display:flex;align-items:center}
+.openKin{gap:15px;flex-wrap:wrap;margin-bottom:17px}
+.kinTabs{gap:4px;background:#edecde;border:1px solid #dfddce;border-radius:16px;padding:4px;margin-bottom:14px}
+.kinTabs button{flex:1;justify-content:center;gap:7px;padding:11px 8px;font-size:14px;font-weight:700;border-radius:12px;color:#58736b}
+.kinTabs button[aria-pressed=true]{background:#20565a;color:#ffedbe;box-shadow:inset 0 -3px 0 #16374b33}
+.kinTabs button[aria-pressed=false]:hover{background:#fffcf1}
+.kinLayout,.kinChanges{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.kinStar{border-radius:26px;background:radial-gradient(closest-side,#f9f4dca6,#f6f6e89e 52%,#ebf0ddaa),linear-gradient(148deg,#cde6ce,#d8eeeb);padding:4px 2px 17px;border:1px solid #d4d9c5}
+.kinOrbits{position:relative;aspect-ratio:1/1;container-type:inline-size;isolation:isolate}
+.kinOrbits>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.kinOrbit,.edge{fill:none;stroke:var(--tie,#9caba367);stroke-width:.39;stroke-linecap:round}
+.kinOrbit.inner{stroke-dasharray:.77 1.43}
+.kinStar .closeby,.kinAll .closeby{--tie:#188374}
+.kinStar .plan,.kinAll .plan{--tie:#5273b7}
+.kinStar .light,.kinAll .light{--tie:#a0b4af}
+.kinStar .favor,.kinAll .favor{--tie:#d78927}
+.kinStar .problem,.kinAll .problem{--tie:#b85640}
+.kinStar .edge{stroke-width:.54;opacity:.77}
+.kinStar .edge.light{stroke-dasharray:1 1;stroke-width:.39}
+.kinStar .edge.problem{stroke-dasharray:2 .75}
+.kinStar .edge.picked{stroke-width:1.46;stroke-dasharray:none;opacity:1}
+.kinPoint,.kinHub{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;align-content:start;font-size:clamp(11px,3cqw,15px);font-weight:700;--head:clamp(29px,11.4cqw,52px);--hub:clamp(54px,18cqw,83px)}
+.kinPoint .sprite,.kinHub .sprite{background-color:#fffbed;box-shadow:0 2px 3px #39453522,0 0 0 2px var(--tie,#efbc63),0 0 0 5px #fff9eb;border-radius:50%}
+.kinPoint b,.kinHub b{color:#325048;margin-top:4px;padding:.15em .58em;line-height:1.4;border-radius:15px;background:#fffdf1;max-width:21cqw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.kinPoint:hover,.kinPoint[aria-pressed=true]{z-index:1}
+.kinPoint:hover b,.kinPoint[aria-pressed=true] b,.kinHub:hover b,.kinHub b{background:#164853;color:#ffebbb}
+.kinPoint[aria-pressed=true] .sprite{box-shadow:0 0 0 3px #174b55,0 0 0 6px #f8d28a,0 8px 14px #314b4242}
+.kinHub{left:50%;top:50.6%}
+.kinHub b{font-size:1.09em;margin-top:6px}
+.kinHub small{font-size:.79em;color:#3d655b;margin-top:4px;font-weight:600;background:#f3f6e6;border-radius:10px;padding:1px 6px}
+.kinLegend{gap:3.9%;justify-content:center;font-size:12px;font-weight:600;color:#46645c}
+.kinLegend span{gap:5px}
+.kinLegend i,.kinAll i{width:9px;height:9px;border-radius:50%;background:var(--tie);flex-shrink:0}
+.kinStory,.kinJournal{display:grid;gap:12px}
+.kinPair{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kinPair h3,.kinPair>b{font-size:21px;color:#183f42;font-family:var(--display)}
+.kinPair em{font:500 14px/1.5 var(--sans);color:var(--muted)}
+.kinPair>span{font-weight:650;font-size:12px;color:#79511d;border-radius:16px;background:#fae8b9;padding:5px 10px}
+.kinVoice,.kinTrip,.kinChanges>section{background:#f3f4ea;padding:14px 17px;border-radius:18px;border:1px solid #dddcca}
+.kinVoice+.kinVoice{background:#f8f0df}
+.kinVoice>div{gap:10px}
+.kinVoice b{font-size:16px}
+.kinVoice em{font-size:12px;font-style:normal;font-weight:600;color:#49746c;margin-left:4px}
+.kinVoice .link{margin-left:auto}
+.kinVoice p{font-size:15px;line-height:1.57}
+.kinVoice>small,.kinHint,.kinChanges p,.kinIntro p,.crewEntry small{color:#5b756f;font-size:12px;line-height:1.65}
+.kinJump,.kinTogether,.kinRefs,.kinTalk>div,.kinIntro,.kinFoot,.kinFoot>div{gap:13px;flex-wrap:wrap}
+.kinJump .btn,.kinFoot .btn,.kinIntro .btn{font-size:13px;min-height:39px;padding:8px 13px}
+.kinTogether,.kinTalk>div{gap:8px;color:#58736b;font-size:13px}
+.kinChip{gap:5px;font-size:13px;background:#ecedde;color:var(--deep);font-weight:700;border-radius:22px;padding:3px 9px 3px 3px}
+.kinChip:hover{background:#e0ebd2}
+.kinLog,.kinTrip details{border-top:1px solid #dbdfce;padding:9px 0 0}
+.kinDialog summary{cursor:pointer;color:#3d625d;font-size:13px;font-weight:650;padding:4px 0}
+.kinRow,.kinNews{width:100%;gap:12px;font-size:13px;padding:9px 3px;border-bottom:1px solid #284b4212}
+.kinRow span,.kinRow small{font-size:12px;color:var(--muted)}
+.kinRow small{margin-left:auto}
+.kinRow:hover,.kinNews:hover{background:#f9eed5}
+.kinDialog .kinHint{font-size:12px;margin:14px 0}
+.kinFoot{padding-top:12px;border-top:1px solid #dedfcd}
+.kinFoot>div{margin-right:auto}
+.kinNews>button{flex:1;text-align:left}
+.kinNews .sprite+.sprite{margin-left:-9px}
+.kinNews span{padding-left:10px}
+.kinNews small{display:block;color:var(--muted);margin-top:3px}
+.kinChanges>section{min-width:0}
+.kinAll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kinAll button,.kinChoose button{padding:7px 10px;gap:7px;border-radius:12px;font-size:13px;text-align:left;background:#fffaf1;color:#254746;border:1px solid #304e3c14}
+.kinAll small,.kinChoose small{color:#5d7572;font-size:11px}
+.kinAll small{margin-left:auto}
+.kinAll button:hover,.kinChoose button:hover,.crewEntry button:hover{background:#dbead8}
+.kinChoose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.kinChoose small,.kinChoose b{display:block}
+.kinChoose b{font-size:15px;margin-bottom:2px}
+.kinIntro{justify-content:space-between;padding-block:6px}
+.kinIntro>div{flex:1;min-width:192px}
+.kinIntro p{margin:4px 0 0}
+.kinTrip{display:grid;grid-template-columns:29% minmax(0,1fr);gap:18px;padding:15px;align-items:start}
+.kinTrip.happening{background:#fbf0d2;border-color:#e4cb8a}
+.kinTrip h3{font-size:15px;margin-top:5px}
+.kinTrip p{color:#465e5b;font-size:14px}
+.kinResponse{gap:7px;font-size:12px;border-top:1px solid #244b3521;padding:5px 0}
+.kinResponse :is(b,em){flex:none}
+.kinResponse em{font-style:normal;color:#915e2c}
+.kinTalk{display:grid;gap:7px;padding-top:4px}
+.kinTalk>div{background:#fffbf0;border-radius:12px;padding:7px 10px}
+.kinRefs{margin:8px 0}
+.kinJournal img,.tripTease img{object-fit:cover;border-radius:13px}
+.tripView{position:relative}
+.tripView img{display:block;width:100%;aspect-ratio:1.31}
+.tripView small{position:absolute;bottom:10px;left:9px;color:#fff7db;background:#163d46db;padding:4px 9px;border-radius:12px;font-weight:600;font-size:12px}
+.tripTease{width:100%;gap:12px;padding:9px 16px 9px 9px;margin-bottom:14px;border-radius:15px;background:#214a4e;color:#ffedc5;text-align:left}
+.tripTease small{display:block;margin-bottom:3px;color:#b8d9ce}
+.tripTease img{width:87px;height:49px;border-radius:10px}
+.tripTease svg{margin-left:auto}
+.futureRoutes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.futureRoutes img{width:100%;aspect-ratio:1.4}
+.futureRoutes span{justify-content:space-between;font-size:14px;font-weight:600;padding:6px 3px}
+.crewEntry{border-bottom:1px solid #b2baaa52;gap:9px;justify-content:space-between;padding:10px 0;font-size:13px}
+.crewEntry button{padding:6px 10px;border-radius:12px;background:#fffbeb;font-weight:700}
+.crewEntry small{display:block;font-weight:500}
+.crewEntry svg{vertical-align:middle;margin-left:4px}
+.kinDialog button:focus-visible{outline:3px solid #c7762a;outline-offset:2px}
+@media(max-width:890px){
+ .kinLayout{grid-template-columns:minmax(0,.94fr) minmax(0,1fr)}
+ .kinChanges{grid-template-columns:1fr}
+ .kinLegend,.kinLegend span{gap:4px;font-size:11px}
+ .kinStory{gap:8px}
+ .kinVoice{padding:11px 13px}
+ .kinVoice p{font-size:14px}
+ .kinStory .kinJump{gap:9px}
+ .kinPair h3{font-size:18px}
+ .kinStar{position:sticky;top:0}
+}
+@media(max-width:710px){
+ #dialog.kinDialog{width:96vw}
+ .kinStar{position:static}
+ .kinLayout{grid-template-columns:1fr;gap:15px}
+ .kinTabs{margin-bottom:11px}
+ .kinTabs button{font-size:12px;padding:10px 4px}
+ .kinTabs svg{display:none}
+ .kinVoice p{font-size:14px}
+ .kinNews{gap:5px}
+ .kinNews span{padding-left:7px}
+ .kinTrip{grid-template-columns:1fr;gap:11px;padding:13px}
+ .tripView img{aspect-ratio:2.9}
+ .kinPair>b{font-size:18px}
+ .kinAll button{flex-wrap:wrap;padding:7px;gap:5px}
+ .kinAll b{font-size:12px}
+ .kinAll small{font-size:10px}
+ .futureRoutes{grid-template-columns:1fr 1fr}
+ .kinFoot>div{width:100%}
+ .kinFoot,.kinJump{gap:8px}
+}
+@media(max-width:470px){
+ .kinDialog .dlgBody{padding:12px}
+ .kinTabs button{font-size:12px;white-space:nowrap;gap:0;letter-spacing:0;padding-inline:1px}
+ .kinVoice,.kinChanges>section{padding:11px 12px}
+ .kinLegend{gap:10px}
+ .kinPair>span{font-size:11px}
+ .kinResponse{gap:5px}
+ .kinChoose{gap:6px}
+ .kinChoose button{padding:6px;font-size:11px;gap:6px}
+ .kinChoose button .sprite{--size:30px!important}
+ .kinChoose small{font-size:10px}
+ .kinChoose b{font-size:14px}
+ .kinFoot .btn,.kinJump .btn,.kinIntro .btn{font-size:12px;padding:8px 11px}
+ .kinNews .link{font-size:12px;gap:1px}
+ .kinRow small{display:none}
+ .kinRow svg{margin-left:auto}
+ .kinResponse,.kinNews small{font-size:11px}
+}
+@media(max-width:373px){
+  .kinLegend{gap:6px}
+  .kinTabs button{font-size:11px}
+  .kinNews .sprite{display:none}
+  .kinAll{grid-template-columns:1fr}
+  .kinChoose{grid-template-columns:1fr}
+}
+
+
+/* Soft speech at the doorstep. Only the current speaker gets a caption. */
+.byEar{position:absolute;top:0;left:0;z-index:2;pointer-events:none;width:max-content;max-width:min(250px,62vw);filter:drop-shadow(0 4px 8px #44332f38);font-weight:650;color:#253d47;line-height:1.48}
+.byEar>div{position:relative;background:#fff9e9;border-radius:19px 19px 19px 15px;border:2px solid #fffdf6;padding:11px 16px;font-size:15px;animation:fromPorch .26s ease-out both}
+.byEar b{font-weight:800;color:#385663;display:inline-block;padding:2px 8px;margin:0 8px 1px -4px;background:#ffdf8a;border-radius:11px;font-size:12px;vertical-align:1px}
+.byEar.reply b{background:#b1e6d1}
+.byEar>div:after{content:"";position:absolute;bottom:-7px;left:clamp(17px,calc(50% + var(--at)),calc(100% - 17px));height:14px;width:14px;border-radius:0 0 3px 0;background:#fff9e9;transform:translateX(-50%) rotate(45deg)}
+@keyframes fromPorch{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:640px){.byEar>div{font-size:13px;padding:9px 12px}.byEar b{font-size:11px;margin-right:5px}}

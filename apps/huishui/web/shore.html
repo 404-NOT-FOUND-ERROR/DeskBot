@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#143e41">
+  <link rel="icon" href="/town/moon.svg">
+  <link rel="stylesheet" href="/port/shorebook.css">
+  <link rel="preload" href="/art/shorebook/catalog.json" as="fetch" crossorigin>
+  <title>一卷藤，两片岸 · 洄水镇</title>
+  <script defer src="/vendor/three.min.js"></script>
+  <script type="module" src="/port/shorebook.js"></script>
+</head>
+<body data-mode="cover" data-state="loading">
+  <div id="picture" role="region" aria-label="三维场景，拖动环顾，滚轮或双指缩放">
+    <canvas class="portCanvas" aria-label="洄水镇的沿岸往事"></canvas>
+    <div class="byEar" hidden><b></b><span></span></div>
+  </div>
+  <div id="vignette"></div>
+  <div id="wait" role="status"><span class="tide"><img src="/town/moon.svg" width="63" height="63" alt=""></span><div><b>沿岸放映室</b><p>正在铺开洄水镇的群岛…</p></div></div>
+  <header>
+    <a class="brand" href="#cover" data-route="cover" title="回到封面"><img src="/town/moon.svg" width="47" height="47" alt=""><span>洄水镇<small>沿岸放映室</small></span></a>
+    <nav aria-label="放映室选集">
+      <button type="button" data-page="story">两片岸</button>
+      <button type="button" data-page="turtle">潮背龟</button>
+      <button type="button" data-page="shoal">换<span>一片</span>岸</button>
+      <button type="button" data-page="winds">换<span>一种</span>来物</button>
+      <button type="button" data-page="post">邮局<span>的一天</span></button>
+    </nav>
+    <div class="toolbar">
+      <button class="disk" id="sound" type="button" aria-label="开启声音"></button>
+      <button class="disk" id="widen" type="button" aria-label="只看场景" title="只看场景 · H"></button>
+      <a id="return" href="/town?slot=lab#port">进小镇</a>
+    </div>
+  </header>
+  <main>
+    <section id="cover">
+      <div class="label"><span></span>演练镇手记　 / 　第 11 至 23 天</div>
+      <h1>一卷藤，<br>两片岸<span>。</span></h1>
+      <p>一只漂流瓶搁浅在湿地。九天后，小满给食堂搭桥，少领了一捆木料。</p>
+      <div class="welcome">
+        <button class="cta" data-route="story">从漂流瓶看起</button>
+        <button class="minor" data-route="winds/soup">如果那晚没起火？</button>
+      </div>
+    </section>
+    <aside id="paths" aria-label="可选的地点和来物"></aside>
+    <div id="sceneName"></div>
+    <section id="ribbon">
+      <div class="ribbonTop">
+        <div id="index"></div>
+        <div class="ribbonOps">
+          <button id="origin"></button><button id="finish">看后来</button>
+          <button id="restart" title="重看这幕 · R" aria-label="重看这幕"></button>
+          <button id="details">为什么</button>
+        </div>
+      </div>
+      <div id="titles" aria-live="polite" aria-atomic="true"></div>
+      <div id="bar">
+        <button id="prev" title="上一幕 · ←" aria-label="上一幕"></button>
+        <button id="toggle" aria-label="暂停"></button>
+        <button id="next" title="下一幕 · →" aria-label="下一幕"></button>
+        <div id="filmstrip" role="group" aria-label="选一幕看"></div>
+        <button id="tempo" title="播放速度">1×</button>
+      </div>
+    </section>
+  </main>
+  <footer id="imprint"><span>三维演练回看  ·  不读写你的存档</span><span>拖动环顾　/　滚轮缩放</span></footer>
+  <button id="returnHUD" class="disk" hidden aria-label="恢复界面"></button>
+  <dialog id="source">
+    <div class="inside">
+      <button id="close" aria-label="关闭"></button>
+      <div id="facts"></div>
+    </div>
+  </dialog>
+  <noscript>请在浏览器中启用 JavaScript 以查看三维小镇。</noscript>
+</body>
+</html>

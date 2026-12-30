@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "art": "garden",
+  "name": "云上果园",
+  "home": "树梢的小屋",
+  "shop": "花房",
+  "field": "云梯田",
+  "mail": "风筝驿站",
+  "rule": "bloom",
+  "locals": [
+    "杏秋",
+    "檀",
+    "南枝"
+  ],
+  "jobs": [
+    "育苗师",
+    "酿露人",
+    "护林员"
+  ],
+  "material": "露珠",
+  "machine": "蒸馏壶",
+  "paper": "叶脉笺",
+  "open": 7,
+  "close": 19,
+  "slots": 1,
+  "need": 2,
+  "fresh": 7,
+  "rain": 36,
+  "period": 8,
+  "width": 4,
+  "note": "清早和下雨时能收露珠。晴天午后要抢在蒸发前带回花房。"
+}

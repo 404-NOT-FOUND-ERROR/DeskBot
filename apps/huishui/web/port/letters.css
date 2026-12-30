@@ -1,0 +1,121 @@
+/* Roof lanterns, guild register and dated correspondence */
+.kinDialog .kinMail{margin-top:6px;gap:2px 15px}
+.kinDialog .kinMail .link{font-size:12px}
+.kinTabs button{min-width:0}
+.lampAvatar{overflow:hidden}
+.lampAvatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.3)}
+.atelierBook .kinIntro p{font-size:13px}
+.letterBanner,.openLetters,.letterFoot,.lampShop b,.shopLevel,.shopRegister section>button,.shopRegister .deskCard span,.openLetters button{display:flex;align-items:center}
+.letterFoot{margin-top:18px;border-top:1px solid #d9daca;padding-top:12px;justify-content:space-between;gap:6px 15px;flex-wrap:wrap}
+.letterFoot small,.shopPaper li small,.hungNow small{font-size:12px;color:#647974;line-height:1.65}
+.letterFoot .btn{font-size:13px;min-height:38px;padding:7px 15px}
+.letterBanner{position:relative;isolation:isolate;overflow:hidden;gap:20px;background:linear-gradient(130deg,#15484b,#15334a 75%,#25495a);color:#fff9e6;border-radius:20px;padding-right:19px;margin-bottom:14px}
+.letterBanner>img{width:min(194px,26%);object-fit:cover;align-self:stretch;min-height:110px}
+.letterBanner::before,.letterBanner::after{content:"";position:absolute;z-index:-1;border:1px solid #f7cf7d38;border-radius:50%;width:440px;height:440px;right:-55px;top:27px;pointer-events:none}
+.letterBanner::after{width:364px;height:364px;right:-2px;top:44px}
+.letterBanner b,.letterBanner span{display:block}
+.letterBanner b{font-size:22px;line-height:1.3;font-family:var(--display);margin-block:5px}
+.letterBanner span,.letterBanner small{font-size:13px;color:#bcdad5}
+.letterBanner .kinJump{margin-left:auto;justify-content:flex-end}
+.letterBanner .link{color:#fff2c9}
+.letterBanner .btn.primary{background:#ffdc91;color:#163a3c}
+.openLetters{margin:10px 0 15px;gap:6px;flex-wrap:wrap}
+.openLetters button{gap:7px;color:#845726;background:#fbf1d6;border:1px solid #eed5a6;border-radius:19px;font-size:13px;font-weight:650;text-align:left;padding:7px 13px}
+.openLetters button:hover{background:#f8e6b3}
+.lampBlocks,.shopRegister{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lampShop,.shopRegister section{border:1px solid #dedcca;border-radius:18px;background:#fffdf3;overflow:hidden;box-shadow:0 2px 2px #3960560a}
+.lampShop{position:relative;text-align:left;display:block;padding:0 0 14px}
+.lampShop>span{position:relative;display:block;background-color:#ddd6bb;overflow:hidden;aspect-ratio:1.86/1;margin:0 0 10px}
+.lampShop img{display:block;width:100%;height:100%;object-fit:cover}
+.lampShop:not(.ready) img{filter:saturate(.73)}
+.lampShop small,.roofHero small{position:absolute;bottom:8px;left:9px;border-radius:20px;padding:4px 9px;color:ivory;background:#122428cf;line-height:1.35;font-size:11px;font-weight:650}
+.lampShop.ready small{color:#143a3e;background:#fff0b9ed}
+.lampShop b,.lampShop em{padding-inline:14px}
+.lampShop b{font-size:16px;color:var(--glaze);justify-content:space-between}
+.lampShop em{font-size:13px;font-style:normal;display:block;margin-top:4px;color:#5d736d}
+.lampShop:hover{border-color:var(--glaze);box-shadow:0 3px 9px #164a4612}
+.deskSpread,.windowSplit{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:26px;padding-top:4px;align-items:start}
+.roofHero{position:relative;border-radius:17px;overflow:hidden;aspect-ratio:1.75;background:#b3cec4;margin-bottom:14px}
+.roofHero img{display:block;object-fit:cover;width:100%;height:100%}
+.roofHero small{font-size:12px;bottom:12px;left:12px;font-weight:500}
+.hungNow{margin-block:19px;padding-bottom:17px;border-bottom:1px dashed #d9dcca}
+.hungNow>h3{font-size:23px;margin-top:5px;font-family:var(--display)}
+.hungNow p{margin-bottom:15px;color:#59716c}
+.shopPaper{background:#f8f5e6;color:#2d4845;border:1px solid #e5dec4;border-radius:18px;padding:21px 24px}
+.shopLevel{justify-content:space-between;color:#996831;font-weight:700;font-size:12px}
+.shopPaper>h3{font-size:22px;margin-top:.5em}
+.shopPaper>p{font-size:13px;color:#5c766f}
+.shopPaper blockquote{margin:14px 0 5px;padding:12px 18px;background:repeating-linear-gradient(0deg,#fffcf1,#fffcf1 27px,#d1ded8 28px);border:1px solid #e6dfca;transform:rotate(-.65deg);box-shadow:1px 2px 4px #74502712;border-radius:4px;line-height:28px;text-align:left}
+.shopPaper blockquote p{line-height:28px;margin:0;font-size:15px;letter-spacing:.015em}
+.shopPaper blockquote cite{display:block;text-align:right;font-size:13px;color:#526e69;font-style:normal}
+.shopPaper ol{padding:0;list-style:none;margin-bottom:0}
+.shopPaper ol .kinJump{padding-left:18px}
+.shopPaper li{padding-left:17px;position:relative;font-size:14px;line-height:1.7;margin-top:12px;border-left:2px solid #d5dcca}
+.shopPaper li::before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;left:-5px;top:.46em;background:#39957c}
+.shopPaper li b,.shopPaper li small{display:block}
+.shopPaper li p{margin:5px 0 0}
+.shopPaper .kinJump:last-child,.deskSpread .kinJump{margin-top:12px}
+.priorLetters{margin-block:14px;display:grid;justify-items:start;gap:5px;font-size:13px}
+.shopRegister{margin-top:14px}
+.shopRegister section>button{width:100%;justify-content:space-between;gap:4px;font-size:14px;font-weight:700;padding:8px 12px;color:var(--deep);text-align:left}
+.shopRegister section>button img{height:40px;width:40px;object-fit:cover;border-radius:50%}
+.shopRegister .deskCard{border-top:1px solid #e8e7d5;padding:11px 13px}
+.shopRegister .deskCard span{font-size:13px;flex-direction:column;align-items:flex-start}
+.shopRegister .deskCard span:last-child{font-size:12px;align-items:flex-end;font-weight:550;color:#506a64}
+.shopRegister .deskCard small{display:block;font-size:11px;margin-top:4px;color:#617570;font-weight:500}
+.shopRegister button:hover{background:#e8eedb}
+.deskSpread h3{font-size:18px}
+.deskSpread .priorLetters{margin-top:20px;border-top:1px solid #dee1ce;padding-top:16px}
+@media(max-width:940px){
+  .lampBlocks,.shopRegister{gap:9px}
+  .lampShop b,.lampShop em{padding-inline:10px}
+  .lampShop b{font-size:14px}
+  .shopRegister{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .letterBanner{gap:12px}
+  .letterBanner .kinJump{max-width:149px;gap:3px}
+}
+@media(max-width:780px){
+  .lampBlocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deskSpread,.windowSplit{gap:15px}
+  .shopPaper{padding:16px}
+  .kinTabs button{font-size:13px;padding-inline:4px}
+  .kinTabs svg{display:none}
+}
+@media(max-width:650px){
+  .deskSpread,.windowSplit{grid-template-columns:minmax(0,1fr)}
+  .shopRegister{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lampShop{padding-bottom:10px}
+  .lampShop em{font-size:12px}
+  .lampShop small{font-size:10px;bottom:5px;left:6px}
+  .letterBanner{display:grid;grid-template-columns:34% auto;padding:0}
+  .letterBanner>img{grid-row:1/3;width:100%;height:100%}
+  .letterBanner>div:not(.kinJump){padding-top:13px;padding-right:7px}
+  .letterBanner b{font-size:18px}
+  .letterBanner small,.letterBanner span{font-size:11px}
+  .letterBanner .kinJump{margin:0 0 12px;justify-content:start;gap:1px 9px;max-width:100%}
+  .letterBanner .kinJump button{font-size:12px;padding:5px}
+  .letterBanner .kinJump button.btn{padding:6px 10px;min-height:33px}
+  .letterBanner .kinJump button svg{display:none}
+  .shopRegister section>button{font-size:12px;padding:7px}
+  .shopRegister section>button img{width:28px;height:28px}
+  .shopRegister .deskCard{padding:8px}
+  .kinTabs button{font-size:12px;letter-spacing:0;white-space:nowrap;padding-inline:0}
+  .letterFoot small{order:3;flex-basis:100%}
+}
+@media(max-width:425px){
+ .kinTabs{gap:2px}
+ .kinTabs button{font-size:11.5px}
+ .lampShop b{font-size:13px}
+ .shopRegister section>button>svg{display:none}
+}
+@media(max-width:360px){
+ .kinTabs button{font-size:10.5px}
+ .lampShop em{font-size:11px}
+ .lampShop b{font-size:12px}
+ .shopRegister .deskCard span{font-size:12px}
+}
+
+.streetThumb{object-fit:cover;border-radius:12px}
+.lampShop:focus-visible,.letterBanner button:focus-visible,.shopRegister button:focus-visible{outline:3px solid #d28837;outline-offset:2px}
+@media(max-width:375px){.lampTools .hc span{display:none}.lampTools .hc.round{border-radius:50%;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.lampShop,.lampShop img{transition:none}}

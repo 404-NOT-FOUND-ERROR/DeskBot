@@ -1,0 +1,10 @@
+{
+  "schema": "tablemate.signals/1",
+  "entries": [
+    {"type": "rain", "afterMinutes": 30, "hours": 4},
+    {"type": "visitor", "afterMinutes": 330},
+    {"type": "sky", "afterMinutes": 1950},
+    {"type": "sprout", "afterMinutes": 4320},
+    {"type": "celebration", "afterMinutes": 9120}
+  ]
+}
