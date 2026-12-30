@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { timingSafeEqual } from 'node:crypto'
 import { readFileSync, statSync,createReadStream } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { resolve, sep, extname } from 'node:path'
@@ -21,7 +22,7 @@ async function requestBody(req){
   try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}
   catch{check(false,'请求格式错误。')}
 }
-export function serve({app=new App(),port=43717,townOnly=false}={}){
+export function serve({app=new App(),port=43717,townOnly=false,focusKey=process.env.ULEMI_TOWN_KEY}={}){
   let deskActive=!townOnly
   function deskResponse(res,slot,body){
     if(slot==='live')deskActive=true
@@ -45,6 +46,15 @@ export function serve({app=new App(),port=43717,townOnly=false}={}){
       if(name.startsWith('/api/')){
         if(name==='/api/health')return send(res,{ok:true,app:'tablemate',version:1,town:2,instance:instanceKey()})
         check(req.headers['x-tablemate']==='1','需要从本机应用请求。',403)
+        if(name==='/api/town/companion'){
+          const auth=Buffer.from(req.headers.authorization??'')
+          const expected=Buffer.from('Bearer '+(focusKey??''))
+          check(!origin&&!url.search&&/^[0-9a-f]{64}$/.test(focusKey??'')&&
+            auth.length===expected.length&&timingSafeEqual(auth,expected),'请在本机连接 Ulemii。',403)
+          if(req.method==='GET')return send(res,{town:app.town.atDesk()})
+          check(req.method==='POST'&&req.headers['content-type']==='application/json','需要一份专注记录。',415)
+          return send(res,app.town.companionFocus(await requestBody(req)))
+        }
         if(req.method==='GET'){
           if(name==='/api/state')return deskResponse(res,slot,app.run(slot))
           if(name==='/api/town/defs')return send(res,library)

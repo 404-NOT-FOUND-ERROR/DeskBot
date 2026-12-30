@@ -649,6 +649,34 @@ export class TownService {
     }catch{}
     return null
   }
+  // An external timer already rang. Record the elapsed minutes once, without
+  // starting a second desk timer, waking the agent or importing task text.
+  companionFocus(event){
+    check(event&&typeof event==='object'&&Object.keys(event).length===2&&
+      typeof event.round==='string'&&/^[a-f0-9]{64}$/.test(event.round)&&
+      Number.isInteger(event.minutes)&&event.minutes>=1&&event.minutes<=60,'专注记录格式错误。')
+    return this.store.tx(()=>{
+      if(!this.atDesk())return {status:'disabled'}
+      const db=this.store.db,rid='focus-'+event.round,key=digest({minutes:event.minutes})
+      const old=db.prepare('SELECT * FROM town_ops WHERE id=?').get(rid)
+      if(old){
+        check(old.slot==='live'&&old.digest===key,'本轮时长已经记录。',409)
+        return {status:'duplicate'}
+      }
+      const {w,run,revision}=this.sync('live')
+      const j=new Journal(w,this.archive.sink(run))
+      const at=this.clock()
+      if(at>=w.at&&at<w.at+TICK)j.receivedAt=at
+      this.saveNote(j,{kind:'focus',value:String(event.minutes)},'同桌计时')
+      j.capture()
+      check(!audit(w).length,'本轮记录未保存，请稍后再试。',409)
+      this.archive.set.run('live',run,revision+1,JSON.stringify(w))
+      if(w.inputs.length===80)this.archive.tidyLetters()
+      db.prepare('INSERT INTO town_ops VALUES(?,?,?)').run(rid,'live',key)
+      db.exec('DELETE FROM town_ops WHERE rowid <= (SELECT MAX(rowid) FROM town_ops) - 6000')
+      return {status:'recorded'}
+    })
+  }
   // App and MCP already hold the slot lock here. A town failure must not delay an alarm.
   bridge(ctx,key,now,m,external=false,minutes=null){
     const db=this.store.db
