@@ -21,6 +21,7 @@ export async function eventDetail(id,back=false){
   if(!back)s.chain.push(id)
   const t=data.event.bond
   openDialog('第 '+data.event.day+' 天 · '+kind(data.event.type),`${s.chain.length>1?btn('eventBack','回到上一件事','back','link back'):''}
+    ${s.fromDraft?btn('pencil:'+s.fromDraft,'回到这张草稿','pen','link back'):''}
     ${eventCard(data.event,false)}
     <div class="actions traceActions">${btn('playAt:'+id,'回到这一刻','movie','btn primary')}${t?btn('pairLine:'+t.a+':'+t.b,'两人的关系','network','btn'):''}
     ${data.event.actors.length?btn('askEvent:'+id+':'+data.event.actors[0],'听它说','chat','btn lineButton'):''}${savedButton(id)}</div>

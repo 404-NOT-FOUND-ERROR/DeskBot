@@ -1,4 +1,5 @@
 import {handPins} from './influence.mjs'
+import {pencilPins} from './pencil.mjs'
 import {yardPins} from './foreshore.mjs'
 import {tideBoxPins} from './current.mjs'
 import {nightPins} from './night-mail.mjs'
@@ -33,6 +34,7 @@ export function memoryIds(w){
   for(const x of Object.values(w.ties))add(x.eid)
   add(1)
   rolePins(w,add)
+  pencilPins(w,add)
   for(const k of pins(w))add(k)
   for(const k of tidePins(w))add(k)
   for(const k of circlePins(w))add(k)
@@ -75,6 +77,9 @@ export class Archive{
       CREATE TABLE IF NOT EXISTS town_ops(id TEXT PRIMARY KEY,slot TEXT,digest TEXT);
     `)
     this.get=db.prepare('SELECT * FROM town_slots WHERE slot=?')
+    // Count writes from this connection and commits from other connections.
+    // A read costs the same with an empty diary or a year of activity.
+    this.changes=db.prepare('SELECT total_changes() AS own, data_version AS other FROM pragma_data_version')
     this.set=db.prepare('INSERT OR REPLACE INTO town_slots VALUES(?,?,?,?)')
     this.event=db.prepare('INSERT INTO town_events VALUES(?,?,?,?,?,?,?,?)')
     this.snap=db.prepare('INSERT OR REPLACE INTO town_frames VALUES(?,?,?)')

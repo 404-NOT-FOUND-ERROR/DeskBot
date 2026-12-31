@@ -106,6 +106,7 @@ export const gatherings=[
   ['交换口袋里的种子','garden'],['给旧风铃换根线','mill'],['把第一炉面包分了','oven'],['学打水手结','dock']
 ]
 export const activityNames={
+  sketchShare:'翻到草稿背面',sketchBack:'草稿的回音',
   roleShare:'讲给老相识',roleReturn:'老相识的回音',
   handHabit:'窗边的纸片',handReturn:'带回心得',handReply:'再碰面',handNote:'记下念头',handNotice:'认出衣纹',
   landfall:'落在镇里',foundling:'路过拾到',passOn:'转交朋友',inlay:'物尽其用',tideOut:'收起来了',

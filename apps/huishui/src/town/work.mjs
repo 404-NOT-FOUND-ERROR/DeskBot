@@ -1,4 +1,5 @@
 import {trackStart,projectSource,roleWork} from './role-choices.mjs'
+import {pencilStart} from './pencil.mjs'
 import {returnTo,tieRibbon,beginCopy,finishCopy} from './parcels.mjs'
 import {ideaOf} from '../../web/port/handmarks.js'
 import {started,completion} from './influence.mjs'
@@ -29,6 +30,7 @@ export function start(j,p){
   p.project.last=e.id;p.project.first=e.id
   started(w,p,e,selection.trace)
   trackStart(w,p,selection,e,paths)
+  pencilStart(w,p,selection,e)
   beginCopy(w,p,selection.parcel,e)
   if(p.brought)attachWork(w,p,e)
   if(selection.letter)p.project.letter=selection.letter

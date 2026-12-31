@@ -15,11 +15,14 @@ import {weatherDialog,searchCity,weatherToggle} from './weather.js'
 import {echo,drafts} from './echo.js'
 import {market} from './market.js'
 import {daycard} from './daycard.js'
+import {pencilBook} from './margins.js'
 import {counter,runComparison,counterFrame} from './counter.js'
 import {mailbox,chat,postForm,sendChat,optionsFor} from './letters.js'
 import {settings,modeDialog,bookmarks,createDialog,roster,thinking,board,materials,hooks,bondInfo,cloudSettings} from './panels.js'
 import {bindDrag,zoom,travel,readCrowd} from './motion.js'
-import {portBindings,portPaint,portHide,portDetails,portAction,clockHUD} from '../port/hud.js'
+import {portBindings,portPaint,portHide,portDetails,portAction,clockHUD,paperChanged} from '../port/hud.js'
+import {bindTab,tabFor} from '../port/pencil-tab.js'
+import {pagesOf} from '../port/pencil.js'
 const pages=['town','graph','theater','wishes','port']
 const pageId=()=>pages.includes(location.hash.slice(1))?location.hash.slice(1):'port'
 const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||s.muting?'instant':'smooth'
@@ -93,17 +96,32 @@ async function go(page,opts={}){
   if(location.hash!=='#'+page)history.pushState(null,'','#'+page)
   await paint({jump,...opts})
 }
+let afterCatchup
+function openArrival(){
+  const q=afterCatchup
+  if(!q||s.data.behind)return
+  afterCatchup=null
+  if(q.run!==s.data.run||q.page!==s.page||$('#dialog').open)return
+  if(q.spot==='lately')daycard()
+  if(q.spot==='pencil')pencilBook()
+}
 async function refresh(force=false){
   if(!force&&(s.busy||s.playing||s.reel||$('#dialog').open||!lab()&&document.hidden))return
   const slot=s.slot,series=s.serial=(s.serial||0)+1,old=s.data
-  const data=await request('state')
+  const data=await request('state',undefined,slot,force?undefined:old)
   if(series!==s.serial||slot!==s.slot||s.busy)return
   if(!force&&(s.playing||s.reel||$('#dialog').open))return
-  if(!force&&old&&old.town.tick===data.town.tick&&old.revision===data.revision&&old.run===data.run&&JSON.stringify(old.cloud)===JSON.stringify(data.cloud)&&JSON.stringify(old.weather)===JSON.stringify(data.weather)&&JSON.stringify(old.news)===JSON.stringify(data.news)){
-    $('#offline').hidden=true;return
+  if(!data){$('#offline').hidden=true;return}
+  if(!force&&old&&old.town.tick===data.town.tick&&old.revision===data.revision&&old.run===data.run&&JSON.stringify(old.cloud)===JSON.stringify(data.cloud)&&JSON.stringify(old.weather)===JSON.stringify(data.weather)&&JSON.stringify(old.news)===JSON.stringify(data.news)&&
+    (!old.tag||old.tag===data.tag||JSON.stringify(old.town)===JSON.stringify(data.town))){
+    // An unrelated write may have invalidated the validator. Retain the
+    // new stamp and snapshot, but leave the camera and current view alone.
+    store(data)
+    return
   }
   if(old&&old.run!==data.run)resetView()
   store(data)
+  openArrival()
   if(force||s.page!=='theater')await paint({animate:!!old&&old.run===data.run})
   if(data.behind)setTimeout(()=>refresh().catch(offline),800)
 }
@@ -245,12 +263,49 @@ async function respond(action){
   if(s.busy&&op!=='play'&&op!=='close'&&op!=='speed')return
   if(op==='port')return portAction(arg,arg2)
   if(!['play','speed','zoomIn','zoomOut','expand','labels','close','reelPlay','reelSpeed'].includes(op))pause()
-  if(!['event','eventBack','pinEvent'].includes(op))s.chain=[]
+  if(!['event','eventBack','pinEvent'].includes(op)){s.chain=[];s.fromDraft=null}
   switch(op){
     case 'close':return close()
     case 'accept':return s.confirm?.()
     case 'goto':return go(arg)
     case 'lately':return daycard(arg==='all')
+    case 'pencil':pencilBook(n);paperChanged();return
+    case 'pinDraft':{
+      const page=pagesOf(w()).find(t=>t.id===n)
+      if(!page)return pencilBook()
+      const remove=tabFor(w(),s.data.run)?.page.id===n
+      const ok=bindTab(w(),s.data.run,remove?null:page)
+      pencilBook(n)
+      paperChanged()
+      toast(!ok?'浏览器无法保存这枚书签。':remove?'取下了草稿书签。':'夹好了。有下文时，在近况里等你。')
+      return
+    }
+    case 'rewindPencil':{
+      const mark=lab()&&s.data.marks.find(m=>m.id===s.data.pencilStart)
+      if(!mark)return
+      return confirm('回到留言前','从「'+mark.label+'」重新试。当前的演练进度会放进自动留存，日常镇照常生活。',async()=>{
+        const r=await act({op:'restore',id:mark.id})
+        if(r)pencilBook()
+      },'回到那一页')
+    }
+    case 'askPencil':
+      chat(v)
+      return sendChat(v?'你见过改过的那一稿吗？':'为什么那一稿对你这么重要？',n)
+    case 'notePencil':{
+      const r=await act({op:'sketchNote',id:n,kind:arg2},{message:'留在页边了。'})
+      if(r)pencilBook(n)
+      return
+    }
+    case 'nextPencil':{
+      if(!lab())return
+      const r=await act({op:'pencilLater',id:n})
+      if(r){
+        pencilBook(n)
+        paperChanged()
+        toast(!r.result.retained?'那一页收进旧记录了。':r.result.changed?'这页有下文了。':'七天过去了，这一页还没新消息。')
+      }
+      return
+    }
     case 'startLife':
       if(!lab()||w().edition===4)return
       pause()
@@ -399,7 +454,10 @@ async function respond(action){
       }
       return
     }
-    case 'event':if(!$('#dialog').open)s.chain=[];return eventDetail(n)
+    case 'event':
+      if(!$('#dialog').open){s.chain=[];s.fromDraft=null}
+      if(v&&s.panel==='pencilDialog')s.fromDraft=v
+      return eventDetail(n)
     case 'eventBack':s.chain.pop();return eventDetail(s.chain.at(-1),true)
     case 'stories':return filterStories({person:n,min:0})
     case 'together':return filterStories({person:n,other:v,min:0})
@@ -500,9 +558,16 @@ async function boot(){
     s.page=pageId();s.graph='focus';s.graphRev=0;applySetting()
     const [defs,data]=await Promise.all([request('defs'),request('state')])
     s.defs=defs;store(data)
-    await paint()
     const url=new URL(location.href)
-    if(url.searchParams.get('spot')==='lately'&&!data.behind)daycard()
+    afterCatchup={spot:url.searchParams.get('spot'),run:data.run,page:s.page}
+    openArrival()
+    await paint()
+    if(url.searchParams.get('spot')==='deepseek-flash'){
+      cloudSettings()
+      const form=$('#keyEntry')
+      form.elements.model.value='deepseek-flash'
+      form.elements.secret.focus()
+    }
     if(url.searchParams.get('tour')==='month'){
       url.searchParams.delete('tour')
       history.replaceState(null,'',url)

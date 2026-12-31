@@ -111,7 +111,7 @@ export function cloudSettings(){
     </form>
     ${c.source==='session'?btn('forgetKey','清除临时密钥','trash','btn lineButton'):''}
     <section class="panelHint"><div class="linehead"><b>日常镇 · 自主思考</b>${tag(c.auto?'每天最多一次':'默认关闭')}</div>
-      <p>只从有来历的选项里挑一个，可能改变下次做什么。服务退出后自动关闭。每次请求可能付费。</p>
+      <p>只从有来历的选项里挑一个，可能改变下次做什么。会带上近期对返工和分享的态度，草稿和页边的话留在本机。服务退出后自动关闭。每次请求可能付费。</p>
       ${c.report?'<p>'+e(c.report)+'</p>':''}
       <div class="actions">${link('port:wonder','先看候选和发送内容')}${c.ready?btn('autoDream:'+(c.auto?'off':'on'),c.auto?'停止自动思考':'允许每天一次','stars','btn lineButton'):''}</div></section>
     <small>启用的对话会发送当前问题、角色近况和最多五条相关经历，可能产生 API 费用。模型不能自行执行工具或写入事实。问摊名时由本机直接回答。</small>

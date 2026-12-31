@@ -1,0 +1,53 @@
+.pencilStrip{display:flex;text-align:left;gap:10px;align-items:center;min-width:0;width:100%;padding:10px 12px 10px 6px;border:1px solid #e7d6b9;border-radius:15px;background:#fff8e6;color:#294c41}
+.pencilStrip>span{min-width:0;flex:1}
+.pencilStrip small,.pencilTop small{display:block;color:#905334;font-weight:700;letter-spacing:.06em;font-size:12px}
+.pencilStrip b{display:block;line-height:1.58;font-weight:620;font-size:14px}
+.pencilStrip:hover{background:#f9eed3}
+.pencilStrip .pencilArt{width:68px;flex:none}
+dialog.pencilDialog{width:min(554px,100vw - 24px)}
+.pencilDialog .dlgBody{padding:14px 22px 18px}
+.pencilBook{display:grid;gap:13px;overflow-wrap:anywhere}
+.pencilNav,.pencilFoot,.pencilNav>div,.pencilPeople,.pencilReply>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pencilNav,.pencilFoot{justify-content:space-between}
+.pencilNav,.pencilNav small{color:#516860;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.pencilPaper{position:relative;border-radius:5px 15px 6px 15px;padding:20px 24px 15px;background:linear-gradient(100deg,#f8edcf50,#fff7df52),repeating-linear-gradient(#fff9e8,#fff9e8 27px,#e0e2cb 27px,#e0e2cb 28px);border:1px solid #eadbbb;box-shadow:0 3px 0 #f3e6c9;color:#324b46}
+.pencilPaper:before{content:"";position:absolute;top:-6px;right:47px;background:repeating-linear-gradient(50deg,#d99a62,#d99a62 5px,#e7b97a 5px,#e7b97a 10px);opacity:.65;transform:rotate(4deg);width:79px;height:18px}
+.pencilTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.pencilPaper h3{font-weight:760;font-size:24px;line-height:1.35;margin:4px 0 9px;color:#194f47}
+.pencilTop .pencilArt{width:31%;flex:none;transform:rotate(4deg);overflow:visible}
+.pencilBook .pencilPaper p{font-size:15px;line-height:28px;margin:0;color:#2e4d47}
+.pencilBook .pencilPaper .pencilNow{margin-top:9px;color:#8e492b;font-weight:650}
+.pencilSign,.pencilSign span,.draftClip{display:flex;align-items:center;gap:5px}
+.pencilSign{justify-content:space-between;color:#586c60;font-size:13px;font-weight:700;line-height:20px;margin-top:8px}
+.draftClip{color:#84512d;min-height:32px;border:1px solid #dcc193;border-radius:10px;background:#fff8e4;padding:4px 9px;font-size:12px}
+.draftClip svg{width:15px;height:15px}
+.draftClip:hover,.draftClip[aria-pressed=true]{background:#fae2b7;border-color:#bc8957;color:#6e3c18}
+.draftClip[aria-pressed=true] svg{fill:currentColor}
+.pencilPeople .btn{flex:1 1 auto;justify-content:center;gap:7px}
+.pencilPeople .lineButton{padding-block:5px}
+.pencilWait{display:grid;gap:6px;background:#f4f5ed;border-radius:12px;padding:10px 13px}
+.pencilWait small{font-size:12px;line-height:1.55;color:#51685a}
+.pencilWait .pencilFoot:empty{display:none}
+.pencilHistory h4,.pencilReply summary{font-size:14px;font-weight:700;margin:0 0 3px;color:#2a564b}
+.pencilReply summary{cursor:pointer;padding-block:4px}
+.pencilReply[open] summary{margin-bottom:7px}
+.pencilReply small{display:block;margin-top:7px;line-height:1.6}
+.pencilReply .quickQ,.pencilNav .quickQ{white-space:normal}
+.pencilRow{width:100%;display:grid;grid-template-columns:55px 1fr 16px;align-items:center;text-align:left;padding:9px 0;gap:7px;font-size:13px;line-height:1.68;color:#445d56;border-bottom:1px dashed #d5dacd;background:transparent}
+button.pencilRow:hover{background:#f1f2e9}
+.pencilRow>span:first-child{font-size:12px;color:#805829;align-self:start;line-height:1.85}
+.pencilFoot .link{color:var(--brand);font-weight:650;font-size:13px}
+@media(max-width:480px){
+ .pencilDialog .dlgBody{padding:13px}
+ .pencilTop .pencilArt{width:27%}
+ .pencilPaper{padding:16px 14px 12px}
+ .pencilPaper:before{right:22px;width:54px;height:14px}
+ .pencilStrip .pencilArt{width:48px}
+ .pencilBook .pencilPaper p{font-size:14px;line-height:26px}
+ .pencilPeople .btn{font-size:13px;padding-inline:9px}
+ .pencilPeople:has(>:nth-child(3)) .primary{flex-basis:100%}
+ .pencilNav{gap:5px}
+ .pencilNav>div{gap:5px}
+ .pencilNav .quickQ{padding-inline:6px;min-height:34px}
+ .pencilRow{grid-template-columns:52px 1fr 14px;gap:5px}
+}

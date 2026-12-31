@@ -48,7 +48,13 @@ export function serve({app=new App(),port=43717,townOnly=false}={}){
         if(req.method==='GET'){
           if(name==='/api/state')return deskResponse(res,slot,app.run(slot))
           if(name==='/api/town/defs')return send(res,library)
-          if(name==='/api/town/state')return send(res,app.town.run(slot,undefined,url.searchParams.get('opening')))
+          if(name==='/api/town/state'){
+            const {data,tag}=app.town.readState(slot,url.searchParams.get('opening'),req.headers['if-none-match'])
+            if(tag)res.setHeader('ETag',tag)
+            if(data)return send(res,data)
+            res.writeHead(304,{'Cache-Control':'no-store'})
+            return res.end()
+          }
           if(name==='/api/defs')return send(res,defs)
           if(name==='/api/clock'){
             const row=app.store.read.get(slot),clock=app.clock()

@@ -270,6 +270,7 @@ export function createScene(canvas, emit, name, projector=null, terrainCode=firs
       Object.assign(loc, dest)
     }
     dirty = 1
+    wakeCanvas()
   }
   const obs = new ResizeObserver(size)
   obs.observe(canvas)
@@ -1352,13 +1353,32 @@ export function createScene(canvas, emit, name, projector=null, terrainCode=firs
     for (const node of markers.values()) node.hidden = true
     changed()
   }
+  // Reading a sheet is common on a desk. Keep the last rendered frame as
+  // its backdrop, then resume from that frame without integrating idle time.
+  // Leave interactive camera previews and events running in other panels.
+  const reader=document.getElementById('dialog')
+  const reading=()=>reader?.open&&reader.matches('.dayCard,.pencilDialog,.chatDialog,.letterDialog,.windowBook,.storyDialog')
+  let parked=false
+  const watchReader=new MutationObserver(()=>{if(!reading())wakeCanvas()})
+  function wakeCanvas(){
+    if(!parked||!active)return
+    watchReader.disconnect()
+    parked=false
+    last=performance.now()
+    id=requestAnimationFrame(frame)
+  }
   function frame(stamp) {
     if (!active || !w) return
+    if(!dirty&&reading()){
+      keys.clear()
+      parked=true
+      watchReader.observe(reader,{attributes:true,attributeFilter:['open','class']})
+      return
+    }
     id = requestAnimationFrame(frame)
     if (document.hidden) return
     const dialog = !!document.querySelector('dialog[open]')
     if (dialog) keys.clear()
-    if(dialog&&!dirty&&document.querySelector('.windowBook[open]')){last=stamp;return}
     const cap = projector?.held&&!dirty&&!dragging?9:dialog
       ? 10
       : reduced && !dirty && !keys.size && !dragging
@@ -1522,10 +1542,12 @@ export function createScene(canvas, emit, name, projector=null, terrainCode=firs
       size()
       last = performance.now()
       id = requestAnimationFrame(frame)
-    }
+    }else wakeCanvas()
   }
   function hide() {
     murmurs.hide()
+    parked=false
+    watchReader.disconnect()
     if(lens==='happening'||lens==='flight')view()
     active = false
     cancelAnimationFrame(id)

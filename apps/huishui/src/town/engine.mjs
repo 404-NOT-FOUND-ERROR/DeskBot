@@ -1,4 +1,5 @@
 import {checkRoles} from './roles.mjs'
+import {unfold,speakPencil,checkPencil} from './pencil.mjs'
 import {showWork} from './role-choices.mjs'
 import {taste} from './parcels.mjs'
 import {finishImpressions,checkHands} from './influence.mjs'
@@ -135,6 +136,11 @@ export function begin(options={},sink={}){
   initCircle(w,options.circle===true)
   // Fixed rehearsal scripts remain reproducible until someone opens this frontier.
   w.edition=options.edition===3?3:4
+  // Keep the low-level replay API stable for the published seed books.
+  // Interactive towns opt in at creation. Absence in a pre-feature save
+  // means migrate it, while false explicitly keeps the old scoring rules.
+  if(options.pencil)unfold(w)
+  else if(w.edition===4)w.pencil=false
   if(options.frontier){tideBox(w);establish(w)}
   announcement(j);openWeek(j);initCrossroads(w)
   for(const p of w.people)if(sleepTime(w,p)){p.action='sleep';p.doing='睡着了';p.why='到了休息的时间。'}
@@ -143,6 +149,8 @@ export function begin(options={},sink={}){
 }
 export function step(j){
   const w=j.w
+  // Also covers old direct simulation snapshots with no service attached.
+  if(w.tidings&&w.pencil===undefined)unfold(w)
   w.at+=TICK;w.tick++;w.busy={}
   if(w.date!==today(w)){newDay(w);w.bonusRain=w.sky==='rain'}
   if(w.linkedSky?.until<w.at){
@@ -190,6 +198,7 @@ export function step(j){
   takeTurn(j)
   finishImpressions(j)
   showWork(j)
+  speakPencil(j)
   yardsStep(j)
   if(!sleepTime(w,w.people[0]))considerWish(j)
   j.capture()
@@ -225,6 +234,7 @@ export function audit(w){
   auditCorners(w,fail)
   auditBox(w,fail)
   checkRoles(w,fail)
+  checkPencil(w,fail)
   checkHands(w,fail)
   checkYard(w,fail)
   verifyStreet(w,fail)

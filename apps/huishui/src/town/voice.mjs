@@ -1,4 +1,5 @@
 import {wearing} from './role-choices.mjs'
+import {innerVoice} from '../../web/port/pencil.js'
 import {deskLine,followed} from './afterword.mjs'
 import {cabinet,models} from '../../web/port/folds.js'
 import {catchUp} from '../../web/port/recollections.js'
@@ -51,6 +52,8 @@ export function utter(w,e){
   const art=w.tide?.work.find(t=>t.told?.id===e.id||t.id===e.id||t.borrow?.id===e.id)
   const market=q?.events?.findLast(a=>a.type==='fair'&&a.title.includes('第一位客人'))
   const map={
+    sketchShare:'把我改过的那一页给'+who+'看了。还有点不好意思。',
+    sketchBack:who+'告诉我，后来也做成了'+item+'。那页没白留。',
     roleShare:'我把做'+item+'的事讲给'+who+'听了。',
     roleReturn:who+'跟我说，也试着做了'+item+'。',
     handParcel:who+'说，上回送去的'+item+'，自己也试着做了一回。',
@@ -366,7 +369,7 @@ export function conversation(w,q,fact,history=w.diary,memory=null,detail=null){
   const shortcut=i===0&&!fact?draftInChat(w,question):null
   if(shortcut)return {localOnly:true,fallback:{source:'local',event:null,suggest:null,...shortcut}}
   const outfit=wearing(w.identity),character=outfit?.role
-  const voice=i?c.persona:look.voice+' '+c.persona+(character?' 现在穿的是'+character.name+'，说话偶尔带一句“'+character.phrase+'”':'')
+  const voice=i?c.persona:look.voice+' '+c.persona+innerVoice(w)+(character?' 现在穿的是'+character.name+'，说话偶尔带一句“'+character.phrase+'”':'')
   const candidates=history.filter(e=>e.actors.includes(i))
   const other=w.people.find(k=>k.id!==i&&question.includes(name(w,k.id)))
   const wish=activeWish(w)

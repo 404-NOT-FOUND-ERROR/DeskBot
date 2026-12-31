@@ -103,6 +103,10 @@ function memory(w,run){
   const q=value(run)
   return q&&q.time<=w.at&&q.tick<=w.tick?q:{}
 }
+export const quietDay=(w,run)=>memory(w,run).silent===w.day
+export function restToday(w,run){
+  save(run,{...memory(w,run),silent:w.day,time:w.at,tick:w.tick})
+}
 export function notice(w,run){
   const q=memory(w,run)
   if(q.silent===w.day)return

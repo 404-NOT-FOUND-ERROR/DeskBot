@@ -1,4 +1,5 @@
 import {chanceToTell} from './role-choices.mjs'
+import {pencilEvent} from './pencil.mjs'
 import {witness} from './influence.mjs'
 import {recordMeeting,coolCircle} from './kinship.mjs'
 import {observe,initTide} from './tide.mjs'
@@ -206,6 +207,7 @@ export class Journal {
     noteEvent(w,e)
     witness(w,e)
     chanceToTell(w,e)
+    pencilEvent(w,e)
     w.stats[type]=(w.stats[type]||0)+1
     for(const i of actors){const p=w.people[i]; p.last=id}
     if(actors.includes(0)){

@@ -1,6 +1,7 @@
 import {windDock,lookUp} from './windbook.js'
 import {cueAt,soundsOn} from './foley.js'
-import {notice,eventTitle,clip,turnPage,personalPages} from './ribbon.js'
+import {notice,eventTitle,clip,turnPage,personalPages,restToday,quietDay} from './ribbon.js'
+import {tabFor,tabTitle} from './pencil-tab.js'
 import {stamp as stampNote} from './etchings.js'
 import {onShore,shoreHUD,shoreLabel,coastModes,coastAction,coastPulse} from './housebook.js'
 import {inletModes,inletAction,airHUD} from './inlets.js'
@@ -302,11 +303,15 @@ function sleeve(){
   const pin=pinned?' onClip':''
   const btn=control('port:sill','窗边手记','bookmark','wbBookmark'+pin,false,18)
     .replace('</button>','<span>手记</span></button>')
+  // Share the existing quiet corner. Keep the window journal's explicit
+  // bookmark first, and respect the same daily dismissal for either sheet.
+  const tab=show&&!pinned&&!quietDay(world,run)&&tabFor(world,run)
+  if(tab?.fresh)return btn+`<span class="wbSlip onClip"><button type="button" data-a="pencil:${tab.page.id}">${I('pen',17)}<small>有下文了</small><b>${e(tabTitle(tab.page,D()))}</b>${I('right',13)}</button><button type="button" data-a="port:hushTab" aria-label="今天收起纸条" title="今天收起纸条">${I('close',14)}</button></span>`
   if(!note)return btn
   const day=cue.at.day===world.day?'今天':cue.at.day===world.day-1?'昨天':'第 '+cue.at.day+' 天'
   return btn+`<span class="wbSlip${pin}"><button type="button" data-a="port:glance:${cue.at.id}" aria-label="窗边手记，${day}，${e(note)}">${stampNote(cue.m)}<small>${day}</small><b>${e(note)}</b>${I('right',13)}</button><button type="button" data-a="port:hushSlip:${cue.at.id}" aria-label="今天收起纸条" title="今天收起纸条">${I('close',14)}</button></span>`
 }
-function paperChanged(){
+export function paperChanged(){
   const el=$('#portFocus')
   if(el?.querySelector('.wbBookmark')&&w()&&last&&!last.pocket)el.innerHTML=selectSummary()
 }
@@ -1087,6 +1092,10 @@ export async function portAction(arg, v) {
   if(arg==='made'){
     const {eventDetail}=await import('../town/theater.js')
     return eventDetail(+v)
+  }
+  if(arg==='hushTab'){
+    restToday(w(),s.data.run)
+    return paperChanged()
   }
   if(arg==='glance'||arg==='hushSlip'){
     const q=notice(w(),s.data.run)

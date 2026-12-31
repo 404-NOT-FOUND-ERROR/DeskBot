@@ -1,4 +1,5 @@
 import {candidates} from './tide.mjs'
+import {innerVoice} from '../../web/port/pencil.js'
 import {cast,skyNames,recipes,activityNames} from './catalog.mjs'
 import {config} from './voice.mjs'
 
@@ -7,7 +8,7 @@ import {config} from './voice.mjs'
 const prompt='你是住在海港的桌面伙伴，正在想自己的下一件作品。请从 options 选一个你真正感兴趣的 key。用两条证据中的一个小细节，说一句有个人习惯的第一人称念头。只说想法，不复述流水账，不宣称发生了新事、对话、情感、购买或打印。用简体中文，最长 54 字，包含作品完整名称和“想”“要是”或“不如”。只能选择给定的这一对 refs，不能编造其他编号。只返回 json 对象 {"key":"候选的 key","refs":[1,2],"thought":"我想……"}。'
 export function possible(w){
   const rows=candidates(w,true)
-  const payload={habit:cast[0].persona,season:w.season,sky:skyNames[w.sky],last:w.tide.thoughts.slice(-3).map(t=>({item:recipes[t.key].name,result:t.status})),options:rows.map(q=>({
+  const payload={habit:cast[0].persona+innerVoice(w),season:w.season,sky:skyNames[w.sky],last:w.tide.thoughts.slice(-3).map(t=>({item:recipes[t.key].name,result:t.status})),options:rows.map(q=>({
     key:q.key,name:q.name,skill:q.skill,hint:q.why,refs:q.refs,
     evidence:q.evidence.map(t=>({...t,type:activityNames[t.type]}))
   }))}

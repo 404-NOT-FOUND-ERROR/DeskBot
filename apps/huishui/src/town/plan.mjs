@@ -1,4 +1,5 @@
 import {roleBid,receipts} from './role-choices.mjs'
+import {pencilPick,pencilBid} from './pencil.mjs'
 import {weigh,contactBias} from './influence.mjs'
 import {appetite} from './homelife.mjs'
 import {objects as artifacts} from '../../web/port/omens.js'
@@ -18,6 +19,7 @@ export function selectProject(w,p){
   const c=cast[p.id],self=!c.id, target=p.idea&&p.idea.until>=w.tick?p.idea:null
   const existing=w.identity.collection, a=w.identity.progress
   const letter=pendingDesign(w,p),bid=roleBid(w,p)
+  const page=pencilBid(w,p,bid)
   const list=goods.map(g=>{
     const f=g.field,field=vocations[f],current=p.skills[f],familiar=specialty[p.id].includes(g.id)
     const chance=rand(w,'pick hobby',g.id,c.id)*(14+c.curious*.23)
@@ -57,7 +59,19 @@ export function selectProject(w,p){
     const prev=[share&&fair.id,share&&fair.shared.returned,drawing?.read,keepsake?.id,table?.id,travel?.id,spark?.prev,stall&&fair.id,order?.id,want&&target.id,p.inspiration?.f===f&&p.inspiration.end>=w.tick&&p.inspiration.eid,pressure&&w.community.eid,season&&w.weatherId]
     return {key:g.id,value,why,prev,order,...(drawing&&{letter:drawing.read,letterDay:drawing.seen.day}),...(inviteWeight&&{inviteWeight}),...(memoryWeight&&{memoryWeight}),...(roleWeight&&{roleWeight})}
   })
-  return receipts(w,p,weigh(w,p,list),list,bid)
+  if(page&&!letter){
+    const fair=w.markets?.current,visit=w.estates?.houses[p.id]?.invite
+    const waiting=fair&&!fair.reserve&&!fair.outcome&&fair.due>=w.tick&&fair.due-w.tick<=50&&[0,fair.friend].includes(p.id)
+    const usual=list.reduce((a,b)=>a.value>=b.value?a:b)
+    const option=list.find(a=>a.key===page.key)
+    if(option&&!option.order&&!usual.order&&!waiting&&!(visit&&!visit.work&&visit.until>=w.tick)&&workable(w,recipes[option.key])){
+      option.pencilWeight=page.add
+      option.value+=page.add
+    }
+  }
+  const top=receipts(w,p,weigh(w,p,list),list,bid)
+  pencilPick(w,p,top,page)
+  return top
 }
 export const workable=(w,g)=>station(w,g.place).open&&(g.id!=='chart'||w.sky!=='cloud'&&(period(w)>=18||w.sky==='stars'))
 export const booked=(w,id)=>w.promises.find(a=>a.a===id||a.b===id)

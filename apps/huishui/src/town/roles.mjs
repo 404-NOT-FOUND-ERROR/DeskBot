@@ -149,6 +149,16 @@ export function anchorWish(w,q,m){
   if(buddy&&!source)q.cause+='还有和'+buddy+'一起做事的那一回。'
   q.voice=(s.n?craftNames[z.wear]+'替我收好呀。':'')+'我想当'+v.name+'。'
   q.story=v.line+(q.habit?'衣角上还想留着'+q.habit.feature+'。':'')
+  // Keep the meaning of this particular piece at wish time, never read a
+  // future conversation back into an earlier wish or the garment design.
+  const page=w.pencil?.pages?.find(n=>n.id===t.id||n.redone?.id===t.id)
+  if(page){
+    const memory=page.back?cast[page.show.who].name+'后来也试成了。那道改过的线，我想留在草图上。':
+      page.show?'我把改过的那一页给'+cast[page.show.who].name+'看过了。':
+      '我想把头一回没做好的那一页，也夹在新造型的草图里。'
+    q.role.sketch={id:page.id,fault:page.fault.id,day:page.day,show:page.show?.id,back:page.back?.id,memory}
+    q.story+=memory
+  }
 }
 export function roleBrief(q){
   const r=q?.role

@@ -37,6 +37,12 @@ export function projectSource(w,p,pick,target) {
   }
   if(pick.letter)
     paths.push({via:'town',label:'橱窗里的一封约稿信',root:pick.letter,day:pick.letterDay,ids:[pick.letter]})
+  const note=pick.sketch
+  if(note){
+    const label=note.after?'朋友捎回的试做心得':'自己留下的修改稿'
+    paths.push({via:'town',pencil:true,label,root:note.id,day:note.day,ids:points(note.leaf,note.id),
+      changed:note.changed,other:note.other})
+  }
   if(paths.length)return paths
 }
 
@@ -193,6 +199,7 @@ export function rolePins(w,add){
     const r=q.role
     if(!r)continue
     keep(r.origin)
+    if(r.sketch)for(const id of [r.sketch.id,r.sketch.fault,r.sketch.show,r.sketch.back])add(id)
     if(r.also)keep(r.also)
     for(const t of r.visits||[])add(t.id)
     for(const t of [r.worn,r.fulfilled,r.done,r.shown,r.neighbour,r.answer,r.heard])if(t){add(t.id);add(t.start);add(t.met)}

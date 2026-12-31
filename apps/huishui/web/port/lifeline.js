@@ -16,7 +16,7 @@ export function strand(q,who,item){
         a.carrier&&a.via!=='desk'?a.carrier+'带到镇上':'',
         found?found+'收下了它':'',
         a.who?who(a.who)+'和'+self+'碰面，谈起了它的用法':''
-      ].filter(Boolean).join('。')+'。':a.via==='desk'?'选进了这次的手艺练习。':'一封约稿信，带来了一点想法。'
+      ].filter(Boolean).join('。')+'。':a.pencil?'又翻到改过的那一页，想亲手再试一次。':a.via==='desk'?'选进了这次的手艺练习。':'一封约稿信，带来了一点想法。'
       const teaser=a.item?(a.carrier&&a.via!=='desk'?a.carrier+'带来':'镇上收到')+intro:undefined
       line(a.via,{id:a.root,day:a.day||t.day},intro,story,a.ids,teaser)
     }
@@ -34,7 +34,7 @@ export function strand(q,who,item){
   }
   if(r.turn&&r.turn.id!==r.work)
     line('again',r.turn,'又做了一回'+item(r.turn.key),r.turn.why+'。',r.visits?.map(a=>a.id))
-  line('idea',q,'想成为'+r.name,q.story)
+  line('idea',q,'想成为'+r.name,q.story,r.sketch?[r.sketch.fault,r.sketch.id,r.sketch.show,r.sketch.back]:[])
   if(r.worn)line('worn',r.worn,'换上了新造型','带着原来的记忆，惦记上了'+goal+'。')
   if(r.fulfilled&&r.done?.id!==r.fulfilled.id)
     line('fulfilled',r.fulfilled,'做出了'+goal,'那天想试的东西已经做出来了。这一次由手头的安排决定先做什么。',[r.fulfilled.start])

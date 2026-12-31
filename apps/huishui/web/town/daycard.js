@@ -1,5 +1,6 @@
 import {D,s,w,$,e,I,lab,sprite,pending,title,place,btn,link,openDialog,close,toast} from './ui.js'
 import {lately} from '../port/lately.js'
+import {pencilStrip} from './margins.js'
 
 const key=()=> 'town.postmark.'+s.slot
 function lastPost(){
@@ -44,6 +45,7 @@ export function daycard(all=false){
     </div>
     <div class="littleActions">${btn('post:letter','给它捎句话','mail','btn lineButton')}${btn('goto:wishes',ask,'wish','btn primary')}</div>
     ${aside}
+    ${pencilStrip(cut)}
     <section><div class="littleRibbon"><h3>${line}</h3>${read?link('lately:'+(all?'fresh':'all'),all?'只看新鲜事':'翻一翻旧页'):''}</div>
     ${rows.map(slip).join('')||'<p class="littleEmpty">'+nothing+'</p>'}</section>
     <div class="littleEnd">${book()}${(rows.length||!read)&&!all?btn('postmark','读到这里','bookmark','btn lineButton'):''}</div>

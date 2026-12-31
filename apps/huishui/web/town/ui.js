@@ -78,13 +78,16 @@ export function openDialog(label,html,cl='',lock=true){
   $('.dlgBody',d).scrollTop=0
 }
 export const close=()=>{$('#dialog').close();s.panel=null}
-export async function request(path,body,slot=s.slot){
+export async function request(path,body,slot=s.slot,previous){
   const headers={'X-Tablemate':'1'}
+  if(path==='state'&&previous?.slot===slot&&previous.tag)headers['If-None-Match']=previous.tag
   if(body)headers['Content-Type']='application/json'
   const life=path==='state'&&slot==='lab'&&(new URLSearchParams(location.search).get('door')==='home'||s.slot==='live')
   const res=await fetch('/api/town/'+path+'?slot='+slot+(life?'&opening=life':''),{headers,method:body?'POST':'GET',body:body&&JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(26000)})
+  if(res.status===304&&headers['If-None-Match'])return null
   const data=await res.json()
   if(!res.ok)throw Object.assign(Error(data.error||'连接暂时中断'),{status:res.status})
+  if(path==='state'&&res.headers.has('etag'))data.tag=res.headers.get('etag')
   return data
 }
 export const query=(op,body={})=>request('query',{op,run:s.data?.run,...body})

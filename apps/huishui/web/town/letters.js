@@ -1,5 +1,7 @@
 import {s,w,D,lab,$,$$,I,e,hm,md,sprite,title,look,stamp,place,empty,btn,ico,pill,kind,tag,tab,field,link,sign,shortTime,inTicks,item,cue,query,option,residents,means,openDialog,close,toast,dif,request} from './ui.js'
 import {pageFor,threads} from '../port/pegs.js'
+import {giftScope,giftMemory,groundedGift} from '../port/gift-memory.js'
+import {pagesOf,pencilReply} from '../port/pencil.js'
 const human=(k,v)=>k==='weather'?D().skyNames[v]:k==='focus'?v+' 分钟':v
 const messages={
   paper:'把匿名图样夹到集市的木板上。两位街坊会各出一个主意，你也可以替喜欢的想法画个圈。',rhythm:'只记这个作息标签。七天内有三天相似，街坊有空时会约它碰头。',
@@ -54,6 +56,7 @@ export function chat(who=0,event=null){
   const top=w().hands?.ridges?.at(-1)
   const roof=top&&(!who||who===top.who)?['屋顶小船的图案是怎么来的？']:[]
   const quick=event?['那件事后来呢？']:['你在忙什么？','为什么？',...(personal?[personal]:[]),...roof,'谁和你最熟？',!who?'最近有什么愿望？':'最近有什么故事？',...(!who?['接下来想做什么？']:[]),'最近在学什么？',...(!who&&w().inputs.some(t=>t.k==='paper'&&t.reply)?['还记得那张字条吗？']:[])]
+  if(!who&&!event&&pagesOf(w()).length)quick.splice(2,0,'你最近在意什么？')
   openDialog('和'+speaker+'聊聊',`<div class="chatFlex">
     <div class="speaker">${sprite(who,58)}<span><b>${e(speaker)} · ${e(who?D().cast[who].job:look().name)}</b><small>${e(place(p.place))} · ${e(p.doing)}</small></span>
     ${tag(cloud.ready?'可选 DeepSeek':'本机回应')}</div>
@@ -65,7 +68,7 @@ export function chat(who=0,event=null){
       ${w().tidings?.owner?'<small>手写的这句话可以留下一份灵感。原句不进镇史，可在「天外来物」里关闭。</small>':''}
     </form>
     </div>`,'chatDialog')
-  s.quick=quick
+  s.quick=s.defaultQuick=quick
   paintChat()
 }
 function promptAction(r,i){
@@ -83,17 +86,23 @@ export function paintChat(){
   const peer=s.peer.who
   const p=w().people[peer]
   const intro=peer?D().cast[peer].persona:look().phrase
+  const last=s.chat.at(-1)
+  const page=!peer&&!s.context&&last?.leaf&&pagesOf(w()).find(n=>n.id===last.leaf)
+  const follow=page?['你最初怎么想的？',...(page.answer?['还记得我那句话吗？']:[]),'后来呢？','那你现在呢？']:[]
+  s.quick=page?[...follow.filter(q=>!s.chat.slice(-4).some(a=>a.leaf===page.id&&a.question===q)),
+   ...s.defaultQuick.filter(q=>!['为什么？','你最近在意什么？'].includes(q))]:s.defaultQuick
+  $('.quickChat').innerHTML=s.quick.map((q,i)=>btn('say:'+i,q,'','quickQ')).join('')
   log.innerHTML=(s.chat.length?'':`<div class="bubble fromTown"><span>${e('我在'+place(p.place)+'，'+p.doing+'。'+(!peer?intro:''))}</span></div>`)+s.chat.map((x,i)=>`
     <div class="bubble mine"><span>${e(x.question)}</span></div>
     <div class="bubble fromTown"><span>${e(x.line??'…')}</span>
      ${x.event||x.suggest?`<div class="actions">${x.event?link('event:'+x.event,'看这段经历'):''}${x.suggest?btn('propose:'+x.suggest,'把“'+x.suggest+'”写成信','mail','link'):''}</div>`:''}
-     ${notebook(x.event)}${promptAction(x,i)}
+     ${x.leaf?link('pencil:'+x.leaf,'翻到草稿背面','pen'):notebook(x.event)}${promptAction(x,i)}
      ${x.source?`<small>${x.source==='deepseek'?'DeepSeek':x.reason?e(x.reason)+' · 本机回应':'本机回应'}</small>`:''}
     </div>`).join('')
   log.scrollTop=log.scrollHeight
   $('#question button').disabled=!!s.talking
 }
-export async function sendChat(question){
+export async function sendChat(question,leaf=null){
   if(s.talking||!question?.trim())return
   const peer=s.peer,el=$('#question'),remote=!!el?.elements.consent?.checked
   const q={question:question.trim(),who:peer.who,run:peer.run,remote,consent:remote,event:s.context,after:s.chat.at(-1)?.event??null}
@@ -103,8 +112,23 @@ export async function sendChat(question){
   s.talking=true;s.context=null;s.chat.push(record);if(s.chat.length>24)s.chat.shift()
   paintChat()
   try{
-    const data=await request('ask',q)
-    Object.assign(record,data)
+    q.leaf=leaf||(!q.event&&s.chat.at(-2)?.leaf)||undefined
+    const line=pencilReply(w(),q,D())
+    if(line){
+      Object.assign(record,line)
+      return record
+    }
+    delete q.leaf
+    const scope=giftScope(w(),q,D())
+    let gift
+    if(scope){
+      const result=await request('query',{op:'history',run:q.run,...scope.filter},peer.slot)
+      if(s.peer!==peer||s.data.run!==q.run||s.slot!==peer.slot)return
+      gift=giftMemory(scope,result.events,D())
+      if(gift?.event)q.event=gift.event.id
+    }
+    const data=gift?.reply||await request('ask',q,peer.slot)
+    Object.assign(record,groundedGift(gift,data))
   }catch(err){record.failed=true;record.line='这一次没送到。'+err.message}
   finally{s.talking=false;paintChat()}
   return record

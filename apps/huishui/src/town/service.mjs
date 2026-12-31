@@ -40,6 +40,9 @@ import {possibilities,pageFutures} from './possibilities.mjs'
 import {readMonth,rehearseMonth} from './month.mjs'
 import {afterword} from './afterword.mjs'
 import {conversation,answer,config,brief,adapt,readNow,learnedAnswer} from './voice.mjs'
+import {giftScope,giftMemory,groundedGift} from '../../web/port/gift-memory.js'
+import {unfold,answerPage} from './pencil.mjs'
+import {pencilReply,lastWord} from '../../web/port/pencil.js'
 
 export const startTime=Date.parse('2026-04-07T06:00:00+08:00')
 export const sampleSteps=501
@@ -68,6 +71,8 @@ const sketch=(w,run,r)=>JSON.parse(JSON.stringify({
   lastHero:r.search(run,{person:0,limit:6,min:3}).events
 }))
 export class TownService {
+  #views=new Map()
+  #sleepUntil=null
   #temporary=null
   #generation=0
   #auto=false
@@ -187,7 +192,7 @@ export class TownService {
     const run=id(),lab=slot==='lab'
     const monthly=lab&&a?.sample==='month'
     const demo=lab&&(!a||a.sample===true||monthly)
-    const j=begin({edition:demo?3:4,circle:!demo,frontier:!demo,at:lab?startTime:this.clock(),tz:lab?480:this.tz,...settings(demo?{}:lab?a||{}:{seed:'初遇-'+id().slice(0,12)})},this.archive.sink(run,lab))
+    const j=begin({edition:demo?3:4,pencil:!demo,circle:!demo,frontier:!demo,at:lab?startTime:this.clock(),tz:lab?480:this.tz,...settings(demo?{}:lab?a||{}:{seed:'初遇-'+id().slice(0,12)})},this.archive.sink(run,lab))
     if(demo)j.w.street.linked=false
     if(monthly)rehearseMonth(j)
     else if(demo)advance(j,sampleSteps)
@@ -209,6 +214,7 @@ export class TownService {
     const {run,w}=row?{run:row.run,w:JSON.parse(row.body)}:this.newBook(slot,slot==='lab'&&opening==='life'?{sample:'life'}:undefined)
     check(w.v===2,'小镇存档的版本不一致。',409)
     if(!w.tide?.pond){initTide(w);changed=true}
+    if(w.identity.round?.works?.length&&unfold(w))changed=true
     if(!w.circle){this.restoreNetwork(w,slot,run);changed=true}
     if(!w.street){
       initCrossroads(w,slot==='live')
@@ -236,14 +242,53 @@ export class TownService {
     if(!row||changed)r.set.run(slot,run,revision,JSON.stringify(w))
     return {w,run,revision}
   }
+  // Only hold a short, opaque HTTP validator. In particular don't keep a
+  // second copy of a state with private letters or a cloud configuration.
+  #signals(slot){
+    return JSON.stringify([this.cloud(),...(slot==='live'?[this.weather.status(),this.dispatch.status()]:[])])
+  }
+  readState(slot,opening,known){
+    mode(slot)
+    const version=this.archive.changes.get(),prev=this.#views.get(slot)
+    const same=prev&&this.clock()<prev.until&&version.own===prev.own&&version.other===prev.other&&
+      this.#signals(slot)===prev.signals
+    if(same&&known===prev.tag)return {tag:prev.tag}
+    const data=this.run(slot,undefined,opening)
+    const end=this.archive.changes.get()
+    // Don't stamp a sensitive view across another connection's commit.
+    if(end.other!==version.other||data.behind)return {data}
+    const tag=same&&end.own===version.own?prev.tag:'W/"'+id()+'"'
+    this.#views.set(slot,{...end,tag,signals:this.#signals(slot),until:slot==='live'?data.town.at+TICK:Infinity})
+    return {tag,data}
+  }
   beat(){
-    if(!this.archive.get.get('live'))return
-    const live=this.store.tx(()=>this.sync('live',false))
+    const rest=this.#sleepUntil,version=this.archive.changes.get()
+    const idle=rest&&rest.own===version.own&&rest.other===version.other&&this.clock()<rest.until
+    let live
+    if(idle&&rest.empty)return
+    if(!idle){
+      live=this.store.tx(()=>{
+        const snapshot=this.sync('live',false)
+        const stamp=this.archive.changes.get()
+        this.#sleepUntil=snapshot?{...stamp,until:snapshot.w.at+TICK,date:snapshot.w.date}:
+          {...stamp,empty:true,until:Infinity}
+        return snapshot
+      })
+      if(!live)return
+    }else if(!rest.wait&&this.#auto&&!this.remoteBusy&&this.#lastDay!==rest.date&&this.clock()-this.lastRemote>=1200){
+      live=this.store.tx(()=>this.sync('live',false))
+    }
+    // External sources have independent deadlines even when the town is idle.
     void this.weather.poll().catch(()=>{})
     void this.dispatch.poll().catch(()=>{})
-    if(!this.#auto||this.remoteBusy||!live||this.#lastDay===live.w.date||live.w.tick<10||this.clock()-this.lastRemote<1200)return
+    if(!this.#auto||this.remoteBusy||!live||this.#lastDay===live.w.date||this.clock()-this.lastRemote<1200)return
     const {w,run,revision}=live
-    if(period(w)<7||period(w)>21||this.clock()-w.at>=TICK||w.people[0].action==='sleep'||!candidates(w,true).length)return
+    if(w.tick<10||period(w)<7||period(w)>21||this.clock()-w.at>=TICK||w.people[0].action==='sleep'||!candidates(w,true).length){
+      // These are world conditions. Reconsider on the next tick or write.
+      // A transient model cooldown above must never put the world to sleep.
+      this.#sleepUntil.wait=true
+      return
+    }
     this.#lastDay=w.date
     void this.reflect('live',{run,expected:revision,consent:true},true).catch(()=>{if(this.#auto)this.#lastResult='本次保留原计划'})
   }
@@ -263,6 +308,18 @@ export class TownService {
     check(a&&typeof a.op==='string','缺少小镇动作。')
     if(['advance','restart','mark','restore','unmark','district','policy'].includes(a.op))check(lab,'只有演练镇能改时间和恢复存档。',403)
     switch(a.op){
+      case 'pencilLater':{
+        check(lab,'日常镇只跟着本机时钟走。',403)
+        const page=()=>w.pencil?.pages?.find(t=>t.id===a.id)
+        check(page(),'这一页已经不在这里了。',409)
+        const before=lastWord(page()).id
+        const backup=r.save(run,w,'等这页有下文前 · 第 '+w.day+' 天','auto')
+        let ticks=0
+        // No scripted rendezvous. Stop only on news available to the hero.
+        while(ticks<7*48&&page()&&lastWord(page()).id===before){advance(j,1);ticks++}
+        r.clean(run,w)
+        return {result:{ticks,backup,changed:!!page()&&lastWord(page()).id!==before,retained:!!page()}}
+      }
       case 'advance':{
         const ticks=num(a.ticks,1,48*14)
         advance(j,ticks)
@@ -274,6 +331,7 @@ export class TownService {
         const until=one(a.until,['today','meeting','habit'])
         const backup=r.save(run,w,'翻开窗边手记前 · 第 '+w.day+' 天','auto')
         w.edition=4
+        unfold(w)
         tideBox(w);establish(w)
         if(!w.circle.on){w.circle.on=true;w.circle.linked=w.tick}
         const since=w.eid
@@ -469,6 +527,7 @@ export class TownService {
       case 'favorite':result=favorite(w,a,id=>r.one(run,id));break
       case 'circle':result=circle(j,a.id,a.who);break
       case 'consider':result=recordIdea(j,a);break
+      case 'sketchNote':result=answerPage(j,a.id,a.kind);break
       case 'sign':result=nameSign(j,a.text);break
       case 'post':result=this.saveNote(j,a);break
       case 'forget':{
@@ -513,6 +572,7 @@ export class TownService {
           const newRun=id()
           book.w=r.fork(m,newRun);initTide(book.w);initCrossroads(book.w,false);book.run=newRun
           this.restoreNetwork(book.w,slot,newRun)
+          unfold(book.w)
         }else Object.assign(book,this.newBook(slot,a))
         drop=true;result={backup:keep}
         break
@@ -547,6 +607,7 @@ export class TownService {
       }
       const {w,revision,run}=book
       return {slot,revision,run,result,duplicate,town:sketch(w,run,r),clock:this.clock(),
+        ...(slot==='lab'&&this.pencilStart&&{pencilStart:this.pencilStart}),
         behind:slot==='live'?Math.max(0,Math.floor((this.clock()-w.at)/TICK)):0,
         news:slot==='live'?this.dispatch.status():undefined,
         clouds:w.tidings?{chart:w.tidings.chart,candidates:ranked(w).slice(0,8)}:{chart:almanac(w),candidates:[]},
@@ -717,6 +778,12 @@ export class TownService {
       if(q.run)check(run===q.run,'已经换了存档。',409)
       let fact=q.event?this.archive.one(run,q.event):null
       const who=num(q.who??0,0,cast.length-1)
+      const sketch=pencilReply(w,q,catalog)
+      if(sketch&&(!q.event||fact?.actors.includes(who)))return {localOnly:true,fallback:sketch}
+      const scope=giftScope(w,q,catalog)
+      const gift=scope&&giftMemory(scope,fact?[fact]:this.archive.search(run,scope.filter).events,catalog)
+      if(gift?.reply)return {localOnly:true,fallback:gift.reply}
+      if(gift?.event)fact=gift.event
       const learned=learnedAnswer(w,q,who,fact,id=>this.archive.one(run,id))
       if(learned)return {localOnly:true,fallback:{source:'local',...learned}}
       // A question can identify an occasion. Reading an announcement alone
@@ -796,13 +863,15 @@ export class TownService {
       if(follow&&!known(follow))return {localOnly:true,fallback:{source:'local',event:null,line:'我没听到过这件事的经过。'}}
       const detail=follow?this.archive.linked(run,follow.id):null
       if(detail)detail.trail=detail.trail.filter(x=>known(x))
-      return conversation(w,q,fact,history,memory,detail)
+      const pack=conversation(w,q,fact,history,memory,detail)
+      if(gift?.event)pack.gift=gift
+      return pack
     })
     const opts=this.#temporary||this.opts
-    if(!q.remote||!config(opts).ready||pack.localOnly)return answer(pack,false,opts)
+    if(!q.remote||!config(opts).ready||pack.localOnly)return groundedGift(pack.gift,await answer(pack,false,opts))
     check(q.remote===true&&q.consent===true,'请先确认本次要送出的内容。',403)
     check(!this.remoteBusy&&now-this.lastRemote>=1200,'让它把这一句先说完。',429)
     this.remoteBusy=true;this.lastRemote=now
-    try{return await answer(pack,true,opts)}finally{this.remoteBusy=false}
+    try{return groundedGift(pack.gift,await answer(pack,true,opts))}finally{this.remoteBusy=false}
   }
 }
